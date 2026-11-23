@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <title>Portfolio</title>
 <style>
   /* ===== 폰트 ===== */
@@ -167,108 +168,83 @@
   }
 
   /* ===================== 2. 이력서(About) ===================== */
-  .resume {
-    background:#ffffff;
-    min-height:100vh;
-    display:flex; align-items:center;
-    padding:60px clamp(48px, 6vw, 110px);
-  }
+  .resume { background:#ffffff; min-height:100svh; display:flex; align-items:center; padding:84px clamp(28px,4vw,76px) 80px; }
+  #about.resume { padding-top:84px; scroll-margin-top:64px; }
   .resume-inner { width:100%; max-width:1700px; margin:0 auto; }
-
-  .topbar {
-    display:flex; justify-content:space-between;
-    font-size:clamp(14px,1.1vw,18px); color:var(--light); font-weight:400;
-    margin-bottom:clamp(40px,4.5vw,72px);
-  }
-
-  .resume-body { display:flex; gap:clamp(54px,5vw,90px); }
-
-  /* ---- 왼쪽 ---- */
-  .left { width:clamp(300px,24vw,400px); flex:0 0 auto; }
-  .photo {
-    width:clamp(175px,13vw,230px); aspect-ratio:175/215; height:auto;
-    object-fit:cover; display:block; margin-bottom:clamp(30px,2.6vw,44px);
-  }
-  .intro {
-    font-family:'Pretendard', sans-serif;   /* 이름만 Pretendard */
-    color:var(--black);
-    line-height:1.25; margin-bottom:clamp(46px,4vw,64px);
-  }
-  .intro .line1 { font-size:clamp(34px,2.8vw,46px); font-weight:400; display:flex; align-items:center; }
-  .intro .dash { display:inline-block; width:clamp(66px,5vw,86px); height:2px; background:var(--black); margin-left:14px; }
-  .intro .line2 { font-size:clamp(34px,2.8vw,46px); font-weight:400; margin-top:4px; }
-  .intro .line2 b { font-weight:800; }
-
-  .contact { display:flex; flex-direction:column; gap:clamp(16px,1.4vw,22px); font-size:clamp(15px,1.1vw,18px); }
-  .contact .row { display:flex; align-items:baseline; }
-  .contact .label { width:78px; color:var(--black); font-weight:700; }
-  .contact .val { color:var(--dark); font-weight:400; }
-
-  /* ---- 가운데 구분선 ---- */
-  .divider { width:1px; background:var(--light); align-self:stretch; }
-
-  /* ---- 오른쪽 ---- */
-  .right {
-    flex:1;
-    display:grid;
-    grid-template-columns:0.85fr 1.15fr;
-    column-gap:clamp(48px,4.5vw,80px); row-gap:clamp(44px,4.5vw,72px);
-    align-content:start;
-  }
-  .block { min-width:0; }
-  .block h2 {
-    display:flex; align-items:center; gap:16px;
-    font-size:clamp(21px,1.6vw,28px); font-weight:600; color:var(--black);
-    margin-bottom:clamp(26px,2.2vw,36px); white-space:nowrap;
-  }
-  .block h2::after { content:''; flex:1; height:1px; background:var(--light); }
-
-  /* timeline */
-  .timeline { list-style:none; position:relative; padding-left:24px; }
-  .timeline::before {
-    content:''; position:absolute; left:4px; top:6px; bottom:6px;
-    width:1px; background:var(--light);
-  }
-  .timeline li { position:relative; margin-bottom:clamp(22px,2vw,32px); }
-  .timeline li:last-child { margin-bottom:0; }
-  .timeline li::before {
-    content:''; position:absolute; left:-24px; top:5px;
-    width:10px; height:10px; border-radius:50%; background:var(--dark);
-  }
-  .timeline .date { display:block; font-size:clamp(13px,1vw,16px); color:var(--mid); font-weight:400; }
-  .timeline .main { display:block; font-size:clamp(15px,1.15vw,19px); color:var(--black); font-weight:500; margin-top:5px; }
-
-  /* skill */
-  .skills { display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(28px,2.5vw,48px); row-gap:clamp(22px,2.3vw,34px); }
-  .skill { display:flex; align-items:center; gap:clamp(13px,1.1vw,18px); }
-  .skill img { width:clamp(38px,3vw,48px); height:clamp(38px,3vw,48px); object-fit:contain; flex:0 0 auto; }
-  .skill .s-name { font-size:clamp(15px,1.15vw,19px); font-weight:600; color:var(--black); }
-  .skill .s-desc { font-size:clamp(12px,0.9vw,15px); color:var(--mid); margin-top:3px; font-weight:400; }
-
-  /* ===== 이력서 스크롤 등장 애니메이션 ===== */
-  .resume .topbar,
-  .resume .left,
-  .resume .right .block {
+  .resume .resume-body { display:grid; grid-template-columns:minmax(240px,24%) minmax(0,1fr); gap:clamp(28px,3vw,52px); }
+  .resume .left { min-width:0; width:auto; }
+  .resume-portrait { position:relative; padding-left:26px; }
+  .resume .photo { display:block; width:100%; max-width:320px; aspect-ratio:175 / 215; height:auto; object-fit:cover; margin:0 0 24px auto; }
+  .resume-side-label { position:absolute; top:18px; left:0; writing-mode:vertical-rl; transform:rotate(180deg); font-size:10px; font-weight:600; letter-spacing:.22em; color:var(--black); }
+  .resume-side-label::before { content:''; display:block; width:1px; height:70px; background:var(--light); margin:0 auto 14px; }
+  .resume .intro { font-family:'Pretendard',sans-serif; color:var(--black); margin-bottom:22px; }
+  .resume-role { display:flex; align-items:center; gap:16px; font-family:'Presentation',sans-serif; font-size:clamp(13px,1.1vw,18px); font-weight:600; letter-spacing:.14em; white-space:nowrap; }
+  .resume .intro .dash { flex:1; height:1px; background:var(--light); }
+  .resume-name { font-size:clamp(54px,5vw,86px); font-weight:800; line-height:1.2; letter-spacing:-.025em; margin:16px 0 12px; }
+  .resume .contact { display:flex; flex-direction:column; gap:14px; border-top:1px solid var(--light); padding-top:20px; font-size:clamp(13px,1.04vw,18px); scroll-margin-top:100px; }
+  .resume .contact .row { display:grid; grid-template-columns:18px 48px minmax(0,1fr); align-items:center; gap:12px; }
+  .resume .contact svg { width:18px; height:18px; color:var(--black); }
+  .resume .contact .label { color:var(--black); font-weight:700; }
+  .resume .contact .val { color:var(--dark); font-weight:400; white-space:nowrap; }
+  .resume .right { min-width:0; display:flex; flex-direction:column; border-left:1px solid var(--light); padding-left:clamp(24px,2.4vw,42px); }
+  .resume .block { min-width:0; display:grid; grid-template-columns:minmax(210px,29%) minmax(0,1fr); gap:clamp(28px,2.8vw,48px); padding:22px 0; align-items:center; border-bottom:1px solid var(--light); }
+  .resume .block:first-child { padding-top:22px; }
+  .resume .block:last-child { border-bottom:0; padding-bottom:22px; min-height:174px; }
+  .resume-category { display:grid; grid-template-columns:56px minmax(0,1fr); gap:18px; align-items:start; }
+  .resume-number { color:var(--black); font-size:clamp(38px,3.4vw,58px); line-height:1.1; font-weight:500; letter-spacing:-.06em; }
+  .resume-category-text { border-left:1px solid var(--light); padding-left:22px; margin-top:3px; }
+  .resume .block h2 { color:var(--black); font-size:clamp(18px,1.55vw,27px); line-height:1.2; font-weight:700; margin:0; overflow-wrap:normal; }
+  .resume-category-text p { color:var(--mid); font-size:clamp(12px,.95vw,16px); line-height:1.5; margin-top:8px; }
+  .resume .timeline { list-style:none; padding:0; margin:0; }
+  .resume .timeline li { display:grid; grid-template-columns:clamp(110px,9vw,155px) minmax(0,1fr); gap:24px; padding:11px 4px; border-bottom:1px solid var(--light); align-items:baseline; }
+  .resume .timeline li:first-child { padding-top:11px; }
+  .resume .timeline li:last-child { border-bottom:0; padding-bottom:11px; }
+  .resume .timeline .date { color:var(--mid); font-size:clamp(13px,1.08vw,18px); font-weight:400; line-height:1.5; white-space:nowrap; }
+  .resume .timeline .main { color:var(--black); font-size:clamp(14px,1.12vw,19px); line-height:1.7; font-weight:500; word-break:keep-all; }
+  .resume .skills { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); column-gap:0; row-gap:24px; }
+  .resume .skill { min-width:0; display:flex; align-items:flex-start; gap:12px; padding:0 16px; border-right:1px solid var(--light); }
+  .resume .skill:nth-child(3n) { border-right:0; padding-right:0; }
+  .resume .skill:nth-child(3n+1) { padding-left:0; }
+  .resume .skill img { width:clamp(26px,2.4vw,40px); height:clamp(26px,2.4vw,40px); object-fit:contain; flex:0 0 auto; }
+  .resume .skill .s-name { color:var(--black); font-size:clamp(12px,.95vw,16px); line-height:1.2; font-weight:600; }
+  .resume .skill .s-desc { color:var(--mid); font-size:clamp(10px,.72vw,12px); line-height:1.5; font-weight:400; word-break:keep-all; margin-top:6px; }
+  .resume .left,.resume .right .block {
     opacity:0; transform:translateY(28px);
-    transition:opacity 1.05s ease var(--d,0s), transform 1.05s ease var(--d,0s);
+    transition:opacity .85s ease,transform .85s cubic-bezier(.22,1,.36,1);
   }
-  /* 타임라인 세로선: 위에서 아래로 그려짐 */
-  .resume .right .block .timeline::before {
-    transform:scaleY(0); transform-origin:top;
-    transition:transform 1.2s ease calc(var(--d,0s) + .2s);
+  .resume .left.is-visible,.resume .right .block.is-visible { opacity:1; transform:none; }
+  @media(max-width:1200px) {
+    .resume .resume-body { grid-template-columns:240px minmax(0,1fr); gap:26px; }
+    .resume .block { grid-template-columns:1fr; gap:18px; padding:22px 0; }
+    .resume .skills { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .resume .timeline li { grid-template-columns:130px minmax(0,1fr); }
   }
-  /* 등장 순서: 왼쪽(디자이너 박채원입니다) → Education(.35) → License(.65) → Experience(.95) → Skill(1.25) */
-  .resume .left   { --d:0s; }
-  .resume .topbar { --d:0s; }
-  .resume .right .block:nth-child(1) { --d:.35s; }
-  .resume .right .block:nth-child(2) { --d:.95s; }
-  .resume .right .block:nth-child(3) { --d:.65s; }
-  .resume .right .block:nth-child(4) { --d:1.25s; }
-
-  .resume.reveal .topbar,
-  .resume.reveal .left,
-  .resume.reveal .right .block { opacity:1; transform:none; }
-  .resume.reveal .right .block .timeline::before { transform:scaleY(1); }
+  @media(max-width:768px) {
+    .resume .resume-body { grid-template-columns:1fr; gap:40px; }
+    .resume .left { display:grid; grid-template-columns:minmax(130px,.7fr) minmax(0,1fr); gap:20px 28px; align-items:center; }
+    .resume-portrait { grid-row:1 / 3; }
+    .resume .photo { margin-bottom:0; }
+    .resume .intro { margin-bottom:0; }
+    .resume .contact { gap:12px; padding-top:18px; }
+    .resume .right { border-left:0; padding-left:0; border-top:1px solid var(--light); }
+    .resume .block:first-child { padding-top:22px; }
+  }
+  @media(max-width:520px) {
+    .resume .left { grid-template-columns:minmax(110px,.7fr) minmax(0,1fr); gap:20px; }
+    .resume-portrait { grid-row:auto; padding-left:18px; }
+    .resume-side-label { font-size:8px; }
+    .resume-role { font-size:10px; gap:8px; letter-spacing:.08em; }
+    .resume-name { font-size:48px; margin:12px 0 8px; }
+    .resume .contact { grid-column:1 / -1; font-size:14px; }
+    .resume .contact .row { grid-template-columns:18px 48px minmax(0,1fr); }
+    .resume .timeline li { grid-template-columns:100px minmax(0,1fr); gap:10px; }
+    .resume .skills { grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px 0; }
+    .resume .skill { padding:0 12px; border-right:0; }
+    .resume .skill:nth-child(3n+1) { padding-left:12px; }
+    .resume .skill:nth-child(2n+1) { padding-left:0; border-right:1px solid var(--light); }
+    .resume .skill:nth-child(2n) { padding-right:0; }
+  }
+  @media(prefers-reduced-motion:reduce) { .resume .left,.resume .right .block { opacity:1; transform:none; transition:none; } }
 
   /* ===================== 3. Index (프로젝트 목록) ===================== */
   .index-wrap { position:relative; }
@@ -304,7 +280,7 @@
   .proj-grid {
     display:grid;
     grid-template-columns:1fr 1fr;
-    grid-template-rows:repeat(4, auto);
+    grid-template-rows:repeat(3, auto);
     grid-auto-flow:column;
     column-gap:200px;   /* 열 간격 */
     row-gap:80px;       /* 행 간격 */
@@ -358,7 +334,7 @@
   .hb-wrap { position:relative; height:330vh; }
   .hb {
     position:sticky; top:0; height:100vh; overflow:hidden;
-    background:url('images/honeybrown_img.png') center/cover no-repeat;
+    background-position:center; background-size:cover; background-repeat:no-repeat;
     color:#ffffff;
     font-family:'Presentation', sans-serif;
   }
@@ -765,7 +741,7 @@
   .tky-feat-02 .tky-feat-visual::before { background-image:url('images/Tracksy_iphone02_bg.png'); filter:none; }
   .tky-feat-03 .tky-feat-visual::before { background-image:url('images/Tracksy_iphone03_bg.png'); filter:none; }
   .tky-feat-visual { position:relative; aspect-ratio:1920/1080; transform:translateX(clamp(30px,5vw,90px)); }
-  .tky-feat-visual::before { content:''; position:absolute; inset:0; background:url('images/Tracksy_iphone01_bg.png') center/contain no-repeat; filter:brightness(1.035) saturate(.9); }
+  .tky-feat-visual::before { content:''; position:absolute; inset:0; background:url('images/optimized/b03be9eb36759923.webp') center/contain no-repeat; filter:brightness(1.035) saturate(.9); }
   .tky-feat-phones { position:absolute; z-index:1; left:53%; top:53%; transform:translate(-50%,-50%); width:56%; height:auto; filter:drop-shadow(0 22px 38px rgba(114,59,228,.26)); animation:tkyFloat 4s ease-in-out infinite; }
   .tky-feat-02 .tky-feat-phones { animation-delay:-1.3s; }
   .tky-feat-03 .tky-feat-phones { animation-delay:-2.6s; }
@@ -1112,105 +1088,80 @@
     .dsys-buja .ds-uirow > button { min-width:0; width:100%; }
   }
 
-  /* ===================== GRAPHIC DESIGN 인트로 =====================
-     쥬디게임 섹션 바로 아래에서 시작되는 새 카테고리. 스크롤을 잠그고
-     글자가 흩어졌다 모이는 연출은 제거했고, 지금은 그냥 처음부터
-     "GRAPHIC DESIGN" 글자가 제자리에 놓여있는 정적인 타이틀이다. 폰트는
-     표지와 동일한 CloudsofaNamgim 을 그대로 쓴다. */
-  .graphic-wrap {
-    position:relative;
-    height:100vh;
-    background:var(--bg);
+  /* Graphic Design: 카테고리별 작품 갤러리 */
+  .graphic-gallery { background:#fff; padding:clamp(80px,9svh,120px) clamp(24px,5vw,80px) 44px; scroll-margin-top:64px; }
+  .graphic-gallery-inner { max-width:1500px; margin:0 auto; }
+  .graphic-eyebrow { font-size:12px; font-weight:400; letter-spacing:.14em; color:#868686; margin-bottom:18px; }
+  .graphic-gallery h2 { font-family:'CloudsofaNamgim','Presentation',sans-serif; font-weight:400; font-size:clamp(36px,6.1vw,88px); line-height:1.12; letter-spacing:.015em; color:#000; }
+  .graphic-description { font-size:clamp(16px,1.5vw,21px); line-height:1.6; color:#868686; margin-top:18px; }
+  .graphic-toolbar { display:flex; align-items:flex-end; justify-content:space-between; gap:24px; margin-top:36px; border-bottom:1px solid #dedede; }
+  .graphic-tabs { display:flex; gap:clamp(20px,3vw,44px); }
+  .graphic-tab { position:relative; appearance:none; background:none; border:0; padding:0 4px 18px; font-family:inherit; font-size:16px; color:#868686; white-space:nowrap; cursor:pointer; transition:color .2s; }
+  .graphic-tab::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:#111; transform:scaleX(0); transition:transform .22s; }
+  .graphic-tab[aria-selected="true"] { color:#111; font-weight:700; }
+  .graphic-tab[aria-selected="true"]::after { transform:scaleX(1); }
+  .graphic-tab:hover { color:#111; }
+  .graphic-hint { padding-bottom:18px; color:#868686; font-size:13px; }
+  .graphic-panels { min-height:350px; padding-top:36px; }
+  .graphic-panel { min-height:300px; }
+  .graphic-panel[hidden] { display:none; }
+  .graphic-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:36px 26px; align-items:start; }
+  .graphic-card { min-width:0; }
+  #graphic-panel-banner { --banner-gap:clamp(12px,1.1vw,18px); --banner-height:clamp(80px,14svh,150px); }
+  .graphic-banner-row {
+    width:100%;
+    display:flex; overflow-x:auto; scrollbar-width:none; scroll-behavior:auto;
   }
-  .graphic-pin {
-    position:relative;
-    width:100%; height:100vh;
-    display:flex; align-items:center; justify-content:center;
-    overflow:hidden;
-    background:var(--bg);
+  .graphic-banner-row::-webkit-scrollbar { display:none; }
+  .graphic-banner-row + .graphic-banner-row { margin-top:clamp(16px,1.5vw,22px); }
+  .graphic-banner-group {
+    flex:0 0 auto; display:flex; align-items:flex-start;
+    gap:var(--banner-gap); padding-inline-end:var(--banner-gap);
   }
-  .graphic-letters {
-    display:flex; align-items:baseline; justify-content:center;
-    white-space:nowrap;
-    font-family:'CloudsofaNamgim','Presentation',sans-serif;
-    font-weight:400;
-    font-size:clamp(30px, 6.2vw, 112px);
-    letter-spacing:clamp(1px, 0.35vw, 6px);
-    color:#111111;
-    line-height:1;
+  .graphic-banner-group .graphic-card { flex:0 0 auto; width:calc(var(--banner-height) * 3); }
+  .graphic-banner-group .graphic-card-button { height:var(--banner-height); aspect-ratio:3; }
+  .graphic-banner-group .graphic-card-button img { height:100%; object-fit:contain; }
+  .graphic-banner-group .graphic-card-button:focus-visible { outline-offset:-3px; }
+  .graphic-banner-toggle { display:block; margin:12px 0 0 auto; padding:6px 0; border:0; background:none; color:#555; font:inherit; font-size:13px; cursor:pointer; }
+  .graphic-banner-toggle[hidden] { display:none; }
+  #graphic-panel-banner .graphic-caption { padding-top:8px; }
+  #graphic-panel-banner .graphic-caption h3 { margin-top:0; font-size:15px; }
+  .graphic-card-button { display:block; width:100%; padding:0; border:0; background:#f5f5f3; cursor:zoom-in; overflow:hidden; }
+  .graphic-card-button img { display:block; width:100%; height:auto; transition:transform .4s ease; }
+  .graphic-card-button:hover img { transform:scale(1.025); }
+  .graphic-caption { padding-top:13px; }
+  .graphic-category { font-size:13px; color:#868686; line-height:1.4; }
+  .graphic-card h3 { font-family:inherit; font-size:17px; font-weight:600; line-height:1.5; color:#111; margin-top:4px; }
+  .graphic-footer { margin-top:64px; padding-top:28px; border-top:1px solid #dedede; display:flex; align-items:center; justify-content:space-between; gap:20px; color:#868686; font-size:11px; letter-spacing:.15em; }
+  .graphic-top { padding:8px 0; background:none; border:0; color:#777; font:inherit; letter-spacing:inherit; cursor:pointer; }
+  .graphic-top:hover { color:#111; }
+  .graphic-tab:focus-visible,.graphic-card-button:focus-visible,.graphic-top:focus-visible { outline:2px solid #111; outline-offset:5px; }
+  .graphic-lightbox { position:fixed; inset:0; width:min(1100px,94vw); max-width:none; height:92vh; max-height:92vh; margin:auto; border:0; padding:0; background:#fff; color:#111; box-shadow:0 24px 90px rgba(0,0,0,.25); }
+  .graphic-lightbox::backdrop { background:rgba(0,0,0,.78); }
+  .graphic-lightbox-header { position:sticky; top:0; display:flex; justify-content:space-between; align-items:center; gap:20px; padding:16px 22px; background:#fff; border-bottom:1px solid #eee; z-index:1; }
+  .graphic-lightbox-title { font-size:16px; font-weight:600; }
+  .graphic-lightbox-close { border:0; background:none; color:#111; cursor:pointer; font-size:27px; line-height:1; padding:5px 9px; }
+  .graphic-lightbox-body { padding:20px; background:#f4f4f2; }
+  .graphic-lightbox-image { display:block; width:100%; height:auto; }
+  @media(max-width:900px) {
+    .graphic-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:30px 20px; }
+    .graphic-hint { font-size:12px; }
   }
-  .graphic-letter {
-    display:inline-block;
-    transform-origin:50% 50%;
-    will-change:transform, opacity;
+  @media(max-width:600px) {
+    .graphic-gallery { padding:clamp(80px,9svh,120px) 22px 32px; }
+    .graphic-toolbar { margin-top:36px; gap:0; flex-wrap:wrap; }
+    .graphic-tabs { width:100%; justify-content:space-between; gap:10px; }
+    .graphic-tab { font-size:14px; padding:0 0 15px; }
+    .graphic-hint { display:none; }
+    .graphic-panels { padding-top:26px; min-height:300px; }
+    .graphic-grid { grid-template-columns:1fr; gap:30px; }
+    .graphic-footer { margin-top:44px; font-size:9px; letter-spacing:.08em; }
+    .graphic-lightbox-header { padding:12px 14px; }
+    .graphic-lightbox-body { padding:10px; }
   }
-  /* 글자가 제자리에 도착하는 순간의 미세한 바운스 전용 레이어(표지와 동일한 구조) */
-  .graphic-letter-bounce {
-    display:inline-block;
-    transform-origin:50% 50%;
+  @media(prefers-reduced-motion:reduce) {
+    .graphic-card-button img,.graphic-tab::after { transition:none; }
   }
-  /* GRAPHIC 과 DESIGN 두 단어 사이 간격 - 애니메이션 대상이 아닌 고정 여백 */
-  .graphic-space { display:inline-block; width:clamp(14px, 1.8vw, 36px); flex:0 0 auto; }
-  @media (max-width:640px) {
-    .graphic-letters { letter-spacing:0.5px; }
-  }
-
-  /* ===================== 그래픽 디자인 작업물 =====================
-     GRAPHIC DESIGN 인트로 바로 다음에 이어지는 자리: 01 BANNER DESIGN,
-     02 POSTER DESIGN 두 개의 가로 스크롤 갤러리. 기존 Index 섹션의
-     번호(.num)+제목(.proj-title) 조합을 그대로 가져와 새 장식 요소 없이
-     같은 시각 언어를 유지한다. */
-  .graphic-works {
-    position:relative;
-    min-height:100vh;
-    background:var(--bg);
-    padding:140px clamp(24px,6vw,110px) 160px;
-  }
-  .graphic-works-inner {
-    max-width:1700px;
-    margin:0 auto;
-    min-height:60vh;
-  }
-  .gw-block + .gw-block { margin-top:clamp(70px, 7vw, 110px); }
-  .gw-head { display:flex; align-items:baseline; gap:16px; margin-bottom:clamp(24px, 2.2vw, 36px); }
-  .gw-num { color:#868686; font-size:clamp(14px,1.05vw,16px); font-weight:500; }
-  .gw-title { color:#111111; font-size:clamp(26px,2.6vw,40px); font-weight:800; letter-spacing:.01em; }
-
-  /* 가로 스크롤 갤러리: 마우스 휠/트랙패드 가로 스크롤 + 드래그를 그대로
-     허용하는 네이티브 overflow-x 위에, JS로 아주 느린 자동 이동만 얹는다.
-     overflow-y는 없으므로 세로 스크롤(페이지 전체 스크롤)에는 전혀 관여하지 않는다. */
-  .gw-carousel {
-    overflow-x:auto; overflow-y:hidden;
-    -webkit-overflow-scrolling:touch;
-    cursor:grab;
-    scrollbar-width:none;
-  }
-  .gw-carousel::-webkit-scrollbar { display:none; }
-  .gw-carousel.dragging { cursor:grabbing; }
-  .gw-track {
-    display:flex; align-items:center;
-    width:max-content;
-    gap:clamp(14px, 1.6vw, 28px);
-    user-select:none;
-  }
-
-  /* 01 배너: 가로형 6개, 비율 유지(height 고정 · width auto) */
-  #bannerCarousel .gw-track img {
-    height:clamp(200px, 24vw, 340px);
-    width:auto; display:block; flex:0 0 auto;
-    -webkit-user-drag:none;
-  }
-
-  /* 02 포스터: 세로형, 실제 3개 + 빈 슬롯 3개(총 6슬롯) */
-  .gw-slot {
-    height:clamp(300px, 38vw, 520px);
-    flex:0 0 auto;
-    display:flex; align-items:center;
-  }
-  .gw-slot img { height:100%; width:auto; display:block; -webkit-user-drag:none; }
-  /* 빈 슬롯의 너비는 실제 포스터 하나의 렌더링 너비에 맞춰 JS가 지정한다
-     (임의의 비율을 지어내지 않기 위함) - 그 전까지는 폭 0으로 접혀 있는다. */
-  .gw-slot.empty { width:0; }
 
   /* Darkeden: MAC과 동일한 섹션 색상 */
   #darkeden-process { background:#ffffff; }
@@ -1354,6 +1305,23 @@
   #darkeden-tobe .tobe-shot { box-shadow:0 20px 55px rgba(0,0,0,.06); }
 
   #honeybrown-process .pitem p { word-break:keep-all; overflow-wrap:break-word; text-wrap:pretty; }
+
+  /* 포스터: 화면 높이에 맞춘 한 줄 무한 순환 */
+  #graphic-panel-poster { --poster-height:clamp(160px,38svh,380px); --poster-gap:clamp(14px,1.5vw,24px); }
+  .graphic-poster-row { display:flex; overflow-x:auto; scrollbar-width:none; scroll-behavior:auto; }
+  .graphic-poster-row::-webkit-scrollbar { display:none; }
+  .graphic-poster-group { display:flex; flex:0 0 auto; align-items:flex-start; gap:var(--poster-gap); padding-inline-end:var(--poster-gap); }
+  .graphic-poster-group .graphic-card { flex:0 0 auto; width:calc(var(--poster-height) * var(--poster-ratio)); }
+  .graphic-poster-group .graphic-card-button { height:var(--poster-height); }
+  .graphic-poster-group .graphic-card-button img { width:100%; height:100%; object-fit:contain; }
+  .graphic-poster-group .graphic-card-button:focus-visible { outline-offset:-3px; }
+  .graphic-poster-group .graphic-caption { padding-top:8px; }
+  .graphic-poster-group .graphic-caption h3 { margin-top:0; font-size:15px; }
+  .graphic-poster-toggle { display:block; margin:12px 0 0 auto; padding:6px 0; border:0; background:none; color:#555; font:inherit; font-size:13px; cursor:pointer; }
+  .graphic-poster-toggle[hidden] { display:none; }
+
+  .graphic-lightbox-detail { display:block; width:100%; max-width:800px; height:auto; margin:24px auto 0; }
+  .graphic-lightbox-detail[hidden] { display:none; }
 </style>
 </head>
 <body>
@@ -1399,44 +1367,38 @@
   <section class="resume" id="about">
     <div class="resume-inner">
       <div class="resume-body">
-        <!-- 왼쪽 -->
         <aside class="left">
-          <img class="photo" src="images/profile%20img.png" alt="박채원">
+          <div class="resume-portrait">
+            <span class="resume-side-label" aria-hidden="true">PORTFOLIO</span>
+            <img class="photo" src="images/optimized/aa158fc0ca4ea880.webp" alt="박채원" loading="lazy" decoding="async" width="285" height="380">
+          </div>
           <div class="intro">
-            <div class="line1">디자이너 <span class="dash"></span></div>
-            <div class="line2"><b>박채원</b> 입니다.</div>
+            <div class="resume-role">UI/UX DESIGNER<span class="dash" aria-hidden="true"></span></div>
+            <h2 class="resume-name">박채원</h2>
           </div>
           <div class="contact" id="contact">
-            <div class="row"><span class="label">Call</span><span class="val">010 - 4152 - 5064</span></div>
-            <div class="row"><span class="label">Email</span><span class="val">lhj670707@naver.com</span></div>
-            <div class="row"><span class="label">Birth</span><span class="val">2003 - 11 -14</span></div>
+            <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg><span class="label">Call</span><span class="val">010 - 4152 - 5064</span></div>
+            <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="label">Email</span><span class="val">lhj670707@naver.com</span></div>
+            <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="label">Birth</span><span class="val">2003 - 11 -14</span></div>
           </div>
         </aside>
-
-
-        <!-- 오른쪽 -->
         <div class="right">
-          <!-- Education -->
           <section class="block">
-            <h2>Education</h2>
+            <div class="resume-category"><span class="resume-number">01</span><div class="resume-category-text"><h2>EDUCATION</h2><p>학력 사항</p></div></div>
             <ul class="timeline">
               <li><span class="date">22.03 - 25.02</span><span class="main">신구대학교 환경조경과 졸업</span></li>
               <li><span class="date">19.03 - 22.01</span><span class="main">중앙고등학교 졸업</span></li>
             </ul>
           </section>
-
-          <!-- Experience & Education -->
           <section class="block">
-            <h2>Experience &amp; Education</h2>
+            <div class="resume-category"><span class="resume-number">02</span><div class="resume-category-text"><h2>EXPERIENCE /<br>TRAINING</h2><p>경력 및 교육</p></div></div>
             <ul class="timeline">
-              <li><span class="date">26.02 - 26.07</span><span class="main">그린컴퓨터아카데미 성남 UI/UX반응형 웹 디자인&amp;퍼블리셔 정규과정 수료</span></li>
+              <li><span class="date">26.02 - 26.07</span><span class="main">그린컴퓨터아카데미 성남 UI/UX 반응형 웹 디자인 &amp; 퍼블리셔 정규과정 수료</span></li>
               <li><span class="date">25.07 - 25.12</span><span class="main">(주)도담조경</span></li>
             </ul>
           </section>
-
-          <!-- License -->
           <section class="block">
-            <h2>License</h2>
+            <div class="resume-category"><span class="resume-number">03</span><div class="resume-category-text"><h2>LICENSE</h2><p>자격 사항</p></div></div>
             <ul class="timeline">
               <li><span class="date">취득예정</span><span class="main">웹디자인개발기능사 (필기 합격)</span></li>
               <li><span class="date">취득예정</span><span class="main">컴퓨터그래픽기능사 (필기 합격)</span></li>
@@ -1444,17 +1406,15 @@
               <li><span class="date">2025.04.11</span><span class="main">GTQ 포토샵 1급</span></li>
             </ul>
           </section>
-
-          <!-- Skill -->
           <section class="block">
-            <h2>Skill</h2>
+            <div class="resume-category"><span class="resume-number">04</span><div class="resume-category-text"><h2>SKILLS</h2><p>사용 가능 툴 및 역량</p></div></div>
             <div class="skills">
-              <div class="skill"><img src="images/ps.png" alt="Photoshop"><div><div class="s-name">Adobe Photoshop</div><div class="s-desc">이미지 편집, 콘텐츠 제작, 배너 등</div></div></div>
-              <div class="skill"><img src="images/html.png" alt="HTML"><div><div class="s-name">HTML</div><div class="s-desc">웹 구조 설계 및 코드 이해</div></div></div>
-              <div class="skill"><img src="images/ai.png" alt="Illustrator"><div><div class="s-name">Adobe Illustrator</div><div class="s-desc">아이콘 제작, 로고, 벡터 그래픽 등</div></div></div>
-              <div class="skill"><img src="images/css.png" alt="CSS"><div><div class="s-name">CSS</div><div class="s-desc">레이아웃 및 스타일 구현 이해</div></div></div>
-              <div class="skill"><img src="images/figma.png" alt="Figma"><div><div class="s-name">Figma</div><div class="s-desc">UI/UX 디자인, 와이어프레임, 프로토타입 등</div></div></div>
-              <div class="skill"><img src="images/github.png" alt="Github"><div><div class="s-name">Github</div><div class="s-desc">HTML/CSS 프로젝트 관리 및 배포</div></div></div>
+              <div class="skill"><img src="images/ps.png" alt="Photoshop" loading="lazy" decoding="async" width="51" height="51"><div><div class="s-name">Adobe Photoshop</div><div class="s-desc">이미지 편집, 콘텐츠 제작, 배너 등</div></div></div>
+              <div class="skill"><img src="images/ai.png" alt="Illustrator" loading="lazy" decoding="async" width="51" height="51"><div><div class="s-name">Adobe Illustrator</div><div class="s-desc">아이콘 제작, 로고, 벡터 그래픽 등</div></div></div>
+              <div class="skill"><img src="images/figma.png" alt="Figma" loading="lazy" decoding="async" width="36" height="51"><div><div class="s-name">Figma</div><div class="s-desc">UI/UX 디자인, 와이어프레임, 프로토타입 등</div></div></div>
+              <div class="skill"><img src="images/html.png" alt="HTML" loading="lazy" decoding="async" width="43" height="49"><div><div class="s-name">HTML</div><div class="s-desc">웹 구조 설계 및 코드 이해</div></div></div>
+              <div class="skill"><img src="images/css.png" alt="CSS" loading="lazy" decoding="async" width="43" height="49"><div><div class="s-name">CSS</div><div class="s-desc">레이아웃 및 스타일 구현 이해</div></div></div>
+              <div class="skill"><img src="images/github.png" alt="Github" loading="lazy" decoding="async" width="51" height="51"><div><div class="s-name">Github</div><div class="s-desc">HTML/CSS 프로젝트 관리 및 배포</div></div></div>
             </div>
           </section>
         </div>
@@ -1511,8 +1471,8 @@
         <div class="proj">
           <span class="num">05</span>
           <div>
-            <div class="proj-title">Banner Design</div>
-            <div class="proj-sub"><span class="desc">Banner 디자인</span><span class="year">2026</span><span class="rate">100% 작업</span></div>
+            <div class="proj-title">Graphic Design</div>
+            <div class="proj-sub"><span class="desc">배너, 포스터, 상세페이지 디자인</span><span class="year">2026</span><span class="rate">100% 작업</span></div>
           </div>
         </div>
       </div>
@@ -1524,7 +1484,7 @@
   <div id="panelTracksy">
   <!-- ===== 프로젝트 상세 (Tracksy) ===== -->
   <div class="hb-wrap hb-solo">
-  <section class="hb mac" id="proj-tracksy" style="background:url('images/Tracksy_img.png') center/cover no-repeat;">
+  <section class="hb mac" id="proj-tracksy" data-background="images/optimized/5dd56e6b99aa2906.webp">
     <div class="hb-fade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -1538,9 +1498,9 @@
             <span class="hb-label">Tool</span>
             <span class="hb-div"></span>
             <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma">
-              <img class="tool-ic" src="images/claude.png" alt="Claude">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT">
+              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
+              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
+              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
             </span>
           </div>
         </div>
@@ -1578,13 +1538,13 @@
           <span class="tov-dot d6"></span>
           <span class="tov-dot d7"></span>
           <div class="tov-bubble">오늘 러닝도<br>예쁘게 기록하고 싶어!<span class="tov-tail"></span></div>
-          <img src="images/Tracksy_01.png" alt="Tracksy 캐릭터">
+          <img src="images/optimized/8839466955fcaafb.webp" alt="Tracksy 캐릭터" loading="lazy" decoding="async" width="6401" height="6273">
         </div>
       </div>
 
       <div class="tov-cards">
         <div class="tov-card">
-          <div class="tov-card-head"><span class="tov-ic"><img src="images/Tracksy_running.png" alt=""></span><div class="tov-tt"><h3>Target</h3><span class="tov-ul"></span></div></div>
+          <div class="tov-card-head"><span class="tov-ic"><img src="images/Tracksy_running.png" alt="" loading="lazy" decoding="async" width="256" height="256"></span><div class="tov-tt"><h3>Target</h3><span class="tov-ul"></span></div></div>
           <ul>
             <li>20-30대 러닝 입문자</li>
             <li>러닝 기록을 SNS에 공유하는 사용자</li>
@@ -1602,7 +1562,7 @@
           </ul>
         </div>
         <div class="tov-card">
-          <div class="tov-card-head"><span class="tov-ic"><img src="images/Tracksy_star.png" alt=""></span><div class="tov-tt"><h3>Core Features</h3><span class="tov-ul"></span></div></div>
+          <div class="tov-card-head"><span class="tov-ic"><img src="images/Tracksy_star.png" alt="" loading="lazy" decoding="async" width="256" height="256"></span><div class="tov-tt"><h3>Core Features</h3><span class="tov-ul"></span></div></div>
           <div class="tov-feats">
             <div class="tov-feat"><span class="tov-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 4v4M2 13v2M22 13v2"/><circle cx="12" cy="4" r="1"/><path d="M9.5 13h.01M14.5 13h.01M9.5 16h5"/></svg></span><span>AI<br>러닝일지</span></div>
             <div class="tov-feat"><span class="tov-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h7M15 10h2"/></svg></span><span>러닝<br>카드 디자인</span></div>
@@ -1642,19 +1602,19 @@
       <div class="tky-probs">
         <div class="tky-pcard">
           <h4>기록 중심의<br>딱딱한 UI</h4>
-          <img class="tky-picimg" src="images/Tracksy_icon01.png" alt="">
+          <img class="tky-picimg" src="images/optimized/31f8ff76395194f5.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024">
           <span class="tky-pline"></span>
           <p>기존 앱들(Strava,<br>나이키런등)은 수치<br>(Km, pace) 전달에만 치중</p>
         </div>
         <div class="tky-pcard">
           <h4>공유 최적화<br>부재</h4>
-          <img class="tky-picimg" src="images/Tracksy_icon02.png" alt="">
+          <img class="tky-picimg" src="images/optimized/e966f0576b9266da.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024">
           <span class="tky-pline"></span>
           <p>SNS에 업로드하기에는<br>디자인이 투박, 배경<br>커스텀이 제한적임</p>
         </div>
         <div class="tky-pcard">
           <h4>감성 표현의<br>갈등</h4>
-          <img class="tky-picimg" src="images/Tracksy_icon03.png" alt="">
+          <img class="tky-picimg" src="images/optimized/68eb96ab73a2f235.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024">
           <span class="tky-pline"></span>
           <p>단순 데이터 나열로는<br>'오늘의 러닝 기분'이나<br>개인의 브랜딩을 표현하기 어려움</p>
         </div>
@@ -1702,11 +1662,11 @@
       <div class="tky-imp-panel">
         <h3 class="tky-imp-ptitle">나만의 <b>감성</b>으로 러닝을 기록하고 공유하는 <b>러닝 다이어리</b> 앱</h3>
         <div class="tky-imp-feats">
-          <div class="tky-fcard"><span class="tky-fnum">01</span><span class="tky-fic"><img src="images/Tracksy_icon04.png" alt=""></span><h4>OCR 자동 입력</h4><p>이미지 기반<br>자동 데이터 추출</p></div>
-          <div class="tky-fcard"><span class="tky-fnum">02</span><span class="tky-fic"><img src="images/Tracksy_icon05.png" alt=""></span><h4>러닝 카드 편집</h4><p>다양한 스타일로<br>나만의 카드 제작</p></div>
-          <div class="tky-fcard"><span class="tky-fnum">03</span><span class="tky-fic"><img src="images/Tracksy_icon06.png" alt=""></span><h4>AI 러닝일지</h4><p>AI가 오늘의 러닝 일지를<br>대화로 통해 자동생성</p></div>
-          <div class="tky-fcard"><span class="tky-fnum">04</span><span class="tky-fic"><img src="images/Tracksy_icon07.png" alt=""></span><h4>SNS 공유</h4><p>SNS 최적화된<br>콘텐츠 제작 및 공유</p></div>
-          <div class="tky-fcard"><span class="tky-fnum">05</span><span class="tky-fic"><img src="images/Tracksy_icon08.png" alt=""></span><h4>커뮤니티 경험</h4><p>러너들과 소통하고<br>경험을 함께 나눔</p></div>
+          <div class="tky-fcard"><span class="tky-fnum">01</span><span class="tky-fic"><img src="images/Tracksy_icon04.png" alt="" loading="lazy" decoding="async" width="81" height="81"></span><h4>OCR 자동 입력</h4><p>이미지 기반<br>자동 데이터 추출</p></div>
+          <div class="tky-fcard"><span class="tky-fnum">02</span><span class="tky-fic"><img src="images/Tracksy_icon05.png" alt="" loading="lazy" decoding="async" width="85" height="81"></span><h4>러닝 카드 편집</h4><p>다양한 스타일로<br>나만의 카드 제작</p></div>
+          <div class="tky-fcard"><span class="tky-fnum">03</span><span class="tky-fic"><img src="images/Tracksy_icon06.png" alt="" loading="lazy" decoding="async" width="81" height="81"></span><h4>AI 러닝일지</h4><p>AI가 오늘의 러닝 일지를<br>대화로 통해 자동생성</p></div>
+          <div class="tky-fcard"><span class="tky-fnum">04</span><span class="tky-fic"><img src="images/Tracksy_icon07.png" alt="" loading="lazy" decoding="async" width="72" height="80"></span><h4>SNS 공유</h4><p>SNS 최적화된<br>콘텐츠 제작 및 공유</p></div>
+          <div class="tky-fcard"><span class="tky-fnum">05</span><span class="tky-fic"><img src="images/Tracksy_icon08.png" alt="" loading="lazy" decoding="async" width="126" height="80"></span><h4>커뮤니티 경험</h4><p>러너들과 소통하고<br>경험을 함께 나눔</p></div>
         </div>
         <div class="tky-imp-note2">
           <span class="tky-imp-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-9-8.8C1.6 7.7 4 5 7 5c2 0 3.2 1.1 5 3 1.8-1.9 3-3 5-3 3 0 5.4 2.7 4 6.2-2 4.4-9 8.8-9 8.8z"/></svg></span>
@@ -1737,7 +1697,7 @@
         </div>
       </div>
       <div class="tky-feat-visual">
-        <img class="tky-feat-phones" src="images/Tracksy_iphone01.png" alt="Tracksy 앱 화면">
+        <img class="tky-feat-phones" src="images/optimized/ea71b4dceab5ab11.webp" alt="Tracksy 앱 화면" loading="lazy" decoding="async" width="1040" height="939">
       </div>
     </div>
   </section>
@@ -1763,7 +1723,7 @@
         </div>
       </div>
       <div class="tky-feat-visual">
-        <img class="tky-feat-phones" src="images/Tracksy_iphone02.png" alt="Tracksy 앱 화면">
+        <img class="tky-feat-phones" src="images/optimized/270771ead26ea76b.webp" alt="Tracksy 앱 화면" loading="lazy" decoding="async" width="978" height="950">
       </div>
     </div>
   </section>
@@ -1796,7 +1756,7 @@
         </div>
       </div>
       <div class="tky-feat-visual">
-        <img class="tky-feat-phones" src="images/Tracksy_iphone03.png" alt="Tracksy 앱 화면">
+        <img class="tky-feat-phones" src="images/optimized/aed83aec9b4fb094.webp" alt="Tracksy 앱 화면" loading="lazy" decoding="async" width="811" height="1035">
       </div>
     </div>
   </section>
@@ -1831,7 +1791,7 @@
 
   <!-- ===== 프로젝트 상세 (Buja tour) ===== -->
   <div class="hb-wrap hb-solo">
-  <section class="hb mac buja" id="proj-buja" style="background:url('images/Bujatour_img.png') center/cover no-repeat;">
+  <section class="hb mac buja" id="proj-buja" data-background="images/optimized/308f32f40cf5fb15.webp">
     <div class="hb-fade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -1845,9 +1805,9 @@
             <span class="hb-label">Tool</span>
             <span class="hb-div"></span>
             <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma">
-              <img class="tool-ic" src="images/claude.png" alt="Claude">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT">
+              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
+              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
+              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
             </span>
           </div>
         </div>
@@ -1902,17 +1862,17 @@
       <p class="buja-sec-over">경쟁사 분석</p>
       <table class="buja-table">
         <thead>
-          <tr><th>분석 항목</th><th><img class="buja-logo buja-logo-main" src="images/Bujatour_logo01.png" alt="부자관광"></th><th><img class="buja-logo" src="images/Bujatour_logo02.png" alt="All BUS"></th><th><img class="buja-logo buja-logo3" src="images/Bujatour_logo03.png" alt="CALLBUS"></th></tr>
+          <tr><th>분석 항목</th><th><img class="buja-logo buja-logo-main" src="images/Bujatour_logo01.png" alt="부자관광" loading="lazy" decoding="async" width="275" height="92"></th><th><img class="buja-logo" src="images/Bujatour_logo02.png" alt="All BUS" loading="lazy" decoding="async" width="183" height="75"></th><th><img class="buja-logo buja-logo3" src="images/Bujatour_logo03.png" alt="CALLBUS" loading="lazy" decoding="async" width="295" height="42"></th></tr>
         </thead>
         <tbody>
-          <tr><td class="cat">차량 사진 제공</td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공"></td></tr>
-          <tr><td class="cat">차량 상세 정보</td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공"></td></tr>
-          <tr><td class="cat">기사 프로필</td><td><img class="buja-sym" src="images/Bujatour_icon03.png" alt="미제공"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공"></td></tr>
-          <tr><td class="cat">고객 후기</td><td><img class="buja-sym" src="images/Bujatour_icon03.png" alt="미제공"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공"></td></tr>
-          <tr><td class="cat">기업 신뢰성 강조</td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공"></td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공"></td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공"></td></tr>
+          <tr><td class="cat">차량 사진 제공</td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공" loading="lazy" decoding="async" width="45" height="39"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공" loading="lazy" decoding="async" width="39" height="39"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공" loading="lazy" decoding="async" width="39" height="39"></td></tr>
+          <tr><td class="cat">차량 상세 정보</td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공" loading="lazy" decoding="async" width="45" height="39"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공" loading="lazy" decoding="async" width="39" height="39"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공" loading="lazy" decoding="async" width="39" height="39"></td></tr>
+          <tr><td class="cat">기사 프로필</td><td><img class="buja-sym" src="images/Bujatour_icon03.png" alt="미제공" loading="lazy" decoding="async" width="35" height="35"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공" loading="lazy" decoding="async" width="39" height="39"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공" loading="lazy" decoding="async" width="39" height="39"></td></tr>
+          <tr><td class="cat">고객 후기</td><td><img class="buja-sym" src="images/Bujatour_icon03.png" alt="미제공" loading="lazy" decoding="async" width="35" height="35"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공" loading="lazy" decoding="async" width="39" height="39"></td><td><img class="buja-sym" src="images/Bujatour_icon01.png" alt="제공" loading="lazy" decoding="async" width="39" height="39"></td></tr>
+          <tr><td class="cat">기업 신뢰성 강조</td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공" loading="lazy" decoding="async" width="45" height="39"></td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공" loading="lazy" decoding="async" width="45" height="39"></td><td><img class="buja-sym" src="images/Bujatour_icon02.png" alt="부분 제공" loading="lazy" decoding="async" width="45" height="39"></td></tr>
         </tbody>
       </table>
-      <p class="buja-legend"><span><img src="images/Bujatour_icon01.png" alt="">제공</span><span><img src="images/Bujatour_icon02.png" alt="">부분 제공</span><span><img src="images/Bujatour_icon03.png" alt="">미제공</span></p>
+      <p class="buja-legend"><span><img src="images/Bujatour_icon01.png" alt="" loading="lazy" decoding="async" width="39" height="39">제공</span><span><img src="images/Bujatour_icon02.png" alt="" loading="lazy" decoding="async" width="45" height="39">부분 제공</span><span><img src="images/Bujatour_icon03.png" alt="" loading="lazy" decoding="async" width="35" height="35">미제공</span></p>
       <p class="buja-comp-note">경쟁사 대비 부족했던 신뢰 콘텐츠를 보완하기 위해<br><b>차량 정보</b>, <b>기사 정보</b>, <b>후기 시스템</b>을 핵심 개선 요소로 선정했습니다.</p>
     </div>
   </section>
@@ -2005,7 +1965,7 @@
 
   <!-- ===== 프로젝트 상세 (Darkeden) ===== -->
   <div class="hb-wrap" id="proj-darkeden">
-  <section class="hb" style="background:url('images/Darkeden_img.jpg') center/cover no-repeat;">
+  <section class="hb" data-background="images/optimized/6f0aa23d20c554c0.webp">
     <div class="hb-fade" id="darkedenFade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -2021,9 +1981,9 @@
             <span class="hb-label">Tool</span>
             <span class="hb-div"></span>
             <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma">
-              <img class="tool-ic" src="images/claude.png" alt="Claude">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT">
+              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
+              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
+              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
             </span>
           </div>
           <div class="hb-row">
@@ -2036,10 +1996,10 @@
 
       <div class="hb-mock">
         <div class="hb-laptop">
-          <img class="frame" src="images/mock-up.png" alt="Honeybrown 웹사이트">
-          <div class="hb-screen"><img id="darkedenScreenImg" src="images/Darkeden_mockup_img.png" alt=""></div>
+          <img class="frame" src="images/optimized/330044fd83935b39.webp" alt="Honeybrown 웹사이트" loading="lazy" decoding="async" width="1536" height="1024">
+          <div class="hb-screen"><img id="darkedenScreenImg" src="images/optimized/750680963d53161c.webp" alt="" loading="lazy" decoding="async" width="2327" height="4096"></div>
         </div>
-        <img class="hb-phone" src="images/Darkeden_iphone.png" alt="Darkeden 모바일">
+        <img class="hb-phone" src="images/optimized/366dd6caf49ad390.webp" alt="Darkeden 모바일" loading="lazy" decoding="async" width="452" height="920">
       </div>
     </div>
   </section>
@@ -2056,7 +2016,7 @@
         <div class="pcard">
           <span class="pcard-label">As-Is</span>
           <div class="pcard-body">
-            <div class="pshot"><img src="images/Darkeden_As-Is.png" alt="기존 다크에덴 웹사이트"></div>
+            <div class="pshot"><img src="images/optimized/bb7ca95881703322.webp" alt="기존 다크에덴 웹사이트" loading="lazy" decoding="async" width="8874" height="13050"></div>
             <div class="plist">
               <div class="pitem">
                 <div><span class="pnum">01</span><h3>시각적 완성도 부족</h3></div>
@@ -2084,7 +2044,7 @@
         <div class="pcard">
           <span class="pcard-label">To-Be</span>
           <div class="pcard-body">
-            <div class="pshot"><img src="images/Darkeden_To-Be.png" alt="리디자인 다크에덴 웹사이트"></div>
+            <div class="pshot"><img src="images/optimized/360f425f824ee264.webp" alt="리디자인 다크에덴 웹사이트" loading="lazy" decoding="async" width="1138" height="1725"></div>
             <div class="plist">
               <div class="pitem">
                 <div><span class="pnum">01</span><h3>게임 아이덴티티 강화</h3></div>
@@ -2116,7 +2076,7 @@
 
       <div class="tobe-body">
         <div class="tobe-shot">
-          <img src="images/Darkeden_mockup_img.png" alt="리디자인 다크에덴 웹사이트 전체">
+          <img src="images/optimized/750680963d53161c.webp" alt="리디자인 다크에덴 웹사이트 전체" loading="lazy" decoding="async" width="2327" height="4096">
         </div>
 
         <div class="tobe-list">
@@ -2191,11 +2151,11 @@
         <div class="ds-card ds-ui">
           <p class="ds-h"><span class="n">03</span>UI Elements</p>
           <div class="ds-uirow darkeden-uirow">
-            <button class="darkeden-image-btn darkeden-start-btn" type="button"><img src="images/Darkeden_game_start.png" alt=""><span>GAME START</span></button>
-            <button class="darkeden-image-btn" type="button"><img src="images/btn_signup.png" alt=""><span>회원가입</span></button>
-            <button class="darkeden-image-btn" type="button"><img src="images/btn_login.png" alt=""><span>로그인</span></button>
-            <button class="darkeden-image-btn" type="button" aria-pressed="true"><img src="images/main_section02_button.png" alt=""><span>공지사항</span></button>
-            <button class="darkeden-image-btn" type="button" aria-pressed="false"><img src="images/main_section02_button2.png" alt=""><span>업데이트</span></button>
+            <button class="darkeden-image-btn darkeden-start-btn" type="button"><img src="images/optimized/c80710a6f1e54734.webp" alt="" loading="lazy" decoding="async" width="2170" height="725"><span>GAME START</span></button>
+            <button class="darkeden-image-btn" type="button"><img src="images/optimized/157b8f01f69be121.webp" alt="" loading="lazy" decoding="async" width="1130" height="359"><span>회원가입</span></button>
+            <button class="darkeden-image-btn" type="button"><img src="images/optimized/b6b1af556ed8ede5.webp" alt="" loading="lazy" decoding="async" width="931" height="291"><span>로그인</span></button>
+            <button class="darkeden-image-btn" type="button" aria-pressed="true"><img src="images/main_section02_button.png" alt="" loading="lazy" decoding="async" width="704" height="196"><span>공지사항</span></button>
+            <button class="darkeden-image-btn" type="button" aria-pressed="false"><img src="images/optimized/965fd920e0f2bae9.webp" alt="" loading="lazy" decoding="async" width="719" height="196"><span>업데이트</span></button>
           </div>
         </div>
 
@@ -2205,7 +2165,7 @@
 
   <!-- ===== 프로젝트 상세 (Honeybrown) ===== -->
   <div class="hb-wrap" id="proj-honeybrown">
-  <section class="hb">
+  <section class="hb" data-background="images/optimized/c1a1eee9b1040f86.webp">
     <div class="hb-fade" id="hbFade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -2219,9 +2179,9 @@
             <span class="hb-label">Tool</span>
             <span class="hb-div"></span>
             <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma">
-              <img class="tool-ic" src="images/claude.png" alt="Claude">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT">
+              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
+              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
+              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
             </span>
           </div>
           <div class="hb-row">
@@ -2234,10 +2194,10 @@
 
       <div class="hb-mock">
         <div class="hb-laptop">
-          <img class="frame" src="images/mock-up.png" alt="Honeybrown 웹사이트">
-          <div class="hb-screen"><img id="hbScreenImg" src="images/honeybrown_mockup_img.png" alt=""></div>
+          <img class="frame" src="images/optimized/330044fd83935b39.webp" alt="Honeybrown 웹사이트" loading="lazy" decoding="async" width="1536" height="1024">
+          <div class="hb-screen"><img id="hbScreenImg" src="images/optimized/231d8d89027c648d.webp" alt="" loading="lazy" decoding="async" width="1863" height="3527"></div>
         </div>
-        <img class="hb-phone" src="images/Honeybrown_iphone.png" alt="Honeybrown 모바일">
+        <img class="hb-phone" src="images/optimized/5de53056a4b64b9c.webp" alt="Honeybrown 모바일" loading="lazy" decoding="async" width="232" height="462">
       </div>
     </div>
   </section>
@@ -2254,7 +2214,7 @@
         <div class="pcard">
           <span class="pcard-label">As-Is</span>
           <div class="pcard-body">
-            <div class="pshot"><img src="images/As-Is.png" alt="기존 허니브라운 웹사이트"></div>
+            <div class="pshot"><img src="images/optimized/c9acf4947de5c547.webp" alt="기존 허니브라운 웹사이트" loading="lazy" decoding="async" width="510" height="663"></div>
             <div class="plist">
               <div class="pitem">
                 <div><span class="pnum">01</span><h3>콘텐츠 이해도 부족</h3></div>
@@ -2282,7 +2242,7 @@
         <div class="pcard">
           <span class="pcard-label">To-Be</span>
           <div class="pcard-body">
-            <div class="pshot"><img src="images/To-Be.png" alt="리디자인 허니브라운 웹사이트"></div>
+            <div class="pshot"><img src="images/optimized/ff55b1019c0414cf.webp" alt="리디자인 허니브라운 웹사이트" loading="lazy" decoding="async" width="510" height="663"></div>
             <div class="plist">
               <div class="pitem">
                 <div><span class="pnum">01</span><h3>콘텐츠 전달력 강화</h3></div>
@@ -2314,7 +2274,7 @@
 
       <div class="tobe-body">
         <div class="tobe-shot">
-          <img src="images/honeybrown_mockup_img.png" alt="리디자인 허니브라운 웹사이트 전체">
+          <img src="images/optimized/231d8d89027c648d.webp" alt="리디자인 허니브라운 웹사이트 전체" loading="lazy" decoding="async" width="1863" height="3527">
         </div>
 
         <div class="tobe-list">
@@ -2432,7 +2392,7 @@
 
   <!-- ===== 프로젝트 상세 (MAC) ===== -->
   <div class="hb-wrap mac-wrap">
-  <section class="hb mac" id="proj-mac" style="background:url('images/MAC_img.png') center/cover no-repeat;">
+  <section class="hb mac" id="proj-mac" data-background="images/optimized/d180e2e39b91f2ae.webp">
     <div class="hb-fade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -2446,9 +2406,9 @@
             <span class="hb-label">Tool</span>
             <span class="hb-div"></span>
             <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma">
-              <img class="tool-ic" src="images/claude.png" alt="Claude">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT">
+              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
+              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
+              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
             </span>
           </div>
           <div class="hb-row">
@@ -2461,10 +2421,10 @@
 
       <div class="hb-mock">
         <div class="hb-laptop">
-          <img class="frame" src="images/mock-up.png" alt="MAC 웹사이트">
-          <div class="hb-screen"><img src="images/MAC_mockup_img.png" alt=""></div>
+          <img class="frame" src="images/optimized/330044fd83935b39.webp" alt="MAC 웹사이트" loading="lazy" decoding="async" width="1536" height="1024">
+          <div class="hb-screen"><img src="images/optimized/ec73aa6cb9e54282.webp" alt="" loading="lazy" decoding="async" width="1863" height="9495"></div>
         </div>
-        <img class="mac-phone" src="images/MAC_iphone.png" alt="MAC 모바일">
+        <img class="mac-phone" src="images/optimized/mac-phone-af89153c1215.webp" alt="MAC 모바일" loading="lazy" decoding="async" width="232" height="462">
       </div>
     </div>
   </section>
@@ -2480,8 +2440,8 @@
           <span class="pcard-label">As-Is</span>
           <div class="pcard-body">
             <div class="pshot mac-asis">
-              <img src="images/Mac_As-Is.png" alt="기존 M·A·C 웹사이트">
-              <img class="pshot-zoom" src="images/Mac_As-is_header_img.png" alt="상단 메뉴바 확대">
+              <img src="images/optimized/a4fd8f1074552b59.webp" alt="기존 M·A·C 웹사이트" loading="lazy" decoding="async" width="1608" height="2566">
+              <img class="pshot-zoom" src="images/Mac_As-is_header_img.png" alt="상단 메뉴바 확대" loading="lazy" decoding="async" width="1274" height="53">
             </div>
             <div class="plist">
               <div class="pitem"><div><span class="pnum">01</span><h3>비주얼 주목도 부족</h3></div><div class="pline"></div><p class="psub">핵심 콘텐츠로의 시선 유도 부족</p><p>메인 비주얼의 강조가 약해 사용자의 시선이 핵심 콘텐츠로<br>자연스럽게 이어지지 않았습니다.</p></div>
@@ -2495,8 +2455,8 @@
           <span class="pcard-label">To-Be</span>
           <div class="pcard-body">
             <div class="pshot mac-asis mac-tobe">
-              <img src="images/Mac_To-Be.png" alt="리디자인 M·A·C 웹사이트">
-              <img class="pshot-zoom" src="images/Mac_To-Be_header_img.png" alt="개선된 상단 메뉴바 확대">
+              <img src="images/optimized/77108b9a4459c828.webp" alt="리디자인 M·A·C 웹사이트" loading="lazy" decoding="async" width="2188" height="4096">
+              <img class="pshot-zoom" src="images/Mac_To-Be_header_img.png" alt="개선된 상단 메뉴바 확대" loading="lazy" decoding="async" width="1867" height="57">
             </div>
             <div class="plist">
               <div class="pitem"><div><span class="pnum">01</span><h3>비주얼 집중도 강화</h3></div><div class="pline"></div><p class="psub">키비주얼 중심의 첫 화면 재구성</p><p>강한 키비주얼을 중심으로 화면을 재구성해<br>첫 진입부터 핵심 제품과 메시지에 시선이 집중되도록 개선했습니다.</p></div>
@@ -2515,7 +2475,7 @@
       <h2 class="tobe-title">To-Be Design</h2>
       <p class="tobe-sub">사용자 경험과 브랜드 아이덴티티를 고려해 정보 구조와 화면 구성을 개선했습니다.</p>
       <div class="tobe-body">
-        <div class="tobe-shot"><img src="images/MAC_mockup_img.png" alt="리디자인 M·A·C 전체 페이지"></div>
+        <div class="tobe-shot"><img src="images/optimized/ec73aa6cb9e54282.webp" alt="리디자인 M·A·C 전체 페이지" loading="lazy" decoding="async" width="1863" height="9495"></div>
         <div class="tobe-list">
           <div class="tb-item" style="--top:13%"><div class="tb-head"><span class="tb-num">01</span><h3>HERO</h3></div><ul><li>브랜드 아이덴티티를 강조하는 대형 비주얼 구성</li><li>대표 제품과 CTA 버튼을 배치하여 제품 페이지 이동 유도</li><li>프로모션 배너를 함께 배치하여 구매를 유도</li></ul></div>
           <div class="tb-item" style="--top:47%"><div class="tb-head"><span class="tb-num">02</span><h3>NEW COLLECTION</h3></div><ul><li>신제품 컬렉션을 별도 섹션으로 구성하여 주목도 향상</li><li>제품 정보와 CTA 버튼을 함께 구성해 구매 전환을 유도</li></ul></div>
@@ -2565,84 +2525,173 @@
     </div>
   </section>
 
-  <!-- ===== GRAPHIC DESIGN 인트로 (MAC 섹션 바로 아래, 새 카테고리 시작) =====
-       PORTFOLIO 표지와 동일한 폰트 + "흩어진 글자 → 스크롤에 따라 중앙으로 모여
-       완성 → 도착 시 미세한 바운스" 인터랙션을 재사용한다. 표지 스크립트와 절대
-       겹치지 않도록 전용 클래스(.graphic-*)로 완전히 분리했다. -->
-  <section class="graphic-wrap" id="graphic" aria-label="GRAPHIC DESIGN">
-    <div class="graphic-pin">
-      <div class="graphic-letters" id="graphicLetters">
-        <span class="graphic-letter"><span class="graphic-letter-bounce">G</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">R</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">A</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">P</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">H</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">I</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">C</span></span>
-        <span class="graphic-space" aria-hidden="true"></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">D</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">E</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">S</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">I</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">G</span></span>
-        <span class="graphic-letter"><span class="graphic-letter-bounce">N</span></span>
+  <!-- ===== Graphic Design ===== -->
+  <section class="graphic-gallery" id="graphic" aria-labelledby="graphicTitle">
+    <div class="graphic-gallery-inner">
+      <header>
+        <h2 id="graphicTitle">GRAPHIC DESIGN</h2>
+      </header>
+      <div class="graphic-toolbar">
+        <div class="graphic-tabs" role="tablist" aria-label="그래픽 디자인 카테고리">
+          <button type="button" class="graphic-tab" role="tab" id="graphic-tab-banner" aria-controls="graphic-panel-banner" aria-selected="true" tabindex="0">배너</button>
+          <button type="button" class="graphic-tab" role="tab" id="graphic-tab-poster" aria-controls="graphic-panel-poster" aria-selected="false" tabindex="-1">포스터</button>
+          <button type="button" class="graphic-tab" role="tab" id="graphic-tab-detail" aria-controls="graphic-panel-detail" aria-selected="false" tabindex="-1">상세페이지</button>
+        </div>
+        <p class="graphic-hint">작품을 클릭하면 크게 볼 수 있어요.</p>
       </div>
-    </div>
-  </section>
-
-  <!-- ===== 그래픽 디자인 작업물 ===== -->
-  <section class="graphic-works" id="graphicWorks">
-    <div class="graphic-works-inner">
-
-      <!-- 01. BANNER DESIGN: 가로형 배너 6개 -->
-      <div class="gw-block">
-        <div class="gw-head"><span class="gw-num">01</span><h3 class="gw-title">BANNER DESIGN</h3></div>
-        <div class="gw-carousel" id="bannerCarousel">
-          <div class="gw-track" id="bannerTrack">
-            <img src="images/graphic_1-1.png" alt="" draggable="false">
-            <img src="images/graphic_1-2.png" alt="" draggable="false">
-            <img src="images/graphic_1-3.png" alt="" draggable="false">
-            <img src="images/graphic_1-4.png" alt="" draggable="false">
-            <img src="images/graphic_1-5.png" alt="" draggable="false">
-            <img src="images/graphic_1-6.png" alt="" draggable="false">
-            <!-- 무한 루프용 복제본(동일 순서) -->
-            <img src="images/graphic_1-1.png" alt="" draggable="false" aria-hidden="true">
-            <img src="images/graphic_1-2.png" alt="" draggable="false" aria-hidden="true">
-            <img src="images/graphic_1-3.png" alt="" draggable="false" aria-hidden="true">
-            <img src="images/graphic_1-4.png" alt="" draggable="false" aria-hidden="true">
-            <img src="images/graphic_1-5.png" alt="" draggable="false" aria-hidden="true">
-            <img src="images/graphic_1-6.png" alt="" draggable="false" aria-hidden="true">
+      <div class="graphic-panels" id="graphicWorks">
+        <div class="graphic-panel" role="tabpanel" id="graphic-panel-banner" aria-labelledby="graphic-tab-banner" tabindex="0">
+          <div class="graphic-banner-row">
+            <div class="graphic-banner-group">
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-1.png" data-title="강아지 덴탈츄 프로모션" aria-label="강아지 덴탈츄 프로모션 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-1.webp" alt="강아지 덴탈츄 프로모션" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>강아지 덴탈츄 프로모션</h3></div>
+              </article>
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-2.png" data-title="게임 한정판 코스튬 프로모션" aria-label="게임 한정판 코스튬 프로모션 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-2.webp" alt="게임 한정판 코스튬 프로모션" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>게임 한정판 코스튬 프로모션</h3></div>
+              </article>
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-3.png" data-title="반려동물 간식 프로모션" aria-label="반려동물 간식 프로모션 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-3.webp" alt="반려동물 간식 프로모션" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>반려동물 간식 프로모션</h3></div>
+              </article>
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-7.png" data-title="수학 교재 시리즈" aria-label="수학 교재 시리즈 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-7.webp" alt="수학 교재 시리즈" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>수학 교재 시리즈</h3></div>
+              </article>
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-8.png" data-title="우유크림라떼 프로모션" aria-label="우유크림라떼 프로모션 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-8.webp" alt="우유크림라떼 프로모션" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>우유크림라떼 프로모션</h3></div>
+              </article>
+            </div>
+          </div>
+          <div class="graphic-banner-row">
+            <div class="graphic-banner-group">
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-4.png" data-title="운동화 시즌 할인" aria-label="운동화 시즌 할인 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-4.webp" alt="운동화 시즌 할인" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>운동화 시즌 할인</h3></div>
+              </article>
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-5.png" data-title="여름 선케어 프로모션" aria-label="여름 선케어 프로모션 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-5.webp" alt="여름 선케어 프로모션" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>여름 선케어 프로모션</h3></div>
+              </article>
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-6.png" data-title="가을 신상 프로모션" aria-label="가을 신상 프로모션 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-6.webp" alt="가을 신상 프로모션" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>가을 신상 프로모션</h3></div>
+              </article>
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-9.png" data-title="봄 시즌 프로모션" aria-label="봄 시즌 프로모션 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-9.webp" alt="봄 시즌 프로모션" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>봄 시즌 프로모션</h3></div>
+              </article>
+              <article class="graphic-card">
+                <button type="button" class="graphic-card-button" data-full="images/graphic_1-10.png" data-title="딥 리페어 헤어팩" aria-label="딥 리페어 헤어팩 크게 보기">
+                  <img src="images/graphic-thumbnails/graphic_1-10.webp" alt="딥 리페어 헤어팩" loading="lazy" decoding="async" width="1200" height="400">
+                </button>
+                <div class="graphic-caption"><h3>딥 리페어 헤어팩</h3></div>
+              </article>
+            </div>
+          </div>
+          <button class="graphic-banner-toggle" type="button" hidden>자동 이동 멈추기</button>
+        </div>
+        <div class="graphic-panel" role="tabpanel" id="graphic-panel-poster" aria-labelledby="graphic-tab-poster" tabindex="0" hidden>
+          <div class="graphic-poster-row">
+            <div class="graphic-poster-group">
+<article class="graphic-card" style="--poster-ratio:0.66638189">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-1.png?v=ecb61df979" data-title="딸기 케이크 포스터" aria-label="딸기 케이크 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-1.webp?v=ecb61df979" alt="딸기 케이크 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              </button>
+              <div class="graphic-caption"><h3>딸기 케이크 포스터</h3></div>
+            </article>
+<article class="graphic-card" style="--poster-ratio:0.66638189">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-2.png?v=14803ceb02" data-title="하동 야생차 문화축제 포스터" aria-label="하동 야생차 문화축제 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-2.webp?v=14803ceb02" alt="하동 야생차 문화축제 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              </button>
+              <div class="graphic-caption"><h3>하동 야생차 문화축제 포스터</h3></div>
+            </article>
+<article class="graphic-card" style="--poster-ratio:0.66652524">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-3.png?v=73fb68b088" data-title="무화과 케이크 포스터" aria-label="무화과 케이크 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-3.webp?v=73fb68b088" alt="무화과 케이크 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              </button>
+              <div class="graphic-caption"><h3>무화과 케이크 포스터</h3></div>
+            </article>
+<article class="graphic-card" style="--poster-ratio:0.66638189">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-4.png?v=9c4c408b4e" data-title="SAME CITY 전시 포스터" aria-label="SAME CITY 전시 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-4.webp?v=9c4c408b4e" alt="SAME CITY 전시 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              </button>
+              <div class="graphic-caption"><h3>SAME CITY 전시 포스터</h3></div>
+            </article>
+<article class="graphic-card" style="--poster-ratio:0.66652524">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-5.png?v=43d5ab41f6" data-title="레몬 아이스크림 포스터" aria-label="레몬 아이스크림 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-5.webp?v=43d5ab41f6" alt="레몬 아이스크림 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              </button>
+              <div class="graphic-caption"><h3>레몬 아이스크림 포스터</h3></div>
+            </article>
+<article class="graphic-card" style="--poster-ratio:0.66652524">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-6.png?v=57cdd574a6" data-title="오렌지 에이드 포스터" aria-label="오렌지 에이드 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-6.webp?v=57cdd574a6" alt="오렌지 에이드 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              </button>
+              <div class="graphic-caption"><h3>오렌지 에이드 포스터</h3></div>
+            </article>
+            </div>
+          </div>
+          <button class="graphic-poster-toggle" type="button" hidden>자동 이동 멈추기</button>
+        </div>
+        <div class="graphic-panel" role="tabpanel" id="graphic-panel-detail" aria-labelledby="graphic-tab-detail" tabindex="0" hidden>
+          <div class="graphic-grid">
+            <article class="graphic-card">
+              <button type="button" class="graphic-card-button" data-full="images/Forest%20Cafe_Thumbnail.png" data-detail="images/%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%EC%B9%B4%ED%8E%98%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80.png" data-title="포레스트 카페 제주 말차 라떼 상세페이지" aria-label="포레스트 카페 제주 말차 라떼 상세페이지 크게 보기">
+                <img src="images/optimized/2bebf66c092158b6.webp" alt="포레스트 카페 제주 말차 라떼 상세페이지" loading="lazy" decoding="async" width="1920" height="1024">
+              </button>
+              <div class="graphic-caption"><h3>포레스트 카페 제주 말차 라떼</h3></div>
+            </article>
+            <article class="graphic-card">
+              <button type="button" class="graphic-card-button" data-full="images/optimized/81cf96b47ca6c814.webp" data-detail="images/%EB%94%94%ED%93%A8%EC%A0%80%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80.png" data-title="리베라 아로마 디퓨저 상세페이지" aria-label="리베라 아로마 디퓨저 상세페이지 크게 보기">
+                <img src="images/optimized/81cf96b47ca6c814.webp" alt="리베라 아로마 디퓨저 상세페이지" loading="lazy" decoding="async" width="1920" height="1024">
+              </button>
+              <div class="graphic-caption"><h3>리베라 아로마 디퓨저</h3></div>
+            </article>
+            <article class="graphic-card">
+              <button type="button" class="graphic-card-button" data-full="images/moren_Thumbnail.png?v=a053298124bb" data-detail="images/%ED%8B%B4%ED%8A%B8%20%EC%83%81%EC%84%B8%ED%8E%98%EC%9D%B4%EC%A7%80.png" data-title="모렌 글래스 틴트 상세페이지" aria-label="모렌 글래스 틴트 상세페이지 크게 보기">
+                <img src="images/optimized/moren-a053298124bb.webp" alt="모렌 글래스 틴트 상세페이지" loading="lazy" decoding="async" width="1920" height="1024">
+              </button>
+              <div class="graphic-caption"><h3>모렌 글래스 틴트</h3></div>
+            </article>
           </div>
         </div>
       </div>
-
-      <!-- 02. POSTER DESIGN: 세로형 포스터 6개 -->
-      <div class="gw-block">
-        <div class="gw-head"><span class="gw-num">02</span><h3 class="gw-title">POSTER DESIGN</h3></div>
-        <div class="gw-carousel" id="posterCarousel">
-          <div class="gw-track" id="posterTrack">
-            <div class="gw-slot"><img src="images/graphic_2-1.png" alt="" draggable="false"></div>
-            <div class="gw-slot"><img src="images/graphic_2-2.png" alt="" draggable="false"></div>
-            <div class="gw-slot"><img src="images/graphic_2-3.png" alt="" draggable="false"></div>
-            <div class="gw-slot"><img src="images/graphic_2-4.png" alt="" draggable="false"></div>
-            <div class="gw-slot"><img src="images/graphic_2-5.png" alt="" draggable="false"></div>
-            <div class="gw-slot"><img src="images/graphic_2-6.png" alt="" draggable="false"></div>
-            <!-- 무한 루프용 복제본(동일 순서) -->
-            <div class="gw-slot" aria-hidden="true"><img src="images/graphic_2-1.png" alt="" draggable="false"></div>
-            <div class="gw-slot" aria-hidden="true"><img src="images/graphic_2-2.png" alt="" draggable="false"></div>
-            <div class="gw-slot" aria-hidden="true"><img src="images/graphic_2-3.png" alt="" draggable="false"></div>
-            <div class="gw-slot" aria-hidden="true"><img src="images/graphic_2-4.png" alt="" draggable="false"></div>
-            <div class="gw-slot" aria-hidden="true"><img src="images/graphic_2-5.png" alt="" draggable="false"></div>
-            <div class="gw-slot" aria-hidden="true"><img src="images/graphic_2-6.png" alt="" draggable="false"></div>
-          </div>
-        </div>
-      </div>
-
+      <footer class="graphic-footer">
+        <span>PARK CHAEWON — GRAPHIC DESIGN</span>
+        <button type="button" class="graphic-top">BACK TO TOP ↑</button>
+      </footer>
     </div>
   </section>
+  <dialog class="graphic-lightbox" aria-labelledby="graphicLightboxTitle">
+    <div class="graphic-lightbox-header">
+      <p class="graphic-lightbox-title" id="graphicLightboxTitle"></p>
+      <button type="button" class="graphic-lightbox-close" aria-label="확대 이미지 닫기" autofocus>×</button>
+    </div>
+    <div class="graphic-lightbox-body"><img class="graphic-lightbox-image" alt=""><img class="graphic-lightbox-detail" alt="" hidden></div>
+  </dialog>
 
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="scripts/vendor/gsap-3.12.5.min.js"></script>
   <script>
     // ===== 새로고침해도 보던 위치 그대로 유지 =====
     // 인트로가 스크롤을 잠그는 구조라 브라우저 기본 복원이 맨 위로 튕기므로,
@@ -2682,6 +2731,23 @@
         window.addEventListener('load', () => { safeRestore(); setTimeout(safeRestore, 300); });
       }
       return y;
+    })();
+
+
+    // Large project backgrounds load shortly before their section enters view.
+    (function () {
+      const sections = document.querySelectorAll('[data-background]');
+      const load = section => {
+        section.style.backgroundImage = 'url("' + section.dataset.background + '")';
+        section.removeAttribute('data-background');
+      };
+      if (!('IntersectionObserver' in window)) { sections.forEach(load); return; }
+      const backgrounds = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) { load(entry.target); backgrounds.unobserve(entry.target); }
+        });
+      }, { rootMargin:'900px 0px' });
+      sections.forEach(section => backgrounds.observe(section));
     })();
 
     // 여러 섹션(hb-wrap 등)의 스크롤 진행도 계산에서 공용으로 쓰는 유틸
@@ -2763,11 +2829,11 @@
 
       // 커스텀 폰트가 실제로 적용된 뒤 글자 위치를 측정해야 정확하므로
       // 폰트 로드가 끝난 다음 애니메이션을 구성한다. 다만 로드가 예상보다
-      // 오래 걸려도 화면이 계속 잠겨있지만 않도록 최대 1.5초까지만 기다린다.
-      const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+      // 오래 걸려도 화면이 계속 잠겨있지만 않도록 인트로 제목 폰트만 최대 0.5초까지 기다린다.
+      const fontsReady = document.fonts ? document.fonts.load('400 96px "CloudsofaNamgim"') : Promise.resolve();
       const ready = Promise.race([
         fontsReady,
-        new Promise((resolve) => setTimeout(resolve, 1500)),
+        new Promise((resolve) => setTimeout(resolve, 500)),
       ]);
       ready.then(init).catch(init);
 
@@ -2925,117 +2991,224 @@
       } // end init()
     })();
 
-    // GRAPHIC DESIGN 인트로: 글자가 흩어졌다 모이는 스크롤 잠금 연출은
-    // 완전히 제거했다. 이제 이 섹션은 그냥 처음부터 "GRAPHIC DESIGN"
-    // 글자가 제자리에 놓여있는 평범한 정적 타이틀이고, 스크롤도 잠기지
-    // 않고 완전히 자유롭게 지나간다.
-
-    // ===== GRAPHIC DESIGN 작업물 갤러리: 느리고 자연스러운 무한 가로 스크롤
-    // (마우스 오버 시 부드럽게 정지 / 벗어나면 부드럽게 재생, 드래그·휠 가로
-    // 스크롤도 그대로 허용). scrollLeft를 아주 조금씩 증가시키다가 콘텐츠를
-    // 정확히 두 벌 복제해둔 절반 지점을 넘으면 반 폭만큼 되돌려서 이어붙이는
-    // 방식이라, 이미지 폭이 제각각이어도 이음매 없이 무한 루프처럼 보인다.
-    // 페이지 전체의 세로 스크롤에는 전혀 관여하지 않는다(overflow-y:hidden).
+    // 그래픽 디자인: 카테고리 전환과 원본 이미지 확대
     (function () {
-      function setupCarousel(carousel, track, speed) {
-        if (!carousel || !track) return;
-
-        let isHover = false;
-        let isDragging = false;
-        let userActive = false;   // 드래그/수동 스크롤 직후에도 잠깐은 자동 재생을 쉬어준다
-        let userActiveTimer = null;
-        let dragStartX = 0;
-        let dragStartScroll = 0;
-        let currentSpeed = 0;     // 목표 속도로 부드럽게 가/감속시키기 위한 현재 속도
-        let last = null;
-        // 자동 재생 스스로가 만드는 scroll 이벤트를, 사용자가 직접 스크롤한 것으로
-        // 착각해 스스로를 계속 멈춰 세우지 않도록 하는 짧은 시간 창(guard window).
-        // 이게 없으면 자동 이동이 만든 scroll 이벤트가 매 프레임 "사용자 조작"으로
-        // 오인되어 속도가 0으로 되돌아가길 반복해 사실상 거의 움직이지 않게 된다.
-        let selfScrollUntil = 0;
-        function markSelfScroll() { selfScrollUntil = performance.now() + 50; }
-
-        function markUserActive() {
-          userActive = true;
-          clearTimeout(userActiveTimer);
-          userActiveTimer = setTimeout(() => { userActive = false; }, 1200);
+      const gallery = document.getElementById('graphic');
+      const tabs = Array.from(gallery.querySelectorAll('[role="tab"]'));
+      const panels = Array.from(gallery.querySelectorAll('[role="tabpanel"]'));
+      const dialog = document.querySelector('.graphic-lightbox');
+      const fullImage = dialog.querySelector('.graphic-lightbox-image');
+      const detailImage = dialog.querySelector('.graphic-lightbox-detail');
+      const title = dialog.querySelector('.graphic-lightbox-title');
+      let previousOverflow = '';
+      const panelsContainer = gallery.querySelector('.graphic-panels');
+      let panelHeightFrame = 0;
+      function keepPanelHeight() {
+        let tallest = 0;
+        const width = panelsContainer.clientWidth;
+        panels.forEach(panel => {
+          const oldStyle = panel.style.cssText;
+          panel.style.cssText += ';position:absolute;visibility:hidden;display:block;width:' + width + 'px;';
+          tallest = Math.max(tallest, panel.offsetHeight);
+          panel.style.cssText = oldStyle;
+        });
+        panelsContainer.style.minHeight = (tallest + parseFloat(getComputedStyle(panelsContainer).paddingTop)) + 'px';
+      }
+      function schedulePanelHeight() {
+        cancelAnimationFrame(panelHeightFrame);
+        panelHeightFrame = requestAnimationFrame(keepPanelHeight);
+      }
+      gallery.querySelectorAll('img').forEach(image => image.addEventListener('load', schedulePanelHeight));
+      window.addEventListener('resize', schedulePanelHeight);
+      if (document.fonts) document.fonts.ready.then(schedulePanelHeight);
+      keepPanelHeight();
+      function selectTab(tab, moveFocus) {
+        tabs.forEach(item => {
+          const selected = item === tab;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+        });
+        panels.forEach(panel => { panel.hidden = panel.id !== tab.getAttribute('aria-controls'); });
+        if (moveFocus) tab.focus({ preventScroll:true });
+      }
+      tabs.forEach((tab, index) => {
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', event => {
+          let next;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = tabs.length - 1;
+          if (next !== undefined) { event.preventDefault(); selectTab(tabs[next], true); }
+        });
+      });
+      const banner = gallery.querySelector('#graphic-panel-banner');
+      const bannerRows = Array.from(banner.querySelectorAll('.graphic-banner-row'));
+      const bannerToggle = banner.querySelector('.graphic-banner-toggle');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const bannerTracks = bannerRows.map(row => {
+        const original = row.firstElementChild;
+        const duplicate = original.cloneNode(true);
+        duplicate.setAttribute('aria-hidden', 'true');
+        duplicate.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
+        row.append(duplicate);
+        return { row, original, duplicate };
+      });
+      let bannerPlaying = !reducedMotion.matches;
+      let bannerFrame = 0;
+      let bannerVisible = false;
+      let previousTime = 0;
+      let fractionalPixels = 0;
+      let bannerTouchTime = 0;
+      function animateBanners(now) {
+        const step = Math.min(now - (previousTime || now), 50) * 0.07;
+        previousTime = now;
+        const hovering = window.matchMedia('(hover: hover)').matches && bannerRows.some(row => row.matches(':hover'));
+        if (!hovering && !bannerRows.some(row => row.matches(':focus-within')) &&
+            !dialog.open && now > bannerTouchTime) {
+          fractionalPixels += step;
+          const pixels = Math.floor(fractionalPixels);
+          fractionalPixels -= pixels;
+          if (pixels) bannerTracks.forEach(({ row, original }) => {
+            const cycle = original.getBoundingClientRect().width;
+            if (cycle) row.scrollLeft = (row.scrollLeft + pixels) % cycle;
+          });
         }
-
-        function wrap() {
-          const half = track.scrollWidth / 2;
-          if (half <= 0) return;
-          if (carousel.scrollLeft >= half) { markSelfScroll(); carousel.scrollLeft -= half; }
-          else if (carousel.scrollLeft < 0) { markSelfScroll(); carousel.scrollLeft += half; }
+        bannerFrame = requestAnimationFrame(animateBanners);
+      }
+      function updateBannerMotion() {
+        bannerToggle.textContent = bannerPlaying ? '자동 이동 멈추기' : '자동 이동 재생';
+        if (bannerPlaying && bannerVisible && !document.hidden) {
+          if (!bannerFrame) bannerFrame = requestAnimationFrame(animateBanners);
+        } else if (bannerFrame) {
+          cancelAnimationFrame(bannerFrame);
+          bannerFrame = 0;
+          previousTime = 0;
         }
+      }
+      bannerToggle.hidden = false;
+      bannerToggle.addEventListener('click', () => {
+        bannerPlaying = !bannerPlaying;
+        updateBannerMotion();
+      });
+      bannerRows.forEach(row => {
+        row.addEventListener('touchstart', () => { bannerTouchTime = Infinity; }, { passive:true });
+        ['touchend', 'touchcancel'].forEach(event => {
+          row.addEventListener(event, () => { bannerTouchTime = performance.now() + 1600; }, { passive:true });
+        });
+      });
+      new IntersectionObserver(([entry]) => {
+        bannerVisible = entry.isIntersecting;
+        updateBannerMotion();
+      }).observe(banner);
+      document.addEventListener('visibilitychange', updateBannerMotion);
+      reducedMotion.addEventListener('change', event => {
+        bannerPlaying = !event.matches;
+        updateBannerMotion();
+      });
 
-        function tick(now) {
-          if (last == null) last = now;
-          const dt = Math.min(0.05, (now - last) / 1000);
-          last = now;
-          const target = (!isHover && !isDragging && !userActive) ? speed : 0;
-          currentSpeed += (target - currentSpeed) * Math.min(1, dt * 4);
-          if (Math.abs(currentSpeed) > 0.01) {
-            markSelfScroll();
-            carousel.scrollLeft += currentSpeed * dt;
-            wrap();
+      (function setupPosterLoop() {
+      const poster = gallery.querySelector('#graphic-panel-poster');
+      const posterRows = Array.from(poster.querySelectorAll('.graphic-poster-row'));
+      const posterToggle = poster.querySelector('.graphic-poster-toggle');
+      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      const posterTracks = posterRows.map(row => {
+        const original = row.firstElementChild;
+        const duplicate = original.cloneNode(true);
+        duplicate.setAttribute('aria-hidden', 'true');
+        duplicate.querySelectorAll('button').forEach(button => { button.tabIndex = -1; });
+        row.append(duplicate);
+        return { row, original, duplicate };
+      });
+      let posterPlaying = !reducedMotion.matches;
+      let posterFrame = 0;
+      let posterVisible = false;
+      let previousTime = 0;
+      let fractionalPixels = 0;
+      let posterTouchTime = 0;
+      function animatePosters(now) {
+        const step = Math.min(now - (previousTime || now), 50) * 0.07;
+        previousTime = now;
+        const hovering = window.matchMedia('(hover: hover)').matches && posterRows.some(row => row.matches(':hover'));
+        if (!hovering && !posterRows.some(row => row.matches(':focus-within')) &&
+            !dialog.open && now > posterTouchTime) {
+          fractionalPixels += step;
+          const pixels = Math.floor(fractionalPixels);
+          fractionalPixels -= pixels;
+          if (pixels) posterTracks.forEach(({ row, original }) => {
+            const cycle = original.getBoundingClientRect().width;
+            if (cycle) row.scrollLeft = (row.scrollLeft + pixels) % cycle;
+          });
+        }
+        posterFrame = requestAnimationFrame(animatePosters);
+      }
+      function updatePosterMotion() {
+        posterToggle.textContent = posterPlaying ? '자동 이동 멈추기' : '자동 이동 재생';
+        if (posterPlaying && posterVisible && !document.hidden) {
+          if (!posterFrame) posterFrame = requestAnimationFrame(animatePosters);
+        } else if (posterFrame) {
+          cancelAnimationFrame(posterFrame);
+          posterFrame = 0;
+          previousTime = 0;
+        }
+      }
+      posterToggle.hidden = false;
+      posterToggle.addEventListener('click', () => {
+        posterPlaying = !posterPlaying;
+        updatePosterMotion();
+      });
+      posterRows.forEach(row => {
+        row.addEventListener('touchstart', () => { posterTouchTime = Infinity; }, { passive:true });
+        ['touchend', 'touchcancel'].forEach(event => {
+          row.addEventListener(event, () => { posterTouchTime = performance.now() + 1600; }, { passive:true });
+        });
+      });
+      new IntersectionObserver(([entry]) => {
+        posterVisible = entry.isIntersecting;
+        updatePosterMotion();
+      }).observe(poster);
+      document.addEventListener('visibilitychange', updatePosterMotion);
+      reducedMotion.addEventListener('change', event => {
+        posterPlaying = !event.matches;
+        updatePosterMotion();
+      });
+
+      })();
+
+      gallery.querySelectorAll('.graphic-card-button').forEach(button => {
+        button.addEventListener('click', () => {
+          fullImage.src = button.dataset.full;
+          fullImage.alt = button.dataset.title;
+          detailImage.hidden = !button.dataset.detail;
+          if (button.dataset.detail) {
+            detailImage.src = button.dataset.detail;
+            detailImage.alt = button.dataset.title + ' 전체';
+          } else {
+            detailImage.removeAttribute('src');
+            detailImage.alt = '';
           }
-          requestAnimationFrame(tick);
-        }
-        requestAnimationFrame(tick);
-
-        carousel.addEventListener('mouseenter', () => { isHover = true; });
-        carousel.addEventListener('mouseleave', () => { isHover = false; });
-
-        // 사용자가 휠/트랙패드로 직접 가로 스크롤한 경우: 네이티브 동작을
-        // 그대로 두고, 루프 이음매만 계속 맞춰주면서 잠깐 자동 재생을 멈춘다.
-        // (guard window 안에 있으면 우리가 직접 만든 scroll 이벤트이므로 무시)
-        carousel.addEventListener('scroll', () => {
-          if (performance.now() < selfScrollUntil) return;
-          wrap();
-          if (!isDragging) markUserActive();
-        }, { passive: true });
-
-        // 마우스로 직접 드래그해서 넘기는 것도 허용
-        carousel.addEventListener('mousedown', (e) => {
-          isDragging = true;
-          userActive = true;
-          dragStartX = e.clientX;
-          dragStartScroll = carousel.scrollLeft;
-          carousel.classList.add('dragging');
+          title.textContent = button.dataset.title;
+          previousOverflow = document.body.style.overflow;
+          dialog.showModal();
+          dialog.scrollTop = 0;
+          document.body.style.overflow = 'hidden';
         });
-        window.addEventListener('mousemove', (e) => {
-          if (!isDragging) return;
-          carousel.scrollLeft = dragStartScroll - (e.clientX - dragStartX);
-          wrap();
-        });
-        window.addEventListener('mouseup', () => {
-          if (!isDragging) return;
-          isDragging = false;
-          carousel.classList.remove('dragging');
-          markUserActive();
-        });
-      }
-
-      setupCarousel(document.getElementById('bannerCarousel'), document.getElementById('bannerTrack'), 110);
-      setupCarousel(document.getElementById('posterCarousel'), document.getElementById('posterTrack'), 110);
-
-      // 세로형 포스터가 아직 3개뿐이라, 나머지 3개의 빈 슬롯은 임의의 비율을
-      // 지어내지 않고 실제 포스터 1개가 렌더링된 너비를 그대로 재사용한다.
-      const posterTrack = document.getElementById('posterTrack');
-      if (posterTrack) {
-        const realImg = posterTrack.querySelector('.gw-slot:not(.empty) img');
-        if (realImg) {
-          const applyEmptyWidth = () => {
-            const w = realImg.getBoundingClientRect().width;
-            if (w > 0) {
-              posterTrack.querySelectorAll('.gw-slot.empty').forEach((s) => { s.style.width = w + 'px'; });
-            }
-          };
-          if (realImg.complete) applyEmptyWidth();
-          else realImg.addEventListener('load', applyEmptyWidth);
-          window.addEventListener('resize', applyEmptyWidth);
-        }
-      }
+      });
+      dialog.querySelector('.graphic-lightbox-close').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', event => {
+        if (event.target !== dialog) return;
+        const rect = dialog.getBoundingClientRect();
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+      });
+      dialog.addEventListener('close', () => {
+        document.body.style.overflow = previousOverflow;
+        fullImage.removeAttribute('src');
+        detailImage.removeAttribute('src');
+        detailImage.hidden = true;
+      });
+      gallery.querySelector('.graphic-top').addEventListener('click', () => {
+        gallery.scrollIntoView({ behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' });
+      });
     })();
 
     // 목차: 스크롤로 진입하면 항목들이 아래에서 순서대로 스르륵 등장
@@ -3047,14 +3220,22 @@
       ioIndex.observe(indexSec);
     }
 
-    // 이력서 섹션이 보이면 순서대로 등장
-    const resume = document.querySelector('.resume');
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => {
-        if (e.isIntersecting) { resume.classList.add('reveal'); io.disconnect(); }
-      });
-    }, { threshold: 0.15 });
-    io.observe(resume);
+    // 이력 항목: 화면에 들어오는 순서대로 한 번씩 부드럽게 등장
+    (function () {
+      const resume = document.querySelector('.resume');
+      if (!resume) return;
+      const targets = [resume.querySelector('.left'), ...resume.querySelectorAll('.right .block')].filter(Boolean);
+      const observer = new IntersectionObserver(entries => {
+        const entering = entries.filter(entry => entry.isIntersecting)
+          .sort((a, b) => targets.indexOf(a.target) - targets.indexOf(b.target));
+        entering.forEach((entry, index) => {
+          entry.target.style.transitionDelay = (index * 220) + 'ms';
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        });
+      }, { threshold:.12, rootMargin:'0px 0px -40px 0px' });
+      targets.forEach(target => observer.observe(target));
+    })();
 
     // 프로젝트 상세(Honeybrown / MAC 등): 섹션이 고정된 채 노트북 화면 이미지가
     // 위→아래 끝까지 스크롤되고, 다 내려가면 고정이 풀리며 다음 섹션으로 넘어감
