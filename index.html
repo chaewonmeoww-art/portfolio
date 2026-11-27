@@ -1322,6 +1322,836 @@
 
   .graphic-lightbox-detail { display:block; width:100%; max-width:800px; height:auto; margin:24px auto 0; }
   .graphic-lightbox-detail[hidden] { display:none; }
+
+  /* TRACKSY: app architecture and the adjacent design system. */
+  .tky-architecture {background:#F7F5FE;padding:clamp(56px,5vw,100px) 8vw clamp(56px,5vw,100px);}
+  .tky-architecture-inner {max-width:1700px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:clamp(32px,3.6vw,72px);align-items:stretch;}
+  .tky-architecture h2 {color:#723BE4;font-size:clamp(25px,1.75vw,36px);font-weight:800;line-height:1.2;margin:0;}
+  .tky-map {display:flex;flex-direction:column;}
+  .tky-map-description {font-size:clamp(14px,.9vw,20px);color:#5f5680;margin-top:18px;}
+  .tky-map-root {position:relative;width:max-content;margin:24px auto 0;padding:13px 23px;border-radius:13px;background:#723BE4;color:#fff;font-size:clamp(20px,1.35vw,30px);font-weight:800;box-shadow:0 14px 34px #723be412;}
+  .tky-map-root::after {content:'';position:absolute;width:2px;height:37px;background:#ded5f8;left:50%;top:100%;}
+  .tky-map-columns {list-style:none;flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(8px,.65vw,16px);margin-top:36px;padding-top:26px;border-top:2px solid #e2daf9;}
+  .tky-map-column {min-width:0;display:flex;flex-direction:column;}
+  .tky-map-node {position:relative;min-height:clamp(116px,6.5vw,145px);padding:16px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#fff;border:1px solid #e2daf9;border-radius:14px;gap:12px;text-align:center;}
+  .tky-map-star {position:absolute;right:11px;top:8px;color:#a98ce8;font-size:22px;}
+  .tky-map-number {display:grid;place-items:center;width:clamp(33px,2.05vw,48px);height:clamp(33px,2.05vw,48px);border-radius:50%;background:#723BE4;color:#fff;font-size:clamp(18px,1.1vw,25px);font-weight:700;}
+  .tky-map-node h3 {color:#723BE4;font-size:clamp(16px,1.05vw,24px);font-weight:800;line-height:1.3;}
+  .tky-map-route {font-size:clamp(11px,.78vw,17px);color:#9282b3;letter-spacing:.04em;}
+  .tky-map-items {list-style:none;display:grid;flex:1;grid-template-rows:repeat(5,minmax(40px,1fr));gap:clamp(8px,.55vw,13px);margin-top:clamp(10px,.65vw,16px);}
+  .tky-map-items li {min-height:clamp(40px,2.6vw,58px);padding:8px 5px;display:flex;align-items:center;justify-content:center;text-align:center;background:#f0ecfa;border:1px solid #e2daf9;border-radius:10px;font-size:clamp(12px,.85vw,18px);line-height:1.45;color:#5f5680;word-break:keep-all;}
+  .tky-map-system .dsys-title {margin-bottom:clamp(28px,1.7vw,42px);}
+  .tky-map-system-cards {display:grid;gap:24px;}
+  .tky-map-system .ds-card {border-radius:20px;padding:clamp(18px,1.2vw,26px);min-width:0;}
+  .tky-map-system .ds-aa {gap:20px;}
+  .tky-map-system .ds-aa .aa {font-size:clamp(54px,3.5vw,82px);}
+  .tky-map-system .ds-aa .a2z {min-width:0;}
+  .tky-map-system .ds-aa .a2z .t {font-size:clamp(23px,1.45vw,34px);}
+  .tky-map-system .ds-aa .a2z .d {word-break:keep-all;}
+  .tky-map-system .ds-h {font-size:clamp(17px,1.15vw,21px);margin-bottom:18px;}
+  .tky-map-system .ds-aa {padding-bottom:16px;gap:16px;}
+  .tky-map-system .ds-aa .aa {font-size:clamp(48px,3.1vw,64px);}
+  .tky-map-system .ds-aa .a2z .t {font-size:clamp(20px,1.3vw,27px);}
+  .tky-map-system .ds-w {padding:12px 0;}
+  .tky-map-system .ds-w .kr {font-size:clamp(18px,1.35vw,23px);}
+  .tky-map-system .ds-w .en {font-size:clamp(16px,1.1vw,19px);}
+  .tky-map-system .ds-sw .chip {height:clamp(44px,3.4vw,60px);}
+  .tky-map-system .ds-group + .ds-group {margin-top:20px;}
+  .tky-map-system-cards {gap:20px;}
+  @media(max-width:1100px) {
+    .tky-architecture-inner {grid-template-columns:1fr;gap:48px;max-width:1000px;}
+    .tky-map-system-cards {grid-template-columns:1fr 1fr;align-items:stretch;}
+    .tky-map-node {min-height:150px;}
+  }
+  @media(max-width:600px) {
+    .tky-architecture {padding:56px 20px;}
+    .tky-map {overflow-x:auto;padding-bottom:12px;}
+    .tky-map-columns {min-width:650px;}
+    .tky-map-root {margin-left:220px;}
+    .tky-map-system-cards {grid-template-columns:1fr;}
+    .tky-map-description {font-size:14px;}
+  }
+
+
+  /* TRACKSY overview: chat-like typing followed by a quiet, staggered reveal. */
+  .tov-title .tov-typed-char {opacity:0;position:relative;}
+  .tov-title .tov-typed-char.is-visible {opacity:1;}
+  .tov-title .tov-typed-char.is-caret::after {content:'';position:absolute;right:-2px;top:.12em;height:.9em;border-right:2px solid #723BE4;animation:tov-caret .65s step-end infinite;}
+  .tov-desc.is-preparing .tov-description-line {display:block;opacity:0;transform:translateY(10px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--line) * 130ms);}
+  .tov-desc.is-revealed .tov-description-line {opacity:1;transform:translateY(0);}
+  @keyframes tov-caret {50% {opacity:0;}}
+  @media(prefers-reduced-motion:reduce) {
+    .tov-title .tov-typed-char {opacity:1;}
+    .tov-title .tov-typed-char.is-caret::after {display:none;}
+    .tov-desc.is-preparing .tov-description-line {opacity:1;transform:none;transition:none;}
+  }
+
+
+  .proc-tracksy .tov-char.is-awaiting-typing {opacity:0;transform:translateY(24px);transition:opacity .95s ease,transform .95s cubic-bezier(.2,.7,.2,1);transition-delay:.15s;}
+  .proc-tracksy .tov-char.is-character-revealed {opacity:1;transform:translateY(0);}
+  @media(prefers-reduced-motion:reduce) {
+    .proc-tracksy .tov-char.is-awaiting-typing {opacity:1;transform:none;transition:none;}
+  }
+
+
+  /* TRACKSY Background: a text-led research section beneath the app diagram. */
+  .tky-background {background:#151020;color:#fff;padding:clamp(64px,6vw,110px) 8vw;}
+  .tky-background-inner {max-width:1700px;margin:0 auto;}
+  .tky-background-heading {text-align:center;margin-bottom:clamp(36px,3.3vw,64px);}
+  .tky-background-heading>p {color:#9368ff;font-size:clamp(17px,1.25vw,23px);font-weight:700;margin-bottom:24px;}
+  .tky-background-heading h2 {font-size:clamp(26px,2.45vw,46px);line-height:1.5;font-weight:800;word-break:keep-all;}
+  .tky-background-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;}
+  .tky-background-card {background:#1d1529;border:1px solid #3a2d4c;border-radius:20px;padding:clamp(24px,2vw,38px);min-width:0;}
+  .tky-background-card h3 {font-size:clamp(17px,1.25vw,23px);line-height:1.5;font-weight:700;word-break:keep-all;}
+  .tky-background-card h3>span {color:#9368ff;margin-right:5px;}
+  .tky-background-description {color:#a59ab4;font-size:clamp(14px,1vw,17px);line-height:1.65;margin-top:14px;word-break:keep-all;}
+  .tky-record-summary {margin-top:32px;}
+  .tky-background-caption {color:#9b88b7;font-size:11px;letter-spacing:.15em;}
+  .tky-record-metrics {display:grid;grid-template-columns:repeat(3,1fr);margin:22px 0 28px;}
+  .tky-record-metrics>span {text-align:center;font-size:clamp(18px,1.5vw,26px);font-weight:600;border-right:1px solid #443350;}
+  .tky-record-metrics>span:last-child {border:0;}
+  .tky-record-metrics small {display:block;font-size:9px;letter-spacing:.08em;color:#a899be;margin-top:8px;font-weight:400;}
+  .tky-record-message {border-top:1px solid #3a2d4c;padding-top:22px;line-height:1.8;color:#b5a7c8;font-size:clamp(14px,1vw,17px);}
+  .tky-record-message strong {color:#e2d4ff;font-weight:600;}
+  .tky-sharing-needs {list-style:none;display:grid;gap:0;margin-top:24px;}
+  .tky-sharing-needs li {padding:19px 0;border-bottom:1px solid #3a2d4c;color:#ddd1ed;font-size:clamp(13px,.95vw,16px);line-height:1.5;word-break:keep-all;}
+  .tky-sharing-needs li:last-child {border-bottom:0;}
+  .tky-sharing-needs li>span {color:#9368ff;font-size:12px;margin-right:14px;}
+  .tky-background-chat {display:grid;gap:24px;margin-top:32px;}
+  .tky-chat-row {display:flex;align-items:flex-start;gap:12px;}
+  .tky-chat-speaker {font-size:14px;line-height:1.5;min-width:30px;padding-top:13px;}
+  .tky-chat-row p {background:#f2eff6;color:#21182d;border-radius:0 20px 20px 20px;padding:17px 18px;font-size:clamp(13px,.95vw,16px);line-height:1.6;word-break:keep-all;}
+  .tky-background.is-motion-ready .tky-background-heading,
+  .tky-background.is-motion-ready .tky-background-card {opacity:0;transform:translateY(24px);transition:opacity .75s ease,transform .75s cubic-bezier(.2,.7,.2,1);}
+  .tky-background.is-motion-ready .tky-background-card {transform:translateX(-28px);transition-duration:.7s;transition-delay:calc(.2s + var(--card) * .35s);}
+  .tky-background.is-motion-ready .tky-chat-row {opacity:0;transform:translateY(10px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(1.5s + var(--bubble) * .3s);}
+  .tky-background.is-in-view .tky-background-heading,
+  .tky-background.is-in-view .tky-background-card,
+  .tky-background.is-in-view .tky-chat-row {opacity:1;transform:none;}
+  @media(max-width:1000px) {
+    .tky-background {padding:64px 6vw;}
+    .tky-background-grid {grid-template-columns:1fr;max-width:680px;margin:0 auto;}
+    .tky-background-heading h2 {font-size:clamp(24px,3vw,34px);}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .tky-background.is-motion-ready .tky-background-heading,
+    .tky-background.is-motion-ready .tky-background-card,
+    .tky-background.is-motion-ready .tky-chat-row {opacity:1;transform:none;transition:none;}
+  }
+
+
+  /* Background onward: use the existing TRACKSY palette. */
+  .tky-background {background:linear-gradient(135deg,#F0EEFD 0%,#e8e1fc 40%,#C4B6FC 75%,#7E76E0 100%);color:#2b2540;}
+  .tky-background-heading>p,.tky-background-card h3>span {color:#723BE4;}
+  .tky-background-card {background:rgba(255,255,255,.82);border-color:#ded6f5;box-shadow:0 12px 32px rgba(86,62,145,.06);}
+  .tky-background-description {color:#716587;}
+  .tky-background-caption {color:#8a76ac;}
+  .tky-record-metrics>span {border-color:#ddd3ef;}
+  .tky-record-metrics small {color:#8a7b9f;}
+  .tky-record-message {border-color:#e2d9f1;color:#77658f;}
+  .tky-record-message strong {color:#723BE4;}
+  .tky-sharing-needs li {border-color:#e2d9f1;color:#5f5075;}
+  .tky-sharing-needs li>span {color:#723BE4;}
+  .tky-chat-row p {background:#F0EEFD;color:#443456;}
+
+
+  /* A closer, vertically balanced overview with a compact three-step story. */
+  .process.proc-tracksy {min-height:0;padding:clamp(80px,6vw,120px) 6vw 40px;}
+  .proc-tracksy .process-inner {max-width:1500px;}
+  .proc-tracksy .tov-top {align-items:center;gap:clamp(32px,3.5vw,64px);margin-bottom:0;}
+  .proc-tracksy .tov-char {flex:0 0 clamp(320px,32vw,520px);min-height:440px;}
+  .proc-tracksy .tov-desc {margin-bottom:26px;}
+  .proc-tracksy + .tky-architecture {padding-top:40px;}
+  .tov-flow {display:flex;align-items:center;gap:clamp(10px,1vw,20px);list-style:none;flex-wrap:wrap;transition:opacity .65s ease .45s,transform .65s ease .45s;}
+  .tov-flow>li:not(.tov-flow-arrow) {display:flex;align-items:center;gap:10px;color:#5c447f;background:#ede7fb;border:1px solid #e1d6f8;border-radius:12px;padding:12px 16px;font-size:clamp(13px,.95vw,16px);font-weight:600;}
+  .tov-flow>li>span {color:#9b83c7;font-size:10px;font-weight:500;letter-spacing:.04em;}
+  .tov-flow-arrow {color:#a58bcf;font-size:20px;}
+  .tov-desc.is-preparing + .tov-flow {opacity:0;transform:translateY(8px);}
+  .tov-desc.is-revealed + .tov-flow {opacity:1;transform:none;}
+  .proc-tracksy .tov-char.is-character-revealed img {animation:tov-gentle-float 6s ease-in-out 1.1s infinite;}
+  @keyframes tov-gentle-float {0%,100% {transform:translateY(0);}50% {transform:translateY(-6px);}}
+  @media(max-width:1000px) {
+    .proc-tracksy .tov-top {flex-direction:column;align-items:stretch;gap:30px;}
+    .proc-tracksy .tov-char {flex:none;width:min(100%,480px);min-height:400px;align-self:center;}
+    .proc-tracksy .tov-lead {max-width:650px;}
+  }
+  @media(max-width:600px) {
+    .process.proc-tracksy {padding:72px 24px 24px;}
+    .proc-tracksy .tov-char {min-height:340px;}
+    .proc-tracksy .tov-bubble {font-size:13px;padding:18px 22px;}
+    .tov-flow {gap:8px;}
+    .tov-flow>li:not(.tov-flow-arrow) {padding:10px;gap:6px;font-size:12px;}
+    .tov-flow-arrow {font-size:16px;}
+    .proc-tracksy + .tky-architecture {padding-top:32px;}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .proc-tracksy .tov-char.is-character-revealed img {animation:none;}
+    .tov-desc.is-preparing + .tov-flow {opacity:1;transform:none;transition:none;}
+  }
+
+
+  .tky-architecture.is-architecture-pending .tky-map,
+  .tky-architecture.is-architecture-pending .tky-map-system {opacity:0;transform:translateY(24px);transition:opacity .85s ease,transform .85s cubic-bezier(.2,.7,.2,1);}
+  .tky-architecture.is-architecture-pending .tky-map-system {transition-delay:.16s;}
+  .tky-architecture.is-architecture-visible .tky-map,
+  .tky-architecture.is-architecture-visible .tky-map-system {opacity:1;transform:none;}
+  @media(prefers-reduced-motion:reduce) {
+    .tky-architecture.is-architecture-pending .tky-map,
+    .tky-architecture.is-architecture-pending .tky-map-system {opacity:1;transform:none;transition:none;}
+  }
+
+
+  /* Vertical question-and-answer chat, revealed by each scroll position. */
+  .tky-background-grid {display:flex;flex-direction:column;gap:clamp(48px,5vw,80px);max-width:900px;margin:0 auto;}
+  .tky-background-card {padding:0;background:none;border:0;box-shadow:none;border-radius:0;}
+  .tky-background-card h3 {position:relative;display:table;max-width:calc(100% - 24px);padding:18px 25px;border-radius:22px 22px 22px 5px;background:#723BE4;color:#fff;font-size:clamp(17px,1.3vw,23px);box-shadow:0 8px 20px #723be412;}
+  .tky-background-card h3>span {color:#ded2ff;margin-right:9px;}
+  .tky-background-answer {margin:22px 0 0 42px;padding:clamp(24px,2.2vw,36px);background:rgba(255,255,255,.85);border:1px solid #e2daf7;border-radius:24px 6px 24px 24px;}
+  .tky-background-answer>.tky-background-description {margin-top:0;}
+  .tky-background-answer .tky-background-chat {margin-top:0;}
+  .tky-background-answer .tky-record-summary {margin-top:24px;}
+  .tky-background-answer .tky-sharing-needs {margin-top:20px;}
+  #tracksyBackgroundTitle .tky-background-letter {position:relative;opacity:0;}
+  #tracksyBackgroundTitle .tky-background-letter.is-visible {opacity:1;}
+  #tracksyBackgroundTitle .tky-background-letter.is-caret::after {content:'';position:absolute;right:-2px;top:.12em;height:.9em;border-right:2px solid #723BE4;animation:tov-caret .65s step-end infinite;}
+  .tky-background.is-chat-ready .tky-background-card h3,
+  .tky-background.is-chat-ready .tky-background-answer {opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);}
+  .tky-background.is-chat-ready .tky-background-answer {transition-delay:.25s;}
+  .tky-background.is-chat-ready .tky-background-card.is-message-visible h3,
+  .tky-background.is-chat-ready .tky-background-card.is-message-visible .tky-background-answer {opacity:1;transform:none;}
+  .tky-background.is-chat-ready .tky-chat-row {opacity:0;transform:translateY(8px);transition:opacity .6s ease,transform .6s ease;transition-delay:calc(.6s + var(--bubble) * .3s);}
+  .tky-background.is-chat-ready .is-message-visible .tky-chat-row {opacity:1;transform:none;}
+  @media(max-width:600px) {
+    .tky-background-card h3 {padding:16px 18px;}
+    .tky-background-answer {margin-left:16px;padding:22px;}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    #tracksyBackgroundTitle .tky-background-letter,
+    .tky-background.is-chat-ready .tky-background-card h3,
+    .tky-background.is-chat-ready .tky-background-answer,
+    .tky-background.is-chat-ready .tky-chat-row {opacity:1;transform:none;transition:none;}
+    #tracksyBackgroundTitle .is-caret::after {display:none;}
+  }
+
+
+  /* Soft, staggered speech bubbles; no illustration or face icons. */
+  .tky-background {background:linear-gradient(135deg,#b9a1fa 0%,#c4b6fc 38%,#dce3ff 78%,#F0EEFD 100%);}
+  .tky-background-inner {max-width:1440px;}
+  .tky-background-heading {margin-bottom:clamp(48px,4vw,72px);}
+  .tky-background-grid {max-width:1280px;gap:0;align-items:flex-start;padding-bottom:12px;}
+  .tky-background-card {position:relative;width:68%;padding:clamp(26px,2.7vw,42px) clamp(30px,3.6vw,56px);border-radius:100px 100px 100px 8px;background:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.32);box-shadow:0 16px 40px rgba(105,80,175,.09);}
+  .tky-background-card:nth-child(2) {align-self:flex-end;margin-top:24px;border-radius:100px 100px 8px 100px;}
+  .tky-background-card:nth-child(3) {align-self:flex-start;width:68%;margin:24px 0 0;}
+  .tky-background-card h3 {display:block;max-width:none;padding:0;border-radius:0;background:none;box-shadow:none;color:#7E76E0;font-size:clamp(17px,1.3vw,23px);line-height:1.5;}
+  .tky-background-card h3>span {color:inherit;margin-right:3px;}
+  .tky-background-answer {margin:12px 0 0;padding:0;background:none;border:0;border-radius:0;}
+  .tky-background-description {font-size:clamp(14px,1vw,17px);color:#655c7d;line-height:1.75;}
+  .tky-background.is-chat-ready .tky-background-card {opacity:0;transform:translateY(20px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--card) * .12s);}
+  .tky-background.is-chat-ready .tky-background-card.is-message-visible {opacity:1;transform:none;}
+  .tky-background.is-chat-ready .tky-background-card h3,
+  .tky-background.is-chat-ready .tky-background-answer {opacity:1;transform:none;transition:none;}
+  @media(max-width:700px) {
+    .tky-background {padding:64px 24px;}
+    .tky-background-heading h2 {font-size:25px;line-height:1.55;}
+    .tky-background-card,.tky-background-card:nth-child(3) {width:90%;padding:25px 28px;border-radius:34px 34px 34px 6px;}
+    .tky-background-card:nth-child(2) {border-radius:34px 34px 6px 34px;}
+    .tky-background-card:nth-child(3) {margin-left:0;}
+    .tky-background-description br {display:none;}
+  }
+  @media(prefers-reduced-motion:reduce) {
+    .tky-background.is-chat-ready .tky-background-card {opacity:1;transform:none;transition:none;}
+  }
+
+
+  /* Thoughtful 3D avatars sit beside the left/right speech-bubble corners. */
+  .tky-background-grid {padding-left:clamp(72px,7vw,110px);padding-right:clamp(72px,7vw,110px);}
+  .tky-bubble-avatar {position:absolute;width:clamp(92px,8vw,128px);height:auto;aspect-ratio:1;object-fit:contain;left:clamp(-130px,-8.6vw,-96px);bottom:-8px;pointer-events:none;}
+  .tky-background-card:nth-child(2) .tky-bubble-avatar {left:auto;right:clamp(-130px,-8.6vw,-96px);}
+  @media(max-width:700px) {
+    .tky-background-grid {padding-left:44px;padding-right:30px;}
+    .tky-bubble-avatar {width:64px;left:-54px;bottom:-6px;}
+    .tky-background-card:nth-child(2) .tky-bubble-avatar {right:-50px;}
+    .tky-background-card,.tky-background-card:nth-child(3) {width:100%;padding:24px;}
+  }
+
+
+  /* Pointed tails and larger avatars close to the speaking corner. */
+  .tky-background-card {--avatar-size:clamp(120px,10vw,164px);border:0;border-radius:80px 80px 80px 16px;}
+  .tky-background-card:nth-child(2) {border-radius:80px 80px 16px 80px;}
+  .tky-background-card::after {content:'';position:absolute;left:-24px;bottom:0;width:25px;height:32px;background:rgba(255,255,255,.65);clip-path:polygon(100% 0,100% 100%,0 100%);pointer-events:none;}
+  .tky-background-card:nth-child(2)::after {left:auto;right:-24px;clip-path:polygon(0 0,100% 100%,0 100%);}
+  .tky-background-card .tky-bubble-avatar {width:var(--avatar-size);left:calc(2px - var(--avatar-size));bottom:-6px;z-index:1;}
+  .tky-background-card:nth-child(2) .tky-bubble-avatar {left:auto;right:calc(2px - var(--avatar-size));}
+  .tky-answer-label {font-weight:700;color:#7E76E0;margin-right:5px;}
+  @media(max-width:700px) {
+    .tky-background-grid {padding-left:56px;padding-right:50px;}
+    .tky-background-card,.tky-background-card:nth-child(3) {--avatar-size:78px;border-radius:34px 34px 34px 12px;}
+    .tky-background-card:nth-child(2) {border-radius:34px 34px 12px 34px;}
+    .tky-background-card::after {left:-18px;width:19px;height:25px;}
+    .tky-background-card:nth-child(2)::after {right:-18px;}
+    .tky-background-card .tky-bubble-avatar {left:-72px;}
+    .tky-background-card:nth-child(2) .tky-bubble-avatar {left:auto;right:-72px;}
+  }
+
+
+  /* One continuous silhouette; the pointed corner belongs to the body itself. */
+  .tky-background .tky-background-card,
+  .tky-background .tky-background-card:nth-child(2),
+  .tky-background .tky-background-card:nth-child(3) {background:none;border:0;border-radius:0;box-shadow:none;isolation:isolate;}
+  .tky-background .tky-background-card::after {content:none;}
+  .tky-background .tky-background-card::before {content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201000%20240%22%20preserveAspectRatio%3D%22none%22%3E%3Cpath%20fill%3D%22white%22%20fill-opacity%3D%22.65%22%20d%3D%22M120%200H880C946%200%201000%2054%201000%20120S946%20240%20880%20240H0C32%20216%2035%20190%2035%20150V90C35%2040%2074%200%20120%200Z%22%2F%3E%3C%2Fsvg%3E");background-size:100% 100%;background-repeat:no-repeat;filter:drop-shadow(0 12px 20px rgba(105,80,175,.07));}
+  .tky-background .tky-background-card:nth-child(2)::before {transform:scaleX(-1);}
+
+
+  /* Center the Q/A block within each bubble and soften the top-down entrance. */
+  .tky-background .tky-background-card {display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;min-height:clamp(170px,11vw,220px);}
+  .tky-background .tky-background-card h3 {margin:0 auto;text-align:center;}
+  .tky-background .tky-background-answer {width:100%;text-align:center;}
+  .tky-background.is-chat-ready .tky-background-card {opacity:0;transform:translateY(-18px);transition:opacity 1.1s ease,transform 1.1s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--card) * .32s);}
+  .tky-background.is-chat-ready .tky-background-card.is-message-visible {opacity:1;transform:translateY(0);}
+  @media(prefers-reduced-motion:reduce) {
+    .tky-background.is-chat-ready .tky-background-card {opacity:1;transform:none;transition:none;}
+  }
+
+
+  .tky-story-note {background:#F7F5FE;padding:clamp(42px,4vw,70px) 6vw;}
+  .tky-story-note-inner {max-width:1500px;margin:0 auto;text-align:center;}
+  .tky-story-quote {font-size:clamp(20px,1.65vw,30px);line-height:1.7;color:#6c6383;font-weight:500;word-break:keep-all;}
+  .tky-story-quote strong {color:#723BE4;font-weight:800;}
+  .tky-story-description {margin-top:20px;font-size:clamp(15px,1.1vw,19px);line-height:1.9;color:#8a7f9e;word-break:keep-all;}
+  .tky-story-description strong {font-weight:600;color:#716184;}
+  @media(max-width:600px) {.tky-story-note {padding:36px 24px;}.tky-story-description br {display:none;}}
+
+
+  .tky-background .tky-story-note {background:transparent;padding:clamp(48px,5vw,88px) 0 0;}
+  .tky-background .tky-story-quote {color:#5f5279;}
+
+
+  .tky-problem-summary {background:transparent;padding:clamp(64px,6vw,110px) 8vw;}
+  .tky-problem-summary-inner {max-width:1200px;margin:0 auto;}
+  .tky-problem-summary-heading {text-align:center;margin-bottom:clamp(36px,4vw,64px);}
+  .tky-problem-summary-heading>p {font-size:clamp(17px,1.25vw,23px);font-weight:700;color:#723BE4;margin-bottom:24px;}
+  .tky-problem-summary-heading h2 {font-size:clamp(25px,2.3vw,42px);line-height:1.5;word-break:keep-all;font-weight:700;color:#2b2540;}
+  .tky-problem-summary-heading h2 strong {color:#723BE4;font-weight:800;}
+  .tky-problem-summary-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2.5vw,40px);}
+  .tky-problem-summary-grid article {position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;aspect-ratio:1.15;min-height:190px;padding:56px 16px 20px;background:rgba(255,255,255,.82);border:1px solid #e2d8f7;border-radius:28px;box-shadow:0 12px 32px rgba(114,59,228,.045);}
+  .tky-problem-badge {position:absolute;top:20px;left:20px;display:inline-block;padding:7px 12px;border-radius:999px;background:#eae2fc;color:#723BE4;font-size:clamp(13px,1vw,16px);font-weight:700;}
+  .tky-problem-summary-grid article p {margin-top:10px;font-size:clamp(18px,1.25vw,22px);line-height:1.65;color:#65577d;word-break:keep-all;}
+  .tky-problem-summary-grid article strong {color:#3c2e54;font-weight:700;}
+  @media(min-width:601px) and (max-width:1050px) {
+    .tky-problem-summary-grid {gap:18px;}
+    .tky-problem-summary-grid article {min-height:190px;aspect-ratio:auto;padding:56px 12px 20px;}
+    .tky-problem-summary-grid article p {font-size:17px;}
+  }
+  @media(max-width:600px) {
+    .tky-problem-summary {padding:56px 24px;}
+    .tky-problem-summary-grid {grid-template-columns:repeat(4,220px);gap:20px;overflow-x:auto;padding-bottom:14px;scroll-snap-type:x proximity;}
+    .tky-problem-summary-grid article {min-height:190px;padding:56px 16px 20px;scroll-snap-align:center;}
+    .tky-problem-summary-heading h2 {font-size:25px;}
+  }
+
+
+  .tky-solution {padding:24px 8vw clamp(64px,6vw,110px);background:transparent;}
+  .tky-solution-inner {max-width:1200px;margin:0 auto;padding:clamp(32px,3vw,56px);display:grid;grid-template-columns:1.25fr 1fr 1.15fr;gap:clamp(24px,2.5vw,44px);align-items:center;background:rgba(255,255,255,.72);border-radius:28px;}
+  .tky-solution-copy h2 {font-size:clamp(18px,1.3vw,24px);color:#723BE4;font-weight:700;margin:0 0 24px;}
+  .tky-solution-copy p {font-size:clamp(17px,1.2vw,22px);line-height:1.85;color:#514566;word-break:keep-all;margin:0;}
+  .tky-solution-copy p strong {color:#723BE4;font-weight:750;}
+  .tky-solution-target {display:flex;flex-direction:column;gap:10px;text-align:center;padding:28px 18px;border-radius:20px;background:linear-gradient(110deg,#7b45ed,#9c58f5);color:#fff;}
+  .tky-solution-target span {font-size:15px;}
+  .tky-solution-target strong {font-size:clamp(18px,1.3vw,24px);line-height:1.5;word-break:keep-all;}
+  .tky-solution-features {display:flex;align-items:center;list-style:none;padding:0;margin:0;}
+  .tky-solution-features li {flex:1;min-width:0;aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid #b9a0ed;background:#e1d7f4;color:#3c2e54;text-align:center;font-size:clamp(13px,1vw,17px);font-weight:650;white-space:nowrap;}
+  .tky-solution-features li+li {margin-left:-12px;}
+  @media(max-width:1100px) {.tky-solution-inner {grid-template-columns:1fr 1fr;}.tky-solution-copy {grid-column:1/-1;}.tky-solution-features {max-width:380px;}}
+  @media(max-width:600px) {.tky-solution {padding:16px 24px 56px;}.tky-solution-inner {grid-template-columns:1fr;padding:28px 22px;gap:28px;}.tky-solution-copy {grid-column:auto;}.tky-solution-features {width:100%;margin:0 auto;}.tky-solution-features li {font-size:13px;}.tky-solution-target strong {font-size:20px;}}
+
+  .tky-problem-solution-background {background:linear-gradient(155deg,#F0EEFD 0%,#eee8fd 58%,#e2d8fc 100%);}
+
+  .tky-design-process {background:linear-gradient(125deg,#f6efff 0%,#eadcfc 48%,#d6bdf8 100%);padding:clamp(72px,6vw,120px) 5vw;}
+  .tky-design-process-inner {max-width:1700px;margin:0 auto;display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:clamp(40px,4vw,80px);}
+  .tky-process-phones {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:clamp(16px,1.8vw,32px);}
+  .tky-process-phones figure {margin:0;min-width:0;}
+  .tky-process-phones figcaption {color:#8051ed;text-align:center;font-size:clamp(15px,1.1vw,21px);font-weight:700;margin-bottom:24px;}
+  .tky-process-phones img {display:block;width:100%;height:auto;}
+  .tky-process-label {font-size:clamp(18px,1.3vw,24px);font-weight:700;color:#8051ed;margin:0 0 24px;}
+  .tky-process-intro h2 {font-size:clamp(25px,2.2vw,42px);line-height:1.5;letter-spacing:-.035em;color:#292039;word-break:keep-all;margin:0;}
+  .tky-process-description {font-size:clamp(16px,1.1vw,20px);line-height:1.85;color:#84758f;word-break:keep-all;margin:28px 0 40px;}
+  .tky-process-details {display:grid;gap:20px;}
+  .tky-process-details article {background:rgba(255,255,255,.94);border-radius:22px;padding:clamp(22px,1.8vw,34px);}
+  .tky-process-details h3 {font-size:clamp(16px,1.05vw,20px);font-weight:700;color:#302d35;margin:0 0 12px;}
+  .tky-process-details p {font-size:clamp(15px,1vw,18px);line-height:1.8;color:#655b70;word-break:keep-all;margin:0;}
+  @media(max-width:1050px) {.tky-design-process-inner {grid-template-columns:1fr;max-width:800px;}.tky-process-phones {max-width:680px;margin:0 auto;}.tky-process-intro h2 {font-size:32px;}}
+  @media(max-width:600px) {.tky-design-process {padding:56px 24px;}.tky-process-phones {gap:12px;}.tky-process-phones figcaption {font-size:13px;margin-bottom:14px;}.tky-process-intro h2 {font-size:26px;}.tky-process-description {margin:22px 0 28px;}.tky-process-details {gap:16px;}}
+
+  .tky-process-intro {margin-bottom:40px;}
+  .tky-process-intro .tky-process-description {margin-bottom:0;}
+
+  /* Keep the introduction on the left and align mockups with the detail cards. */
+  .tky-design-process-inner {align-items:stretch;column-gap:clamp(40px,4vw,80px);row-gap:64px;}
+  .tky-process-left {display:contents;}
+  .tky-process-intro {grid-column:1;grid-row:1;margin-bottom:0;}
+  .tky-process-phones {grid-column:1;grid-row:2;align-items:stretch;}
+  .tky-process-phones figure {position:relative;display:flex;}
+  .tky-process-phones figcaption {position:absolute;bottom:100%;left:0;right:0;margin-bottom:20px;}
+  .tky-process-phones img {align-self:stretch;object-fit:contain;}
+  .tky-process-copy {grid-column:2;grid-row:2;min-height:0;}
+  .tky-process-details {height:100%;grid-template-rows:repeat(3,minmax(0,1fr));}
+  .tky-process-details article {display:flex;flex-direction:column;justify-content:center;}
+  @media(max-width:1050px) {
+    .tky-design-process-inner {row-gap:56px;}
+    .tky-process-intro {grid-column:1;grid-row:1;}
+    .tky-process-phones {grid-column:1;grid-row:2;width:100%;}
+    .tky-process-copy {grid-column:1;grid-row:3;}
+    .tky-process-details {height:auto;grid-template-rows:none;}
+  }
+
+
+  .tky-process-phones img {transition:transform .5s cubic-bezier(.22,1,.36,1);transform-origin:center;}
+  @media(hover:hover) and (pointer:fine) {
+    .tky-process-phones figure:hover {z-index:2;}
+    .tky-process-phones figure:hover img {transform:scale(1.06);}
+  }
+  @media(prefers-reduced-motion:reduce) {.tky-process-phones img {transition:none;}}
+
+
+  .tky-usability {background:#f8faff;padding:clamp(64px,6vw,110px) 5vw;}
+  .tky-usability-inner {max-width:1700px;margin:0 auto;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(48px,5vw,90px);align-items:center;}
+  .tky-usability-phones {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2vw,36px);}
+  .tky-usability-phones img {display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.22,1,.36,1);}
+  .tky-usability-label {font-size:clamp(18px,1.3vw,24px);font-weight:700;color:#8051ed;margin:0 0 24px;}
+  .tky-usability-copy h2 {font-size:clamp(26px,2.2vw,42px);line-height:1.5;letter-spacing:-.035em;color:#302d35;word-break:keep-all;margin:0;}
+  .tky-usability-list {list-style:none;display:grid;gap:40px;padding:0;margin:clamp(36px,4vw,64px) 0 0;}
+  .tky-usability-list li {display:grid;grid-template-columns:40px 1fr;gap:18px;align-items:start;}
+  .tky-usability-number {width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#ebe4ff;color:#8051ed;font-size:18px;font-weight:750;}
+  .tky-usability-list h3 {font-size:clamp(18px,1.2vw,23px);font-weight:700;line-height:1.5;margin:0 0 8px;color:#302d35;}
+  .tky-usability-list p {font-size:clamp(15px,1vw,18px);line-height:1.8;word-break:keep-all;color:#857d91;margin:0;}
+  .tky-usability-list .tky-usability-result {position:relative;padding-left:24px;color:#8051ed;font-weight:650;margin-top:12px;}
+  .tky-usability-result::before {content:'▸';position:absolute;left:0;top:0;}
+  @media(hover:hover) and (pointer:fine) {.tky-usability-phones img:hover {transform:scale(1.06);position:relative;z-index:1;}}
+  @media(max-width:1050px) {.tky-usability-inner {grid-template-columns:1fr;max-width:800px;}.tky-usability-phones {max-width:560px;margin:0 auto;}.tky-usability-copy h2 {font-size:32px;}}
+  @media(max-width:600px) {.tky-usability {padding:56px 24px;}.tky-usability-phones {gap:18px;}.tky-usability-copy h2 {font-size:26px;}.tky-usability-list {gap:28px;}.tky-usability-list li {grid-template-columns:34px 1fr;gap:12px;}.tky-usability-number {width:34px;height:34px;font-size:16px;}}
+  @media(prefers-reduced-motion:reduce) {.tky-usability-phones img {transition:none;}}
+
+
+  .tky-process-details h3 {display:flex;align-items:center;gap:14px;}
+  .tky-process-number {display:inline-flex;align-items:center;justify-content:center;flex:0 0 36px;width:36px;height:36px;border-radius:50%;background:#ebe4ff;color:#8051ed;font-size:17px;font-weight:750;}
+
+
+  .tky-record-flow {padding:clamp(64px,6vw,110px) 5vw;background:linear-gradient(135deg,#f4efff 0%,#e8defb 52%,#dcd4f5 100%);color:#30243e;}
+  .tky-record-flow-inner {max-width:1700px;margin:0 auto;}
+  .tky-record-flow-heading>p {color:#8051ed;font-size:clamp(18px,1.3vw,24px);font-weight:700;margin:0 0 24px;}
+  .tky-record-flow-heading h2 {font-size:clamp(28px,2.5vw,46px);line-height:1.5;letter-spacing:-.035em;word-break:keep-all;margin:0;color:#30243e;}
+  .tky-record-flow-layout {display:grid;grid-template-columns:3fr 1fr;gap:clamp(56px,7vw,130px);align-items:end;margin-top:clamp(44px,4vw,72px);}
+  .tky-record-flow-steps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;}
+  .tky-record-flow figure {margin:0;min-width:0;}
+  .tky-record-flow-steps figcaption {font-size:clamp(16px,1.1vw,21px);text-align:center;font-weight:700;color:#8051ed;padding-bottom:20px;margin-bottom:24px;}
+  .tky-record-flow img {display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.22,1,.36,1);}
+  .tky-record-flow-result {align-self:start;margin-top:-90px!important;}
+  .tky-record-flow-result figcaption {background:#fff;color:#6430cb;text-align:center;border:0;border-radius:16px;padding:18px 20px;font-size:clamp(17px,1.15vw,22px);font-weight:800;line-height:1.65;margin-top:24px;word-break:keep-all;}
+  @media(hover:hover) and (pointer:fine) {.tky-record-flow img:hover {transform:scale(1.05);position:relative;z-index:1;}}
+  @media(max-width:1050px) {.tky-record-flow-layout {gap:32px;}.tky-record-flow-steps {gap:14px;}.tky-record-flow-result {margin-top:0!important;}}
+  @media(max-width:700px) {.tky-record-flow {padding:56px 24px;}.tky-record-flow-layout {grid-template-columns:1fr;gap:40px;}.tky-record-flow-steps {gap:12px;}.tky-record-flow-steps figcaption {font-size:14px;margin-bottom:18px;padding-bottom:14px;}.tky-record-flow-result {width:46%;max-width:260px;justify-self:center;}.tky-record-flow-heading h2 {font-size:28px;}}
+  @media(prefers-reduced-motion:reduce) {.tky-record-flow img {transition:none;}}
+
+
+  .tky-record-flow-result figcaption {width:max-content;max-width:none;position:relative;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:clamp(14px,1.05vw,20px);padding:16px 20px;}
+  @media(max-width:700px) {.tky-record-flow-result figcaption {font-size:clamp(10px,3vw,14px);padding:14px 12px;}}
+
+
+  .tky-core-features {padding:clamp(64px,6vw,110px) 7vw;background:linear-gradient(155deg,#d2b5f6 0%,#dfc9fa 48%,#eee2fc 100%);}
+  .tky-core-inner {max-width:1500px;margin:0 auto;}
+  .tky-core-heading {text-align:center;}
+  .tky-core-label {font-size:clamp(18px,1.3vw,24px);font-weight:700;color:#8051ed;margin:0 0 26px;}
+  .tky-core-heading h2 {font-size:clamp(27px,2.5vw,44px);line-height:1.5;letter-spacing:-.035em;color:#292039;word-break:keep-all;margin:0;}
+  .tky-core-description {font-size:clamp(16px,1.1vw,20px);line-height:1.85;color:#70617e;margin:28px 0 0;word-break:keep-all;}
+  .tky-core-phones {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,2vw,36px);margin-top:clamp(44px,4vw,72px);align-items:start;}
+  .tky-core-phones figure {margin:0;min-width:0;text-align:center;}
+  .tky-core-phones figcaption {display:table;margin:0 auto 26px;padding:9px 28px;border-radius:999px;background:rgba(255,255,255,.95);font-size:clamp(15px,1.05vw,20px);font-weight:700;color:#514566;}
+  .tky-core-phones img {display:block;width:100%;height:auto;transition:transform .5s cubic-bezier(.22,1,.36,1);}
+  @media(hover:hover) and (pointer:fine) {.tky-core-phones img:hover {transform:scale(1.05);position:relative;z-index:1;}}
+  @media(max-width:700px) {.tky-core-features {padding:56px 24px;}.tky-core-phones {grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 20px;}.tky-core-phones figcaption {font-size:14px;padding:8px 20px;margin-bottom:18px;}.tky-core-description br {display:none;}}
+  @media(prefers-reduced-motion:reduce) {.tky-core-phones img {transition:none;}}
+
+
+  #proj-tracksy .tky-hero-contribution {margin:24px 0 30px;color:#fff;}
+  #proj-tracksy .tky-contribution-label {display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:10px;}
+  #proj-tracksy .tky-hero-contribution p {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0;font-size:clamp(14px,1.05vw,20px);line-height:1.6;font-weight:500;}
+  #proj-tracksy .tky-hero-contribution p span+span {border-left:1px solid rgba(255,255,255,.35);padding-left:18px;}
+  #proj-tracksy .tky-hero-contribution strong {font-weight:750;margin-left:4px;}
+
+
+  .top-nav {background:transparent;pointer-events:none;}
+  .top-nav-inner {padding-top:16px;padding-bottom:16px;gap:20px;}
+  .top-nav-logo,.top-nav-links {pointer-events:auto;}
+  .top-nav-links {gap:0;padding:15px 8px;border-radius:999px;background:rgba(255,255,255,.32);border:1px solid rgba(255,255,255,.65);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 24px rgba(40,28,65,.08);backdrop-filter:blur(18px) saturate(135%);-webkit-backdrop-filter:blur(18px) saturate(135%);}
+  .top-nav-link {padding:0 clamp(14px,1.6vw,28px);color:#302b38;line-height:1.4;letter-spacing:.08em;}
+  .top-nav-link+.top-nav-link {border-left:1px solid rgba(48,43,56,.35);}
+  .top-nav-link::after {bottom:-8px;}
+  .top-nav.show.is-scroll-hidden {opacity:0;visibility:hidden;transform:translateY(-110%);pointer-events:none;}
+  .top-nav.show.is-scroll-hidden .top-nav-logo,.top-nav.show.is-scroll-hidden .top-nav-links {pointer-events:none;}
+  @media(max-width:640px) {.top-nav-inner {padding:12px 16px;gap:10px;}.top-nav-logo {font-size:16px;}.top-nav-links {padding:12px 3px;}.top-nav-link {padding:0 9px;font-size:10px;letter-spacing:.02em;}}
+  @media(prefers-reduced-motion:reduce) {.top-nav {transition:none;}}
+
+
+  .top-nav {--glass-tint:rgba(255,255,255,.32);--glass-ink:#302b38;--glass-edge:rgba(255,255,255,.65);}
+  .top-nav[data-theme="tracksy"] {--glass-tint:rgba(203,181,250,.42);--glass-ink:#392453;}
+  .top-nav[data-theme="buja"] {--glass-tint:rgba(177,205,239,.44);--glass-ink:#18345d;}
+  .top-nav[data-theme="darkeden"] {--glass-tint:rgba(65,31,42,.55);--glass-ink:#fff0f2;--glass-edge:rgba(223,174,188,.4);}
+  .top-nav[data-theme="honeybrown"] {--glass-tint:rgba(228,207,178,.48);--glass-ink:#503825;}
+  .top-nav[data-theme="mac"] {--glass-tint:rgba(37,37,42,.55);--glass-ink:#fff;--glass-edge:rgba(255,255,255,.35);}
+  .top-nav[data-theme="graphic"] {--glass-tint:rgba(240,204,222,.45);--glass-ink:#573347;}
+  .top-nav-links {background:var(--glass-tint);border-color:var(--glass-edge);transition:background .6s ease,border-color .6s ease;}
+  .top-nav .top-nav-link,.top-nav .top-nav-link.active,.top-nav .top-nav-link:hover,.top-nav-logo {color:var(--glass-ink);transition:color .6s ease;}
+  .top-nav-link+.top-nav-link {border-left-color:var(--glass-ink);}
+  .top-nav-link::after {background:var(--glass-ink);}
+
+
+  .top-nav-logo {display:none;}
+  .top-nav-inner {justify-content:flex-end;}
+
+
+  .pf-scroll-intro {position:fixed;inset:0;width:100%;height:100svh;background:#111111;z-index:2000;overflow:hidden;}
+  .pf-scroll-intro[hidden] {display:none;}
+  .pf-scroll-cover {position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+  .pf-scroll-title {font-family:Arial,Helvetica,sans-serif;font-size:clamp(48px,10vw,180px);font-weight:900;letter-spacing:-.045em;line-height:1;white-space:nowrap;color:#fff;transform:translateX(180%);transform-origin:center;text-rendering:geometricPrecision;}
+  .pf-scroll-guide {position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#c9c9c9;font-family:'Presentation',sans-serif;font-size:14px;letter-spacing:.16em;pointer-events:none;}
+  .pf-scroll-guide span+span {font-size:25px;line-height:1;}
+  html.pf-cover-active,html.pf-cover-active body {overflow:hidden;overscroll-behavior:none;}
+  html.pf-cover-active #about {opacity:0;transform:scale(1.035);transform-origin:center;}
+  html.pf-cover-active .top-nav {opacity:0;visibility:hidden;pointer-events:none;}
+
+
+  /* The fixed cover no longer needs the old 200px gap before the resume. */
+  #about.resume {margin-top:0;min-height:100svh;align-items:flex-start;padding-top:84px;padding-bottom:24px;}
+
+
+  .tky-motion-pending {opacity:0;}
+  .tky-motion-enter {animation-duration:.85s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:both;}
+  [data-tky-motion="heading"].tky-motion-enter {animation-name:tky-heading-in;}
+  [data-tky-motion="problem"].tky-motion-enter {animation-name:tky-problem-in;animation-duration:.7s;}
+  [data-tky-motion="solution"].tky-motion-enter {animation-name:tky-solution-in;animation-duration:1.05s;transform-origin:center;}
+  [data-tky-motion="phone"].tky-motion-enter {animation-name:tky-phone-in;animation-duration:1s;}
+  [data-tky-motion="detail"].tky-motion-enter {animation-name:tky-detail-in;}
+  [data-tky-motion="pair"].tky-motion-enter {animation-name:tky-pair-in;animation-duration:1s;}
+  [data-tky-motion="flow"].tky-motion-enter {animation-name:tky-flow-in;}
+  [data-tky-motion="result"].tky-motion-enter {animation-name:tky-result-in;animation-duration:1.2s;}
+  [data-tky-motion="core"].tky-motion-enter {animation-name:tky-core-in;animation-duration:1s;}
+  @keyframes tky-heading-in {from {opacity:0;translate:0 14px;}to {opacity:1;translate:0 0;}}
+  @keyframes tky-problem-in {from {opacity:0;translate:0 28px;scale:.96;}to {opacity:1;translate:0 0;scale:1;}}
+  @keyframes tky-solution-in {from {opacity:0;scale:.94 1;clip-path:inset(0 5% round 28px);}to {opacity:1;scale:1;clip-path:inset(0 round 28px);}}
+  @keyframes tky-phone-in {from {opacity:0;translate:0 45px;rotate:1.5deg;}to {opacity:1;translate:0 0;rotate:0deg;}}
+  @keyframes tky-detail-in {from {opacity:0;translate:22px 0;}to {opacity:1;translate:0 0;}}
+  @keyframes tky-pair-in {from {opacity:0;scale:.95;}to {opacity:1;scale:1;}}
+  @keyframes tky-flow-in {from {opacity:0;translate:28px 0;}to {opacity:1;translate:0 0;}}
+  @keyframes tky-result-in {0%,20% {opacity:0;scale:.94;}100% {opacity:1;scale:1;}}
+  @keyframes tky-core-in {from {opacity:0;translate:0 50px;}to {opacity:1;translate:0 0;}}
+  @media(prefers-reduced-motion:reduce) {.tky-motion-pending {opacity:1;}.tky-motion-enter {animation:none;}}
+
+
+  .top-nav-work {position:relative;display:flex;align-items:center;}
+  .top-nav-work>.top-nav-link {border-left:1px solid var(--glass-ink);}
+  .top-nav-work+.top-nav-link {border-left:1px solid var(--glass-ink);}
+  .top-nav-dropdown {position:absolute;top:100%;left:50%;width:210px;padding:10px;transform:translate(-50%,12px);opacity:0;visibility:hidden;pointer-events:none;border:1px solid var(--glass-edge);border-radius:20px;background:var(--glass-tint);backdrop-filter:blur(24px) saturate(135%);-webkit-backdrop-filter:blur(24px) saturate(135%);box-shadow:0 12px 32px rgba(35,24,51,.13);transition:opacity .2s ease,transform .25s ease,visibility .2s ease;}
+  .top-nav-dropdown::before {content:'';position:absolute;left:0;right:0;top:-18px;height:18px;}
+  .top-nav-work:hover .top-nav-dropdown,.top-nav-work:focus-within .top-nav-dropdown {opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,8px);}
+  .top-nav-dropdown a {display:flex;align-items:center;gap:14px;padding:12px;border-radius:12px;text-decoration:none;color:var(--glass-ink);font-size:14px;line-height:1.4;transition:background .2s ease;}
+  .top-nav-dropdown a span {font-size:11px;opacity:.6;}
+  .top-nav-dropdown a:hover,.top-nav-dropdown a:focus-visible {background:rgba(255,255,255,.25);outline:none;}
+  @media(max-width:640px) {.top-nav-dropdown {width:180px;}}
+
+
+  .top-nav-dropdown {width:260px;}
+  .top-nav-dropdown .work-project {--project-bg:#e5d7ff;--project-ink:#6430ba;gap:12px;padding:14px 12px;transition:background .25s ease,color .25s ease,box-shadow .25s ease;}
+  .top-nav-dropdown .work-project-buja {--project-bg:#dcecff;--project-ink:#164c83;}
+  .top-nav-dropdown .work-project-darkeden {--project-bg:#442535;--project-ink:#ffe5ec;}
+  .top-nav-dropdown .work-project-honeybrown {--project-bg:#f0dfc8;--project-ink:#714c2b;}
+  .top-nav-dropdown .work-project-mac {--project-bg:#262329;--project-ink:#fff;}
+  .top-nav-dropdown .work-project-number {flex:0 0 22px;font-size:11px;opacity:.65;}
+  .top-nav-dropdown .work-project-name {flex:1;font-size:15px;font-weight:650;opacity:1;}
+  .work-project-name small {display:block;margin-top:3px;font-size:9px;letter-spacing:.1em;font-weight:500;opacity:.6;}
+  .top-nav-dropdown .work-project-arrow {font-size:20px;opacity:0;translate:-5px 3px;transition:opacity .25s ease,translate .25s ease;}
+  .top-nav-dropdown .work-project:hover,.top-nav-dropdown .work-project:focus-visible {background:var(--project-bg);color:var(--project-ink);box-shadow:none;}
+  .work-project:hover .work-project-arrow,.work-project:focus-visible .work-project-arrow {opacity:1;translate:0 0;}
+  @media(max-width:640px) {.top-nav-dropdown {width:220px;}}
+  @media(prefers-reduced-motion:reduce) {.top-nav-dropdown .work-project,.top-nav-dropdown .work-project-arrow {transition:none;}}
+
+
+  .top-nav-dropdown {width:290px;background:rgba(250,248,255,.94);border-color:rgba(255,255,255,.9);box-shadow:0 14px 40px rgba(35,24,51,.18);}
+  .top-nav-dropdown .work-project {color:#30243e;box-shadow:none;}
+  .top-nav-dropdown .work-project-number {opacity:1;color:inherit;}
+  .work-project-name small {opacity:.85;}
+  .work-project-status {display:none;white-space:nowrap;}
+  .top-nav-dropdown .work-project.is-current-project {background:var(--project-bg);color:var(--project-ink);}
+  .top-nav-dropdown .work-project.is-current-project .work-project-status {display:inline-block;font-size:10px;font-weight:700;opacity:1;}
+  .top-nav-dropdown .work-project:hover,.top-nav-dropdown .work-project:focus-visible {box-shadow:none;}
+  .top-nav-dropdown .work-project.is-current-project .work-project-arrow {display:none;}
+  @media(max-width:640px) {.top-nav-dropdown {width:250px;}}
+
+
+  /* More restrained resume typography without changing its content or grid. */
+  #about .resume-name {font-size:clamp(46px,4vw,68px);}
+  #about .resume-role {font-size:clamp(12px,.95vw,16px);}
+  #about .resume-number {font-size:clamp(30px,2.6vw,44px);}
+  #about .block h2 {font-size:clamp(17px,1.25vw,22px);}
+  #about .resume-category-text p {font-size:clamp(11px,.8vw,14px);}
+  #about .timeline .date {font-size:clamp(12px,.9vw,15px);}
+  #about .timeline .main {font-size:clamp(13px,.95vw,16px);}
+  #about .contact {font-size:clamp(12px,.9vw,15px);}
+  #about .skill .s-name {font-size:clamp(11px,.82vw,14px);}
+  #about .skill .s-desc {font-size:clamp(10px,.65vw,11px);}
+  @media(max-width:640px) {#about .resume-name {font-size:42px;}#about .block h2 {font-size:17px;}#about .timeline .main {font-size:13px;}}
+
+
+  /* Resume: four categories in reading order, without divider rules. */
+  #about .right {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px clamp(28px,3vw,56px);border:0;padding-left:0;align-content:start;}
+  #about .right .block {display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:22px;padding:0;border:0;min-height:0;}
+  #about .resume-category {grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;}
+  #about .resume-category-text {border:0;padding-left:0;margin-top:0;}
+  #about .timeline li {grid-template-columns:100px minmax(0,1fr);gap:16px;border:0;padding:8px 0;}
+  #about .contact {border:0;padding-top:12px;}
+  #about .resume .dash,#about .dash,#about .resume-side-label::before {display:none;}
+  #about .skills {grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 16px;}
+  #about .skill {border:0;padding:0;gap:10px;}
+  @media(max-width:1000px) {#about .timeline li {grid-template-columns:1fr;gap:3px;}#about .right {gap:32px 24px;}}
+  @media(max-width:640px) {#about .right {grid-template-columns:1fr;gap:32px;}#about .timeline li {grid-template-columns:100px minmax(0,1fr);gap:12px;}}
+
+
+  #about .right {grid-template-rows:repeat(2,minmax(250px,1fr));gap:clamp(44px,4vw,68px);align-items:stretch;}
+  #about .right .block {padding:12px 8px;gap:26px;}
+  #about .resume-category {min-height:62px;align-items:start;}
+  #about .timeline li {padding:10px 0;}
+  @media(max-width:1000px) {#about .right {grid-template-rows:repeat(2,minmax(250px,1fr));gap:40px 32px;}}
+  @media(max-width:640px) {#about .right {grid-template-rows:none;grid-auto-rows:auto;gap:40px;}#about .right .block {padding:8px 0;}#about .resume-category {min-height:0;}}
+
+
+  #about .resume-category {display:block;min-height:42px;}
+  #about .resume-category-text {margin:0;padding:0;}
+  @media(max-width:640px) {#about .resume-category {min-height:0;}}
+
+
+  /* Unified resume composition: one profile column and four aligned categories. */
+  #about.resume {padding:96px clamp(28px,5vw,90px) 48px;}
+  #about .resume-inner {max-width:1500px;}
+  #about .resume-body {grid-template-columns:minmax(240px,280px) minmax(0,1fr);gap:clamp(56px,6vw,100px);align-items:start;}
+  #about .left {display:flex;flex-direction:column;align-items:stretch;gap:24px;}
+  #about .resume-portrait {padding:0;}
+  #about .photo {width:100%;max-width:none;margin:0;}
+  #about .intro {margin:0;}
+  #about .resume-role {font-size:12px;letter-spacing:.12em;}
+  #about .resume-name {font-size:48px;line-height:1.2;margin:12px 0 0;}
+  #about .contact {margin:0;padding:0;gap:12px;font-size:13px;}
+  #about .contact .row {grid-template-columns:16px 38px minmax(0,1fr);gap:8px;}
+  #about .contact svg {width:16px;height:16px;}
+  #about .right {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(220px,1fr));gap:48px 56px;align-items:stretch;}
+  #about .right .block {padding:0;gap:24px;}
+  #about .resume-category {display:flex;align-items:center;min-height:48px;}
+  #about .block h2 {font-size:21px;line-height:1.35;letter-spacing:-.02em;}
+  #about .timeline li {grid-template-columns:100px minmax(0,1fr);gap:16px;padding:0 0 16px;}
+  #about .timeline li:first-child {padding-top:0;}
+  #about .timeline li:last-child {padding-bottom:0;}
+  #about .timeline .date {font-size:13px;line-height:1.7;}
+  #about .timeline .main {font-size:14px;line-height:1.7;}
+  #about .skills {gap:22px 20px;}
+  #about .skill {align-items:center;gap:10px;}
+  #about .skill img {width:30px;height:30px;}
+  #about .skill .s-name {font-size:12px;}
+  #about .skill .s-desc {font-size:10px;line-height:1.5;margin-top:5px;}
+  @media(max-width:1100px) {#about .resume-body {grid-template-columns:230px minmax(0,1fr);gap:40px;}#about .right {gap:40px 30px;}#about .timeline li {grid-template-columns:1fr;gap:4px;}#about .block h2 {font-size:18px;}}
+  @media(max-width:760px) {#about.resume {padding:88px 28px 40px;}#about .resume-body {grid-template-columns:1fr;gap:48px;}#about .left {max-width:320px;margin:0 auto;width:100%;}#about .photo {max-width:240px;margin:0 auto;}#about .right {grid-template-rows:auto auto;gap:40px 28px;}#about .skills {grid-template-columns:1fr;}}
+  @media(max-width:480px) {#about .right {grid-template-columns:1fr;grid-template-rows:none;gap:36px;}#about .resume-category {min-height:0;}#about .right .block {gap:18px;}#about .timeline li {grid-template-columns:100px minmax(0,1fr);gap:12px;}#about .skills {grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+
+  @media(min-width:761px) {
+    #about.resume {min-height:100svh;padding:88px 4vw 32px;}
+    #about .resume-inner {max-width:none;}
+    #about .resume-body {grid-template-columns:minmax(240px,25%) minmax(0,1fr);gap:5vw;min-height:calc(100svh - 120px);}
+    #about .left {justify-content:space-between;gap:18px;}
+    #about .photo {width:auto;max-width:100%;max-height:48svh;aspect-ratio:175 / 215;margin:0;}
+    #about .resume-name {font-size:clamp(48px,4vw,72px);}
+    #about .contact {font-size:clamp(13px,1vw,17px);}
+    #about .right {height:100%;grid-template-rows:repeat(2,minmax(0,1fr));gap:36px 4vw;}
+    #about .right .block {gap:24px;}
+    #about .block h2 {font-size:clamp(20px,1.5vw,28px);}
+    #about .timeline .date {font-size:clamp(13px,1vw,17px);}
+    #about .timeline .main {font-size:clamp(14px,1.05vw,18px);}
+    #about .timeline li {padding-bottom:20px;}
+    #about .skills {gap:26px 22px;}
+    #about .skill img {width:38px;height:38px;}
+    #about .skill .s-name {font-size:clamp(12px,.95vw,16px);}
+    #about .skill .s-desc {font-size:clamp(10px,.75vw,12px);}
+  }
+
+
+  @media(min-width:761px) {
+    #about.resume {padding:88px 3vw 36px;}
+    #about .resume-body {grid-template-columns:minmax(220px,23%) minmax(0,1fr);gap:5vw;min-height:calc(100svh - 124px);}
+    #about .left {justify-content:flex-start;gap:20px;}
+    #about .photo {max-height:43svh;width:auto;max-width:100%;margin:0;}
+    #about .intro {margin:0;}
+    #about .contact {margin-top:8px;gap:12px;}
+    #about .right {height:auto;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto auto;align-content:start;column-gap:clamp(28px,3vw,52px);row-gap:clamp(42px,5svh,64px);padding-top:4px;}
+    #about .right .block {gap:26px;}
+    #about .resume-category {min-height:38px;}
+    #about .timeline li {grid-template-columns:clamp(90px,7vw,120px) minmax(0,1fr);gap:16px;padding-bottom:22px;}
+    #about .timeline li:last-child {padding-bottom:0;}
+    #about .skills {column-gap:20px;row-gap:24px;}
+    #about .skill img {width:34px;height:34px;}
+  }
+  @media(min-width:761px) and (max-width:1100px) {
+    #about .resume-body {grid-template-columns:220px minmax(0,1fr);gap:36px;}
+    #about .right {column-gap:28px;}
+    #about .timeline li {grid-template-columns:1fr;gap:4px;}
+    #about .skills {grid-template-columns:1fr;row-gap:14px;}
+  }
+
+
+  /* Resume layout matched to the supplied composition. */
+  @media(min-width:1001px) {
+    #about.resume {min-height:100svh;align-items:center;padding:100px 8.4vw 64px;}
+    #about .resume-inner {width:100%;max-width:1600px;margin:0 auto;}
+    #about .resume-body {min-height:0;grid-template-columns:24% minmax(0,1fr);gap:6.5%;align-items:start;}
+    #about .left {display:flex;flex-direction:column;gap:10px;justify-content:flex-start;}
+    #about .resume-portrait {width:100%;}
+    #about .photo {width:100%;height:auto;max-width:none;max-height:none;aspect-ratio:175 / 215;object-fit:cover;margin:0;}
+    #about .intro {padding:0 6px;}
+    #about .resume-role {font-size:clamp(10px,.8vw,14px);letter-spacing:.08em;}
+    #about .resume-name {font-size:clamp(42px,4vw,66px);margin:12px 0 0;line-height:1.2;}
+    #about .contact {padding:0 6px;margin-top:22px;gap:10px;font-size:clamp(12px,.95vw,16px);}
+    #about .contact .row {grid-template-columns:14px 36px minmax(0,1fr);gap:8px;}
+    #about .contact svg {width:14px;height:14px;}
+    #about .right {height:auto;padding-top:38px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:minmax(190px,auto) auto;column-gap:clamp(36px,4vw,70px);row-gap:64px;align-content:start;}
+    #about .right .block {gap:30px;padding:0;}
+    #about .resume-category {min-height:0;}
+    #about .block h2 {font-size:clamp(18px,1.5vw,26px);line-height:1.3;}
+    #about .timeline li {grid-template-columns:clamp(90px,8vw,135px) minmax(0,1fr);gap:12px;padding:0 0 24px;}
+    #about .timeline .date {font-size:clamp(12px,1vw,17px);line-height:1.7;}
+    #about .timeline .main {font-size:clamp(12px,.95vw,16px);line-height:1.8;}
+    #about .skills {grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 24px;}
+    #about .skill {gap:10px;align-items:flex-start;}
+    #about .skill img {width:30px;height:30px;}
+    #about .skill .s-name {font-size:clamp(11px,.9vw,15px);}
+    #about .skill .s-desc {font-size:clamp(9px,.65vw,11px);line-height:1.5;margin-top:5px;}
+  }
+
+
+  #about .contact .row {grid-template-columns:40px minmax(0,1fr);gap:10px;}
+
+  #about .resume-ai-icons {grid-column:1/-1;display:flex;align-items:center;gap:24px;}
+  #about .resume-ai-icons img {width:30px;height:30px;object-fit:contain;}
+  @media(min-width:1001px) {
+    #about .resume-body {align-items:stretch;}
+    #about .right {height:100%;grid-template-rows:190px minmax(0,1fr);}
+    #about .right .block:nth-child(3) .timeline {flex:none;display:block;}
+    #about .right .block:nth-child(4) .skills {flex:none;align-content:start;row-gap:24px;}
+  }
+
+
+  @media(min-width:1001px) {
+    #about .resume-body {align-items:stretch;}
+    #about .left {gap:10px;}
+    #about .left .contact {margin-top:auto;padding-top:30px;}
+    #about .right .block:nth-child(3) .timeline li {padding-bottom:24px;}
+    #about .right .block:nth-child(3) .timeline li:last-child {padding-bottom:0;}
+    #about .right .block:nth-child(4) .skills {align-content:start;row-gap:24px;}
+  }
+
+
+  @media(min-width:1001px) {
+    #about .right {padding-top:0;height:100%;grid-template-rows:auto auto;align-content:space-between;row-gap:48px;}
+    #about .right .block {min-width:0;}
+    #about .right .timeline,#about .right .skills {min-width:0;max-width:100%;}
+    #about .timeline .date {font-size:clamp(13px,1.08vw,18px);}
+    #about .timeline .main {font-size:clamp(13px,1.07vw,18px);overflow-wrap:anywhere;}
+    #about .skill>div {min-width:0;}
+    #about .skill .s-name {font-size:clamp(12px,1vw,17px);overflow-wrap:anywhere;}
+    #about .skill .s-desc {font-size:clamp(10px,.72vw,12px);overflow-wrap:anywhere;}
+    #about .right .block:nth-child(4) .skills {row-gap:24px;}
+    #about .right .block:nth-child(3) .timeline li {padding-bottom:24px;}
+    #about .right .block:nth-child(3) .timeline li:last-child {padding-bottom:0;}
+  }
+
+
+  .buja-motion-pending {opacity:0;}
+  .buja-motion-enter {animation-duration:.9s;animation-timing-function:cubic-bezier(.22,1,.36,1);animation-fill-mode:both;}
+  [data-buja-motion="intro"].buja-motion-enter {animation-name:buja-intro-in;animation-duration:1.15s;}
+  [data-buja-motion="title"].buja-motion-enter {animation-name:buja-title-in;}
+  [data-buja-motion="line"].buja-motion-enter {animation-name:buja-line-in;transform-origin:left;}
+  [data-buja-motion="card"].buja-motion-enter {animation-name:buja-card-in;}
+  [data-buja-motion="row"].buja-motion-enter {animation-name:buja-row-in;animation-duration:.65s;}
+  [data-buja-motion="note"].buja-motion-enter {animation-name:buja-note-in;animation-duration:1.1s;}
+  [data-buja-motion="step"].buja-motion-enter {animation-name:buja-step-in;}
+  [data-buja-motion="system"].buja-motion-enter {animation-name:buja-system-in;}
+  @keyframes buja-intro-in {from {opacity:0;translate:-24px 0;}to {opacity:1;translate:0 0;}}
+  @keyframes buja-title-in {from {opacity:0;translate:0 18px;}to {opacity:1;translate:0 0;}}
+  @keyframes buja-line-in {from {opacity:0;scale:0 1;}to {opacity:1;scale:1;}}
+  @keyframes buja-card-in {from {opacity:0;translate:0 30px;scale:.97;}to {opacity:1;translate:0 0;scale:1;}}
+  @keyframes buja-row-in {from {opacity:0;translate:12px 0;}to {opacity:1;translate:0 0;}}
+  @keyframes buja-note-in {from {opacity:0;clip-path:inset(0 100% 0 0);}to {opacity:1;clip-path:inset(0);}}
+  @keyframes buja-step-in {from {opacity:0;translate:20px 0;}to {opacity:1;translate:0 0;}}
+  @keyframes buja-system-in {from {opacity:0;scale:.96;translate:0 14px;}to {opacity:1;scale:1;translate:0 0;}}
+  @media(hover:hover) and (pointer:fine) {
+    .buja-prob-card {transition:transform .3s ease,box-shadow .3s ease;}
+    .buja-prob-card:hover {transform:translateY(-5px);box-shadow:0 14px 28px rgba(4,25,76,.09);}
+  }
+  @media(prefers-reduced-motion:reduce) {.buja-motion-pending {opacity:1;}.buja-motion-enter {animation:none;}.buja-prob-card {transition:none;}.buja-prob-card:hover {transform:none;}}
+
+
+  .case-motion-pending {opacity:0;}
+  .case-motion-enter {animation:case-rise .9s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--case-delay,0ms);}
+  [data-case-motion="darkeden"] .case-motion-enter {animation-name:case-dark;animation-duration:1.1s;}
+  [data-case-motion="honeybrown"] .case-motion-enter {animation-name:case-warm;animation-duration:1.15s;}
+  [data-case-motion="mac"] .case-motion-enter {animation-name:case-clean;animation-duration:.85s;}
+  [data-case-motion] .case-motion-enter.pcard:nth-of-type(2) {animation-delay:180ms;}
+  @keyframes case-rise {from {opacity:0;translate:0 22px;}to {opacity:1;translate:0 0;}}
+  @keyframes case-dark {from {opacity:0;scale:.975;translate:0 24px;}to {opacity:1;scale:1;translate:0 0;}}
+  @keyframes case-warm {from {opacity:0;translate:0 32px;}to {opacity:1;translate:0 0;}}
+  @keyframes case-clean {from {opacity:0;clip-path:inset(0 0 12% 0);translate:0 12px;}to {opacity:1;clip-path:inset(0);translate:0 0;}}
+  @media(prefers-reduced-motion:reduce) {.case-motion-pending {opacity:1;}.case-motion-enter {animation:none;}}
+
+
+  #graphicTitle {font-family:Arial,Helvetica,sans-serif;font-weight:900;letter-spacing:-.045em;text-rendering:geometricPrecision;}
+
+  .tobe .tb-item.tobe-awaiting {opacity:0;}
+  .tobe .tb-item.tobe-arrived {animation:tobe-annotation-in .75s cubic-bezier(.22,1,.36,1) both;}
+  .tobe .tb-item.tobe-arrived .tb-head,.tobe .tb-item.tobe-arrived li {animation:tobe-copy-in .65s cubic-bezier(.22,1,.36,1) both;animation-delay:var(--tobe-delay,0ms);}
+  @keyframes tobe-annotation-in {from {opacity:0;translate:14px 0;}to {opacity:1;translate:0 0;}}
+  @keyframes tobe-copy-in {from {opacity:0;translate:0 10px;}to {opacity:1;translate:0 0;}}
+  @media(prefers-reduced-motion:reduce) {.tobe .tb-item.tobe-awaiting {opacity:1;}.tobe .tb-item.tobe-arrived,.tobe .tb-item.tobe-arrived .tb-head,.tobe .tb-item.tobe-arrived li {animation:none;}}
+
+
+  .tobe {--tobe-connector:#633418;}
+  #darkeden-tobe {--tobe-connector:var(--darkeden-red,#980000);}
+  .tobe-mac {--tobe-connector:#111111;}
+  .tobe-tracksy {--tobe-connector:#723BE4;}
+  .tobe-aesop {--tobe-connector:#4A3C33;}
+  .tobe-judy {--tobe-connector:#FF60A2;}
+  .tobe .tb-item::before {content:'';position:absolute;top:50%;left:calc(-1 * var(--tg));width:calc(var(--tg) - 14px);height:0;transform:translateY(-50%);border:0;border-top:2px dashed var(--tobe-connector);}
+  .tobe .tb-item::after {content:'';position:absolute;top:50%;left:calc(-1 * var(--tg) - 7px);width:14px;height:14px;box-sizing:border-box;transform:translateY(-50%);border-radius:50%;background:#fff;border:2px solid var(--tobe-connector);}
+  #darkeden-tobe .tb-item::before {border-top-color:var(--tobe-connector);}
+  #darkeden-tobe .tb-item::after {border-color:var(--tobe-connector);}
+  @media(max-width:900px) {.tobe .tb-item::before,.tobe .tb-item::after {display:none;}}
+
+
+  .graphic-chapter {position:relative;background:#fff;}
+  .graphic-chapter.is-chapter-ready {height:calc(var(--chapter-content-height) + 160svh);}
+  .is-chapter-ready .graphic-chapter-pin {position:sticky;top:0;min-height:100svh;}
+  .graphic-chapter-overlay {display:none;}
+  .is-chapter-ready .graphic-chapter-overlay {display:block;position:absolute;top:0;left:0;width:100%;height:100svh;background:#111;z-index:10;overflow:hidden;pointer-events:none;}
+  .graphic-chapter-title {position:absolute;left:50%;top:50%;font-family:Arial,Helvetica,sans-serif;font-weight:900;font-size:10vw;letter-spacing:-.045em;line-height:1;white-space:nowrap;color:#fff;transform:translate(-50%,-50%);}
+  .is-chapter-ready #graphicTitle {opacity:0;}
+  .is-chapter-ready .graphic-toolbar,.is-chapter-ready .graphic-panels,.is-chapter-ready .graphic-footer {opacity:0;}
+  @media(prefers-reduced-motion:reduce) {.graphic-chapter.is-chapter-ready {height:auto;}.is-chapter-ready .graphic-chapter-pin {position:relative;}.is-chapter-ready .graphic-chapter-overlay {display:none;}.is-chapter-ready #graphicTitle,.is-chapter-ready .graphic-toolbar,.is-chapter-ready .graphic-panels,.is-chapter-ready .graphic-footer {opacity:1!important;transform:none!important;}}
+
+
+  /* Enter the graphic chapter as a full-screen scene, never as a rising black block. */
+  .is-chapter-ready .graphic-chapter-overlay {position:fixed;inset:0;width:100%;height:100svh;visibility:hidden;}
+  .is-chapter-ready:not(.is-chapter-entered) .graphic-chapter-overlay {visibility:hidden!important;}
+  .is-chapter-entered .graphic-chapter-overlay {animation:graphic-scene-fade .65s ease-out both;}
+  .is-chapter-entered .graphic-chapter-title {animation:graphic-title-arrive .8s cubic-bezier(.22,1,.36,1) both;}
+  @keyframes graphic-scene-fade {from {filter:opacity(0);}to {filter:opacity(1);}}
+  @keyframes graphic-title-arrive {from {opacity:0;translate:0 22px;}to {opacity:1;translate:0 0;}}
+  @media(prefers-reduced-motion:reduce) {.is-chapter-entered .graphic-chapter-overlay,.is-chapter-entered .graphic-chapter-title {animation:none;}}
+
 </style>
 </head>
 <body>
@@ -1332,7 +2162,16 @@
       <a href="#about" class="top-nav-logo" data-target="about">PORTFOLIO</a>
       <div class="top-nav-links">
         <a href="#about" class="top-nav-link" data-target="about">ABOUT</a>
-        <a href="#work" class="top-nav-link" data-target="work">WORK</a>
+        <div class="top-nav-work">
+          <a href="#work" class="top-nav-link" data-target="work" aria-controls="workDropdown">WORK</a>
+          <div class="top-nav-dropdown" id="workDropdown" aria-label="작업 바로가기">
+            <a href="#proj-tracksy" data-target="proj-tracksy" class="work-project work-project-tracksy"><span class="work-project-number">01</span><span class="work-project-name">TRACKSY<small>APP DESIGN</small></span><span class="work-project-arrow" aria-hidden="true">↗</span></a>
+            <a href="#proj-buja" data-target="proj-buja" class="work-project work-project-buja"><span class="work-project-number">02</span><span class="work-project-name">Buja tour<small>WEBSITE DESIGN</small></span><span class="work-project-arrow" aria-hidden="true">↗</span></a>
+            <a href="#proj-darkeden" data-target="proj-darkeden" class="work-project work-project-darkeden"><span class="work-project-number">03</span><span class="work-project-name">Darkeden<small>WEBSITE DESIGN</small></span><span class="work-project-arrow" aria-hidden="true">↗</span></a>
+            <a href="#proj-honeybrown" data-target="proj-honeybrown" class="work-project work-project-honeybrown"><span class="work-project-number">04</span><span class="work-project-name">Honeybrown<small>WEBSITE DESIGN</small></span><span class="work-project-arrow" aria-hidden="true">↗</span></a>
+            <a href="#proj-mac" data-target="proj-mac" class="work-project work-project-mac"><span class="work-project-number">05</span><span class="work-project-name">MAC<small>WEBSITE DESIGN</small></span><span class="work-project-arrow" aria-hidden="true">↗</span></a>
+          </div>
+        </div>
         <a href="#graphic" class="top-nav-link" data-target="graphic">GRAPHIC</a>
         <a href="#contact" class="top-nav-link" data-target="contact">CONTACT</a>
       </div>
@@ -1340,36 +2179,18 @@
   </nav>
 
   <!-- ===== 인트로 (INTRO) ===== -->
-  <section class="intro-wrap" id="introWrap" aria-label="PORTFOLIO">
-    <div class="intro-pin">
-      <div class="intro-letters" id="introLetters">
-          <span class="intro-letter"><span class="intro-letter-bounce">P</span></span>
-          <span class="intro-letter"><span class="intro-letter-bounce">O</span></span>
-          <span class="intro-letter"><span class="intro-letter-bounce">R</span></span>
-          <span class="intro-letter"><span class="intro-letter-bounce">T</span></span>
-          <span class="intro-letter"><span class="intro-letter-bounce">F</span></span>
-          <span class="intro-letter"><span class="intro-letter-bounce">O</span></span>
-          <span class="intro-letter"><span class="intro-letter-bounce">L</span></span>
-          <span class="intro-letter"><span class="intro-letter-bounce">I</span></span>
-          <span class="intro-letter"><span class="intro-letter-bounce">O</span></span>
-      </div>
-
-      <div class="intro-sub" id="introSub">
-        <span>SCROLL</span>
-        <svg viewBox="0 0 22 12" fill="none" aria-hidden="true">
-          <path d="M2 2 L11 10 L20 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-    </div>
+  <section class="intro-wrap pf-scroll-intro" id="introWrap" aria-label="PORTFOLIO">
+    <div class="pf-scroll-cover"><div class="pf-scroll-title" id="pfScrollTitle">PORTFOLIO</div></div>
+    <div class="pf-scroll-guide" id="pfScrollGuide"><span>SCROLL</span><span aria-hidden="true">↓</span></div>
   </section>
 
   <!-- ===== 이력서(About) ===== -->
-  <section class="resume" id="about">
+  <section class="resume" id="about" data-nav-theme="neutral">
     <div class="resume-inner">
       <div class="resume-body">
         <aside class="left">
           <div class="resume-portrait">
-            <span class="resume-side-label" aria-hidden="true">PORTFOLIO</span>
+
             <img class="photo" src="images/optimized/aa158fc0ca4ea880.webp" alt="박채원" loading="lazy" decoding="async" width="285" height="380">
           </div>
           <div class="intro">
@@ -1377,28 +2198,28 @@
             <h2 class="resume-name">박채원</h2>
           </div>
           <div class="contact" id="contact">
-            <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h4l2 5-3 2a14 14 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2C10 21 3 14 3 5a2 2 0 0 1 2-2Z"/></svg><span class="label">Call</span><span class="val">010 - 4152 - 5064</span></div>
-            <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="label">Email</span><span class="val">lhj670707@naver.com</span></div>
-            <div class="row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span class="label">Birth</span><span class="val">2003 - 11 -14</span></div>
+            <div class="row"><span class="label">Call</span><span class="val">010 - 4152 - 5064</span></div>
+            <div class="row"><span class="label">Email</span><span class="val">lhj670707@naver.com</span></div>
+            <div class="row"><span class="label">Birth</span><span class="val">2003 - 11 -14</span></div>
           </div>
         </aside>
         <div class="right">
           <section class="block">
-            <div class="resume-category"><span class="resume-number">01</span><div class="resume-category-text"><h2>EDUCATION</h2><p>학력 사항</p></div></div>
+            <div class="resume-category"><div class="resume-category-text"><h2>EDUCATION</h2></div></div>
             <ul class="timeline">
               <li><span class="date">22.03 - 25.02</span><span class="main">신구대학교 환경조경과 졸업</span></li>
               <li><span class="date">19.03 - 22.01</span><span class="main">중앙고등학교 졸업</span></li>
             </ul>
           </section>
           <section class="block">
-            <div class="resume-category"><span class="resume-number">02</span><div class="resume-category-text"><h2>EXPERIENCE /<br>TRAINING</h2><p>경력 및 교육</p></div></div>
+            <div class="resume-category"><div class="resume-category-text"><h2>EXPERIENCE / TRAINING</h2></div></div>
             <ul class="timeline">
               <li><span class="date">26.02 - 26.07</span><span class="main">그린컴퓨터아카데미 성남 UI/UX 반응형 웹 디자인 &amp; 퍼블리셔 정규과정 수료</span></li>
               <li><span class="date">25.07 - 25.12</span><span class="main">(주)도담조경</span></li>
             </ul>
           </section>
           <section class="block">
-            <div class="resume-category"><span class="resume-number">03</span><div class="resume-category-text"><h2>LICENSE</h2><p>자격 사항</p></div></div>
+            <div class="resume-category"><div class="resume-category-text"><h2>LICENSE</h2></div></div>
             <ul class="timeline">
               <li><span class="date">취득예정</span><span class="main">웹디자인개발기능사 (필기 합격)</span></li>
               <li><span class="date">취득예정</span><span class="main">컴퓨터그래픽기능사 (필기 합격)</span></li>
@@ -1407,7 +2228,7 @@
             </ul>
           </section>
           <section class="block">
-            <div class="resume-category"><span class="resume-number">04</span><div class="resume-category-text"><h2>SKILLS</h2><p>사용 가능 툴 및 역량</p></div></div>
+            <div class="resume-category"><div class="resume-category-text"><h2>SKILLS</h2></div></div>
             <div class="skills">
               <div class="skill"><img src="images/ps.png" alt="Photoshop" loading="lazy" decoding="async" width="51" height="51"><div><div class="s-name">Adobe Photoshop</div><div class="s-desc">이미지 편집, 콘텐츠 제작, 배너 등</div></div></div>
               <div class="skill"><img src="images/ai.png" alt="Illustrator" loading="lazy" decoding="async" width="51" height="51"><div><div class="s-name">Adobe Illustrator</div><div class="s-desc">아이콘 제작, 로고, 벡터 그래픽 등</div></div></div>
@@ -1415,6 +2236,10 @@
               <div class="skill"><img src="images/html.png" alt="HTML" loading="lazy" decoding="async" width="43" height="49"><div><div class="s-name">HTML</div><div class="s-desc">웹 구조 설계 및 코드 이해</div></div></div>
               <div class="skill"><img src="images/css.png" alt="CSS" loading="lazy" decoding="async" width="43" height="49"><div><div class="s-name">CSS</div><div class="s-desc">레이아웃 및 스타일 구현 이해</div></div></div>
               <div class="skill"><img src="images/github.png" alt="Github" loading="lazy" decoding="async" width="51" height="51"><div><div class="s-name">Github</div><div class="s-desc">HTML/CSS 프로젝트 관리 및 배포</div></div></div>
+              <div class="resume-ai-icons" aria-label="AI 도구"><img src="images/gpt.png" alt="ChatGPT" title="ChatGPT" loading="lazy" decoding="async" width="34" height="34"><img src="images/claude.png" alt="Claude" title="Claude" loading="lazy" decoding="async" width="34" height="34"><img src="images/gemini.png" alt="Gemini" title="Gemini" loading="lazy" decoding="async" width="34" height="34"></div>
+
+
+
             </div>
           </section>
         </div>
@@ -1431,7 +2256,7 @@
   <div class="stage-flat"><!-- 가로 전환 해제: 일반 세로 흐름 -->
   <div id="panelIndex">
   <!-- ===== Index (프로젝트 목록) ===== -->
-  <div class="index-wrap" id="work">
+  <div class="index-wrap" id="work" data-nav-theme="neutral">
   <section class="index">
     <div class="index-inner">
       <div class="index-head">
@@ -1484,7 +2309,7 @@
   <div id="panelTracksy">
   <!-- ===== 프로젝트 상세 (Tracksy) ===== -->
   <div class="hb-wrap hb-solo">
-  <section class="hb mac" id="proj-tracksy" data-background="images/optimized/5dd56e6b99aa2906.webp">
+  <section class="hb mac" id="proj-tracksy" data-nav-theme="tracksy" data-background="images/optimized/5dd56e6b99aa2906.webp">
     <div class="hb-fade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -1492,6 +2317,10 @@
         <span class="hb-line"></span>
         <p class="hb-sub">앱디자인 팀프로젝트</p>
         <p class="hb-desc">기록을 넘어 감정까지 담을 수 있는 러닝 기록 서비스를 기획한 <br> 프로젝트입니다. 러닝 데이터를 감성적인 카드로 편집하고 SNS에 <br> 쉽게 공유할 수 있도록 사용자 중심의 기록 경험을 설계하였습니다.</p>
+        <div class="tky-hero-contribution" aria-label="프로젝트 기여도">
+          <span class="tky-contribution-label">Contribution</span>
+          <p><span>기획 <strong>40%</strong></span><span>커뮤니티 페이지 UI 디자인</span></p>
+        </div>
         <a class="hb-link" href="https://app-portfolio-tracksy.vercel.app/home" target="_blank" rel="noopener">Go to Website &rarr;</a>
         <div class="hb-meta">
           <div class="hb-row">
@@ -1517,16 +2346,6 @@
           <h2 class="tov-title"><b>기록</b>을 넘어 <b>감정</b>을 <b>공유</b>하는<br>새로운 러닝 경험</h2>
           <span class="tov-line"></span>
           <p class="tov-desc">Tracksy는 러닝 기록을 감성적인 카드로 편집하고<br>SNS에 쉽게 공유할 수 있도록 기획한 러닝 다이어리 앱입니다.<br>운동 기록과 감정을 함께 담아 나만의 러닝 경험을 제공합니다.</p>
-          <div class="tov-bg">
-            <div class="tov-bg-head">
-              <span class="tov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.8 10.6c.5.4.8 1 .8 1.7V16h6v-.7c0-.7.3-1.3.8-1.7A6 6 0 0 0 12 3z"/></svg></span>
-              <span class="tov-bg-title">Background</span>
-            </div>
-            <ul>
-              <li>기존 러닝 앱은 수치 중심의 기록에 집중되어<br>사용자의 <b>감정과 개성</b>을 <b>표현</b>하기 어렵습니다.</li>
-              <li>2025년 러닝 인구 1,000만 시대,<br>기록을 시각적으로 편집하고 공유하려는<br><b>니즈가 더욱 증가</b>하고 있습니다.</li>
-            </ul>
-          </div>
         </div>
         <div class="tov-char">
           <span class="tov-blob"></span>
@@ -1541,233 +2360,22 @@
           <img src="images/optimized/8839466955fcaafb.webp" alt="Tracksy 캐릭터" loading="lazy" decoding="async" width="6401" height="6273">
         </div>
       </div>
-
-      <div class="tov-cards">
-        <div class="tov-card">
-          <div class="tov-card-head"><span class="tov-ic"><img src="images/Tracksy_running.png" alt="" loading="lazy" decoding="async" width="256" height="256"></span><div class="tov-tt"><h3>Target</h3><span class="tov-ul"></span></div></div>
-          <ul>
-            <li>20-30대 러닝 입문자</li>
-            <li>러닝 기록을 SNS에 공유하는 사용자</li>
-            <li>감성적인 운동 기록을 선호하는 사용자</li>
-            <li>꾸준한 러닝 습관을 만들고 싶은 사용자</li>
-          </ul>
-        </div>
-        <div class="tov-card">
-          <div class="tov-card-head"><span class="tov-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.4-9-8.8C1.6 7.7 4 5 7 5c2 0 3.2 1.1 5 3 1.8-1.9 3-3 5-3 3 0 5.4 2.7 4 6.2-2 4.4-9 8.8-9 8.8z"/></svg></span><div class="tov-tt"><h3>Needs</h3><span class="tov-ul"></span></div></div>
-          <ul>
-            <li>나만의 스타일로 러닝 기록을 남기고 싶어요</li>
-            <li>감성적인 러닝 카드를 만들고 싶어요</li>
-            <li>SNS에 쉽게 공유하고 싶어요</li>
-            <li>꾸준히 러닝을 기록하고 싶어요</li>
-          </ul>
-        </div>
-        <div class="tov-card">
-          <div class="tov-card-head"><span class="tov-ic"><img src="images/Tracksy_star.png" alt="" loading="lazy" decoding="async" width="256" height="256"></span><div class="tov-tt"><h3>Core Features</h3><span class="tov-ul"></span></div></div>
-          <div class="tov-feats">
-            <div class="tov-feat"><span class="tov-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="2.5"/><path d="M12 4v4M2 13v2M22 13v2"/><circle cx="12" cy="4" r="1"/><path d="M9.5 13h.01M14.5 13h.01M9.5 16h5"/></svg></span><span>AI<br>러닝일지</span></div>
-            <div class="tov-feat"><span class="tov-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 10h4M7 14h7M15 10h2"/></svg></span><span>러닝<br>카드 디자인</span></div>
-            <div class="tov-feat"><span class="tov-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M20 8V6a2 2 0 0 0-2-2h-2M20 16v2a2 2 0 0 1-2 2h-2M7 12h10"/></svg></span><span>OCR<br>자동입력</span></div>
-            <div class="tov-feat"><span class="tov-fic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="2.4"/><circle cx="17" cy="6" r="2.4"/><circle cx="17" cy="18" r="2.4"/><path d="M8.1 10.9l6.8-3.7M8.1 13.1l6.8 3.7"/></svg></span><span>SNS<br>공유</span></div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
-  <section class="tky-prob">
-    <div class="tky-prob-inner">
-      <div class="tky-survey-head">
-        <h3>기존 러닝 앱 불편사항 조사</h3>
-        <span>2026.04.21 러닝 기록 및 사진 공유앱 사용자 조사</span>
+  <section class="tky-architecture" aria-label="트랙시 앱 구조와 디자인 시스템">
+    <div class="tky-architecture-inner">
+      <div class="tky-map">
+        <h2>DIAGRAM</h2>
+        <div class="tky-map-root">TRACKSY App</div>
+        <ul class="tky-map-columns"><li class="tky-map-column"><div class="tky-map-node"><span class="tky-map-star" aria-hidden="true">★</span><span class="tky-map-number">1</span><h3>홈</h3><span class="tky-map-route">/home</span></div><ul class="tky-map-items"><li>프로필</li><li>오늘의 러닝 카드</li><li>최근 러닝 현황</li><li>기록 추가</li><li>월간 요약</li></ul></li><li class="tky-map-column"><div class="tky-map-node"><span class="tky-map-star" aria-hidden="true">★</span><span class="tky-map-number">2</span><h3>기록 추가</h3><span class="tky-map-route">/record</span></div><ul class="tky-map-items"><li>직접 입력</li><li>캡처사진 스캔</li><li>타사 앱 연동</li><li>OCR 추출</li><li>기록 저장</li></ul></li><li class="tky-map-column"><div class="tky-map-node"><span class="tky-map-star" aria-hidden="true">★</span><span class="tky-map-number">3</span><h3>스튜디오</h3><span class="tky-map-route">/studio</span></div><ul class="tky-map-items"><li>카드 캔버스</li><li>배경 이미지</li><li>텍스트 편집</li><li>스티커</li><li>저장/공유</li></ul></li><li class="tky-map-column"><div class="tky-map-node"><span class="tky-map-star" aria-hidden="true">★</span><span class="tky-map-number">4</span><h3>커뮤니티</h3><span class="tky-map-route">/community</span></div><ul class="tky-map-items"><li>피드 탐색</li><li>러닝 카드 업로드</li><li>스타일 저장</li><li>인기 검색어</li></ul></li><li class="tky-map-column"><div class="tky-map-node"><span class="tky-map-star" aria-hidden="true">★</span><span class="tky-map-number">5</span><h3>보관함</h3><span class="tky-map-route">/archive</span></div><ul class="tky-map-items"><li>내 기록</li><li>캘린더 보기</li><li>갤러리 보관소</li><li>스타일 보관소</li></ul></li></ul>
       </div>
-      <div class="tky-row">
-      <div class="tky-survey">
-        <div class="tky-chart">
-          <ul class="tky-yaxis">
-            <li>50.00%</li><li>40.00%</li><li>30.00%</li><li>20.00%</li><li>10.00%</li><li>0.00%</li>
-          </ul>
-          <div class="tky-plot">
-            <div class="tky-col"><span class="bar" style="height:22%"></span></div>
-            <div class="tky-col"><b class="star">★</b><span class="bar" style="height:60%"></span></div>
-            <div class="tky-col"><span class="bar" style="height:10%"></span></div>
-            <div class="tky-col"><b class="star">★</b><span class="bar" style="height:84%"></span></div>
-            <div class="tky-col"><b class="star">★</b><span class="bar" style="height:60%"></span></div>
-          </div>
-          <ul class="tky-xlabels">
-            <li>사용하기 어려움</li><li>기록 관리 어려움</li><li>공유 기능 부족</li><li>재미 요소 부족</li><li>디자인 요소 부족</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="tky-probs">
-        <div class="tky-pcard">
-          <h4>기록 중심의<br>딱딱한 UI</h4>
-          <img class="tky-picimg" src="images/optimized/31f8ff76395194f5.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024">
-          <span class="tky-pline"></span>
-          <p>기존 앱들(Strava,<br>나이키런등)은 수치<br>(Km, pace) 전달에만 치중</p>
-        </div>
-        <div class="tky-pcard">
-          <h4>공유 최적화<br>부재</h4>
-          <img class="tky-picimg" src="images/optimized/e966f0576b9266da.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024">
-          <span class="tky-pline"></span>
-          <p>SNS에 업로드하기에는<br>디자인이 투박, 배경<br>커스텀이 제한적임</p>
-        </div>
-        <div class="tky-pcard">
-          <h4>감성 표현의<br>갈등</h4>
-          <img class="tky-picimg" src="images/optimized/68eb96ab73a2f235.webp" alt="" loading="lazy" decoding="async" width="1024" height="1024">
-          <span class="tky-pline"></span>
-          <p>단순 데이터 나열로는<br>'오늘의 러닝 기분'이나<br>개인의 브랜딩을 표현하기 어려움</p>
-        </div>
-      </div>
-      </div>
-
-      <div class="tky-note">
-        <p>&ldquo;사용자들은 <b>기록 관리의 어려움</b>, <b>재미 요소 부족</b>, <b>디자인 요소 부족</b>을 가장 큰 불편 요소로 꼽았습니다.&rdquo;</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="tky-imp">
-    <div class="tky-imp-inner">
-      <div class="tky-imp-top">
-        <div class="tky-imp-lead">
-          <p class="tky-imp-over">IMPROVEMENT</p>
-          <h2 class="tky-imp-title">이렇게 개선했어요</h2>
-          <p class="tky-imp-sub">사용자의 불편을 해결하고, 감정을 담은 러닝 경험을 제공하도록<br>Tracksy를 개선했습니다.</p>
-          <div class="tky-imp-quote">
-            <span class="tky-imp-star s1">✦</span>
-            <span class="tky-imp-star s2">✦</span>
-            <p><b>TRACKSY</b>는 기록 관리에서 더 나아가,<br><b>러닝 경험 전체를 콘텐츠화</b> 하여<br>새로운 가치를 제공합니다.</p>
-          </div>
-        </div>
-        <div class="tky-imp-arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M14 6l6 6-6 6"/></svg></div>
-        <div class="tky-imp-table">
-          <span class="winbadge">WIN</span>
-          <table>
-            <thead>
-              <tr><th>구분</th><th>기존 러닝 앱 (Strava, NRC 등)</th><th class="win">TRACKSY</th></tr>
-            </thead>
-            <tbody>
-              <tr><td class="cat">서비스</td><td>기록 관리 중심</td><td class="hl">콘텐츠 경험 중심</td></tr>
-              <tr><td class="cat">기록 방식</td><td>수치 데이터 위주</td><td class="hl">감성 표현 가능</td></tr>
-              <tr><td class="cat">콘텐츠 제작</td><td>편집 기능 제한</td><td class="hl">감성 카드 편집 제공</td></tr>
-              <tr><td class="cat">공유 기능</td><td>공유 기능 제한적</td><td class="hl">SNS 최적화 콘텐츠 제작</td></tr>
-              <tr><td class="cat">보관 및 관리</td><td>단순 저장</td><td class="hl">아카이빙 &amp; 스타일 보관</td></tr>
-              <tr><td class="cat">부가 기능</td><td>없음</td><td class="hl">OCR 자동 입력 / AI 러닝일지<br>커뮤니티 제공</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="tky-imp-panel">
-        <h3 class="tky-imp-ptitle">나만의 <b>감성</b>으로 러닝을 기록하고 공유하는 <b>러닝 다이어리</b> 앱</h3>
-        <div class="tky-imp-feats">
-          <div class="tky-fcard"><span class="tky-fnum">01</span><span class="tky-fic"><img src="images/Tracksy_icon04.png" alt="" loading="lazy" decoding="async" width="81" height="81"></span><h4>OCR 자동 입력</h4><p>이미지 기반<br>자동 데이터 추출</p></div>
-          <div class="tky-fcard"><span class="tky-fnum">02</span><span class="tky-fic"><img src="images/Tracksy_icon05.png" alt="" loading="lazy" decoding="async" width="85" height="81"></span><h4>러닝 카드 편집</h4><p>다양한 스타일로<br>나만의 카드 제작</p></div>
-          <div class="tky-fcard"><span class="tky-fnum">03</span><span class="tky-fic"><img src="images/Tracksy_icon06.png" alt="" loading="lazy" decoding="async" width="81" height="81"></span><h4>AI 러닝일지</h4><p>AI가 오늘의 러닝 일지를<br>대화로 통해 자동생성</p></div>
-          <div class="tky-fcard"><span class="tky-fnum">04</span><span class="tky-fic"><img src="images/Tracksy_icon07.png" alt="" loading="lazy" decoding="async" width="72" height="80"></span><h4>SNS 공유</h4><p>SNS 최적화된<br>콘텐츠 제작 및 공유</p></div>
-          <div class="tky-fcard"><span class="tky-fnum">05</span><span class="tky-fic"><img src="images/Tracksy_icon08.png" alt="" loading="lazy" decoding="async" width="126" height="80"></span><h4>커뮤니티 경험</h4><p>러너들과 소통하고<br>경험을 함께 나눔</p></div>
-        </div>
-        <div class="tky-imp-note2">
-          <span class="tky-imp-heart"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20s-7-4.4-9-8.8C1.6 7.7 4 5 7 5c2 0 3.2 1.1 5 3 1.8-1.9 3-3 5-3 3 0 5.4 2.7 4 6.2-2 4.4-9 8.8-9 8.8z"/></svg></span>
-          <p>Tracksy는 러너의 <b>감정을 기록하고, 공유하고, 연결하는 새로운 러닝 경험</b>을 만듭니다.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="tky-feat">
-    <div class="tky-feat-inner">
-      <div class="tky-feat-lead">
-        <span class="tky-feat-line"></span>
-        <h2 class="tky-feat-title">주요 기능</h2>
-        <p class="tky-feat-sub">AI 활용 러닝 기록 ①</p>
-        <div class="tky-feat-card">
-          <div class="tky-feat-card-head">
-            <span class="tky-feat-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.6"/><path d="M21 16l-5-5-7 7"/></svg></span>
-            <div class="tky-feat-card-tt">
-              <h3>캡쳐사진 스캔하기</h3>
-              <p>캡쳐된 러닝 기록을 OCR 기능으로 불러와 기록 가능</p>
-            </div>
-          </div>
-          <div class="tky-feat-card-body">
-            <p>나이키런, 가민, 스트라바 등 다른 앱 캡처이미지 업로드 시</p>
-            <p class="hl">⇒AI가 거리·시간·페이스 등 데이터를 읽고 자동 기록</p>
-          </div>
-        </div>
-      </div>
-      <div class="tky-feat-visual">
-        <img class="tky-feat-phones" src="images/optimized/ea71b4dceab5ab11.webp" alt="Tracksy 앱 화면" loading="lazy" decoding="async" width="1040" height="939">
-      </div>
-    </div>
-  </section>
-
-  <section class="tky-feat tky-feat-02">
-    <div class="tky-feat-inner">
-      <div class="tky-feat-lead">
-        <span class="tky-feat-line"></span>
-        <h2 class="tky-feat-title">주요 기능</h2>
-        <p class="tky-feat-sub">AI 활용 러닝 기록 ②</p>
-        <div class="tky-feat-card">
-          <div class="tky-feat-card-head">
-            <span class="tky-feat-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-10.8 6.7L4 19.5l1.3-4.2A7.5 7.5 0 1 1 20 11.5z"/><path d="M8.5 11.5h.01M12 11.5h.01M15.5 11.5h.01"/></svg></span>
-            <div class="tky-feat-card-tt">
-              <h3>AI 오늘의 러닝일지</h3>
-              <p>AI 챗봇과 대화를 통해 러닝 한줄 요약 가능</p>
-            </div>
-          </div>
-          <div class="tky-feat-card-body">
-            <p>AI 챗봇이 던지는 몇가지 질문에 답변 시</p>
-            <p class="hl">⇒오늘의 러닝을 감성 문구로 만들어 사용자경험 증대</p>
-          </div>
-        </div>
-      </div>
-      <div class="tky-feat-visual">
-        <img class="tky-feat-phones" src="images/optimized/270771ead26ea76b.webp" alt="Tracksy 앱 화면" loading="lazy" decoding="async" width="978" height="950">
-      </div>
-    </div>
-  </section>
-
-  <section class="tky-feat tky-feat-03">
-    <div class="tky-feat-inner">
-      <div class="tky-feat-lead">
-        <span class="tky-feat-line"></span>
-        <h2 class="tky-feat-title">주요 기능</h2>
-        <p class="tky-feat-sub">러닝 카드 디자인</p>
-        <div class="tky-feat-mini">
-          <div class="tky-feat-card tky-feat-card-mini">
-            <div class="tky-feat-card-head">
-              <span class="tky-feat-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16.5 4.5l3 3M18 3l3 3-10 10-4 1 1-4z"/></svg></span>
-              <div class="tky-feat-card-tt">
-                <h3>스타일 불러오기</h3>
-                <p>유저간 저장한 스타일 공유 가능</p>
-              </div>
-            </div>
-          </div>
-          <div class="tky-feat-card tky-feat-card-mini">
-            <div class="tky-feat-card-head">
-              <span class="tky-feat-card-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11a8 8 0 0 1 13.5-5.3M20 5v4h-4"/><path d="M20 13a8 8 0 0 1-13.5 5.3M4 19v-4h4"/><path d="M12 9l.7 1.9 1.9.6-1.9.7L12 15l-.7-1.8-1.9-.7 1.9-.6z"/></svg></span>
-              <div class="tky-feat-card-tt">
-                <h3>나만의 커스텀 디자인</h3>
-                <p>러닝 기록 불러와 커스텀 디자인 가능</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="tky-feat-visual">
-        <img class="tky-feat-phones" src="images/optimized/aed83aec9b4fb094.webp" alt="Tracksy 앱 화면" loading="lazy" decoding="async" width="811" height="1035">
-      </div>
-    </div>
-  </section>
-
-  <section class="dsys dsys-tracksy">
-    <div class="dsys-inner">
-      <h2 class="dsys-title">Design System</h2>
-      <div class="dsys-grid">
+      <aside class="tky-map-system dsys-tracksy" aria-labelledby="tracksySystemTitle">
+        <h2 id="tracksySystemTitle" class="dsys-title">Design System</h2>
+        <div class="tky-map-system-cards">
         <div class="ds-card ds-typo">
           <p class="ds-h"><span class="n">01</span>Typography</p>
-          <div class="ds-aa"><div class="aa">Aa</div><div class="a2z"><div class="t">Pretendard</div><div class="d">심플한 디자인과 높은 가독성으로<br>콘텐츠 전달력을 높여주는 폰트입니다.</div></div></div>
+          <div class="ds-aa"><div class="aa">Aa</div><div class="a2z"><div class="t">Pretendard</div><div class="d">심플한 디자인과 높은 가독성으로 콘텐츠 전달력을 높여주는 폰트입니다.</div></div></div>
           <div class="ds-w"><span class="kr" style="font-weight:700">트랙시</span><span class="en" style="font-weight:700">Bold</span></div>
           <div class="ds-w"><span class="kr" style="font-weight:400">트랙시</span><span class="en" style="font-weight:400">Regular</span></div>
         </div>
@@ -1782,16 +2390,156 @@
             <div class="ds-sw"><div class="chip" style="background:#D9D9D9"></div><div class="hex">#D9D9D9</div></div>
             <div class="ds-sw"><div class="chip" style="background:#000000"></div><div class="hex">#000000</div></div>
           </div></div>
+        </div></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="tky-background" aria-labelledby="tracksyBackgroundTitle">
+    <div class="tky-background-inner">
+      <header class="tky-background-heading">
+        <p>Background</p>
+        <h2 id="tracksyBackgroundTitle">러닝 인구는 늘고 있지만,<br>러닝 기록은 여전히 수치 중심으로 남겨지고 있습니다.</h2>
+      </header>
+      <div class="tky-background-grid">
+        <article class="tky-background-card" style="--card:0">
+          <img class="tky-bubble-avatar" src="images/tracksy-thinking-avatar-1.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+          <h3><span>Q.</span> 러닝 기록, 어떻게 남기고 있나요?</h3>
+          <div class="tky-background-answer"><p class="tky-background-description"><span class="tky-answer-label">A.</span> 기존 러닝 앱은 거리, 시간, 페이스 같은 정량 기록 전달에 집중합니다.<br>숫자로 남는 기록에 나의 경험과 감정도 함께 담고 싶어요.</p></div>
+        </article>
+        <article class="tky-background-card" style="--card:1">
+          <img class="tky-bubble-avatar" src="images/tracksy-thinking-avatar-2.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+          <h3><span>Q.</span> 공유할 때 무엇이 아쉬운가요?</h3>
+          <div class="tky-background-answer"><p class="tky-background-description"><span class="tky-answer-label">A.</span> SNS에 올리기에는 화면이 딱딱하고 배경 커스텀도 제한적입니다.<br>나만의 감성을 담아 공유하기가 어려워요.</p></div>
+        </article>
+        <article class="tky-background-card" style="--card:2">
+          <img class="tky-bubble-avatar" src="images/tracksy-thinking-avatar-3.png" alt="" width="128" height="128" loading="lazy" decoding="async">
+          <h3><span>Q.</span> 사용자는 무엇을 원하나요?</h3>
+          <div class="tky-background-answer"><p class="tky-background-description"><span class="tky-answer-label">A.</span> 오늘의 러닝 기분을 예쁜 카드로 남기고 싶어요.<br>기록 입력과 일지 작성은 더 쉽고 빠르면 좋겠어요.</p></div>
+        </article>
+      </div>
+    </div>
+    <div class="tky-story-note">
+      <div class="tky-story-note-inner">
+        <p class="tky-story-quote">“ 러닝 수치는 남지만, <strong>‘오늘의 이야기’를 담는 경험</strong>은 부족합니다. ”</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="tky-problem-solution-background">
+  <section class="tky-problem-summary" aria-labelledby="tracksyProblemTitle">
+    <div class="tky-problem-summary-inner">
+      <header class="tky-problem-summary-heading">
+        <p>Problem</p>
+        <h2 id="tracksyProblemTitle">러닝 기록 경험의 페인 포인트를 분석해<br><strong>TRACKSY가 해결해야 할 핵심 과제</strong>를 도출했습니다.</h2>
+      </header>
+      <div class="tky-problem-summary-grid">
+        <article><span class="tky-problem-badge">Problem 01</span><p>거리와 페이스 중심의<br><strong>딱딱한 기록 화면</strong></p></article>
+        <article><span class="tky-problem-badge">Problem 02</span><p>기록 데이터를 직접 옮겨 적는<br><strong>반복 입력 피로</strong></p></article>
+        <article><span class="tky-problem-badge">Problem 03</span><p>오늘의 감정을 표현하는<br><strong>일지 작성 부담</strong></p></article>
+        <article><span class="tky-problem-badge">Problem 04</span><p>SNS에 어울리는 카드 디자인<br><strong>제작 도구의 부재</strong></p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tky-solution" aria-labelledby="tracksySolutionTitle">
+    <div class="tky-solution-inner">
+      <div class="tky-solution-copy">
+        <h2 id="tracksySolutionTitle">Solution</h2>
+        <p>OCR 기반의 <strong>러닝 데이터 자동 입력</strong>과 <strong>AI 러닝일지 생성</strong>을 통해 사용자가 기록을 빠르게 콘텐츠화하는 <strong>‘러닝 카드 스튜디오’</strong>로 나아갑니다.</p>
+      </div>
+      <div class="tky-solution-target"><span>핵심 타겟층</span><strong>감성 기록을 선호하는 2030 러너</strong></div>
+      <ul class="tky-solution-features" aria-label="핵심 기능">
+        <li>OCR 기록 입력</li><li>AI 러닝일지</li><li>카드 디자인</li>
+      </ul>
+    </div>
+  </section>
+  </div>
+
+
+  <section class="tky-design-process" aria-labelledby="tracksyProcessTitle">
+    <div class="tky-design-process-inner">
+      <div class="tky-process-left">
+      <div class="tky-process-intro">
+        <p class="tky-process-label">Design Process</p>
+        <h2 id="tracksyProcessTitle">기록 입력부터 카드 완성까지<br>러닝 후 흐름이 끊기지 않도록 설계했습니다.</h2>
+        <p class="tky-process-description">사용자가 러닝을 마친 직후 빠르게 기록을 불러오고, AI 문구와 편집 도구를 통해 공유 가능한 카드까지 완성하도록 정보의 우선순위를 재정의했습니다.</p>
+      </div>
+      <div class="tky-process-phones">
+        <figure><figcaption>홈</figcaption><img src="images/Tracksy_mockup3.png" alt="트랙시 홈 화면" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>AI 러닝일지</figcaption><img src="images/Tracksy_mockup1.png" alt="대화로 작성하는 AI 러닝일지 화면" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>카드 편집</figcaption><img src="images/Tracksy_mockup4.png" alt="러닝 카드 디자인 편집 화면" loading="lazy" decoding="async"></figure>
+      </div>
+      </div>
+      <div class="tky-process-copy">
+        <div class="tky-process-details">
+          <article><h3><span class="tky-process-number">01</span>홈</h3><p>프로필, 오늘의 러닝 카드, 최근 러닝 현황을 한 화면에 배치해 사용자가 자신의 기록 상태를 바로 확인하고 기록 추가로 진입할 수 있게 설계했습니다.</p></article>
+          <article><h3><span class="tky-process-number">02</span>AI 러닝일지</h3><p>러닝 후 일지를 직접 작성하는 부담을 줄이기 위해 짧은 대화형 UX를 적용했습니다. 컨디션과 감정을 바탕으로 카드에 들어갈 한 줄 요약을 생성합니다.</p></article>
+          <article><h3><span class="tky-process-number">03</span>카드 편집</h3><p>배경 이미지, 텍스트, 스티커, 디자인 템플릿을 하단 메뉴로 정리해 모바일에서도 카드 편집 흐름을 직관적으로 조작할 수 있도록 구성했습니다.</p></article>
         </div>
       </div>
     </div>
   </section>
+
+  <section class="tky-usability" aria-labelledby="tracksyUsabilityTitle">
+    <div class="tky-usability-inner">
+      <div class="tky-usability-phones">
+        <img src="images/Tracksy_mockup5.png" alt="러닝 용어 도움말이 표시된 직접 입력 화면" loading="lazy" decoding="async">
+        <img src="images/Tracksy_mockup6.png" alt="목적별로 구분한 트랙시 보관함 화면" loading="lazy" decoding="async">
+      </div>
+      <div class="tky-usability-copy">
+        <p class="tky-usability-label">Usability Test</p>
+        <h2 id="tracksyUsabilityTitle">사용성 테스트를 진행하며<br>러닝 기록 작성과 편집 흐름의 완성도를 높였습니다.</h2>
+        <ol class="tky-usability-list">
+          <li><span class="tky-usability-number">01</span><div><h3>러닝 용어 이해 보조</h3><p>러닝 입문자는 페이스, 케이던스처럼 낯선 용어 때문에 직접 입력 화면에서 이탈할 수 있었습니다.</p><p class="tky-usability-result">직접 입력 화면에 도움말 아이콘과 짧은 설명을 추가해 기록 입력 과정의 불안감을 줄였습니다.</p></div></li>
+          <li><span class="tky-usability-number">02</span><div><h3>보관함 구조의 직관성 개선</h3><p>내 기록, 갤러리, 스타일 보관소가 한 화면에서 섞이면 사용자가 저장 위치를 바로 이해하기 어려웠습니다.</p><p class="tky-usability-result">보관함을 목적별로 구분하고 접이식 UI를 적용해 기록 확인과 스타일 재사용 흐름을 명확히 했습니다.</p></div></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="tky-record-flow" aria-labelledby="tracksyRecordFlowTitle">
+    <div class="tky-record-flow-inner">
+      <header class="tky-record-flow-heading">
+        <p>Record Flow</p>
+        <h2 id="tracksyRecordFlowTitle">러닝 데이터 입력부터<br>AI 일지 생성까지 이어지는 기록 흐름</h2>
+      </header>
+      <div class="tky-record-flow-layout">
+        <div class="tky-record-flow-steps">
+          <figure><figcaption>직접 입력</figcaption><img src="images/Tracksy_mockup5.png" alt="러닝 데이터 직접 입력 화면" loading="lazy" decoding="async"></figure>
+          <figure><figcaption>캡처 스캔</figcaption><img src="images/Tracksy_mockup7.png" alt="러닝 기록 캡처 사진 스캔 화면" loading="lazy" decoding="async"></figure>
+          <figure><figcaption>AI 일지</figcaption><img src="images/Tracksy_mockup1.png" alt="대화형 AI 러닝일지 화면" loading="lazy" decoding="async"></figure>
+        </div>
+        <figure class="tky-record-flow-result">
+          <img src="images/Tracksy_mockup8.png" alt="완성된 러닝 카드 갤러리 게시물 화면" loading="lazy" decoding="async">
+          <figcaption>러닝 카드 저장, 스타일 재사용, 공유 콘텐츠 완성</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="tky-core-features" aria-labelledby="tracksyCoreTitle">
+    <div class="tky-core-inner">
+      <header class="tky-core-heading">
+        <p class="tky-core-label">Core Features</p>
+        <h2 id="tracksyCoreTitle">러닝 기록부터 공유까지, TRACKSY 안에서 완성하세요.</h2>
+        <p class="tky-core-description">기록 입력, 카드 편집, 커뮤니티 공유, 보관함 관리까지 러닝 이후의 모든 과정을<br>모바일에 맞는 직관적인 탭 구조로 설계했습니다.</p>
+      </header>
+      <div class="tky-core-phones">
+        <figure><figcaption>홈 요약</figcaption><img src="images/Tracksy_mockup3.png" alt="홈에서 확인하는 러닝 기록 요약" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>기록 보관</figcaption><img src="images/Tracksy_mockup9.png" alt="달력과 수치로 확인하는 기록 보관함" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>커뮤니티</figcaption><img src="images/Tracksy_mockup10.png" alt="러닝 카드를 공유하는 커뮤니티" loading="lazy" decoding="async"></figure>
+        <figure><figcaption>마이페이지</figcaption><img src="images/Tracksy_mockup11.png" alt="저장한 카드 스타일을 관리하는 보관함" loading="lazy" decoding="async"></figure>
+      </div>
+    </div>
+  </section>
+
   </div><!-- /panelTracksy -->
   </div><!-- /tracksyStage -->
 
   <!-- ===== 프로젝트 상세 (Buja tour) ===== -->
   <div class="hb-wrap hb-solo">
-  <section class="hb mac buja" id="proj-buja" data-background="images/optimized/308f32f40cf5fb15.webp">
+  <section class="hb mac buja" id="proj-buja" data-nav-theme="buja" data-background="images/optimized/308f32f40cf5fb15.webp">
     <div class="hb-fade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -1922,7 +2670,7 @@
 
   <!-- ===== Buja tour: 디자인시스템 ===== -->
 
-  <section class="dsys dsys-buja">
+  <section data-case-motion="darkeden" class="dsys dsys-buja">
     <div class="dsys-inner">
       <h2 class="dsys-title">Design System</h2>
       <div class="dsys-grid">
@@ -1965,7 +2713,7 @@
 
   <!-- ===== 프로젝트 상세 (Darkeden) ===== -->
   <div class="hb-wrap" id="proj-darkeden">
-  <section class="hb" data-background="images/optimized/6f0aa23d20c554c0.webp">
+  <section data-case-motion="darkeden" class="hb" id="proj-darkeden" data-nav-theme="darkeden" data-background="images/optimized/6f0aa23d20c554c0.webp">
     <div class="hb-fade" id="darkedenFade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -2006,7 +2754,7 @@
   </div>
 
   <!-- ===== Darkeden Redesign Process (As-Is / To-Be) ===== -->
-  <section class="process" id="darkeden-process">
+  <section data-case-motion="darkeden" class="process" id="darkeden-process">
     <div class="process-inner">
       <p class="process-over">REDESIGN PROCESS</p>
       <h2 class="process-title">문제점 분석 &amp; 개선 방향</h2>
@@ -2069,7 +2817,7 @@
   </section>
 
   <!-- ===== Darkeden To-Be Design (전체 페이지 설명) ===== -->
-  <section class="tobe" id="darkeden-tobe">
+  <section data-case-motion="darkeden" class="tobe" id="darkeden-tobe">
     <div class="tobe-inner">
       <h2 class="tobe-title">To-Be Design</h2>
       <p class="tobe-sub">게임의 세계관을 살린 비주얼과 직관적인 정보 구조로 사용자 경험을 개선했습니다.</p>
@@ -2110,7 +2858,7 @@
   </section>
 
   <!-- ===== Darkeden Design System ===== -->
-  <section class="dsys" id="darkeden-design-guide">
+  <section data-case-motion="honeybrown" class="dsys" id="darkeden-design-guide">
     <div class="dsys-inner">
       <h2 class="dsys-title">Design System</h2>
       <div class="dsys-grid">
@@ -2165,7 +2913,7 @@
 
   <!-- ===== 프로젝트 상세 (Honeybrown) ===== -->
   <div class="hb-wrap" id="proj-honeybrown">
-  <section class="hb" data-background="images/optimized/c1a1eee9b1040f86.webp">
+  <section data-case-motion="honeybrown" class="hb" id="proj-honeybrown" data-nav-theme="honeybrown" data-background="images/optimized/c1a1eee9b1040f86.webp">
     <div class="hb-fade" id="hbFade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -2204,7 +2952,7 @@
   </div>
 
   <!-- ===== Redesign Process (As-Is / To-Be) ===== -->
-  <section class="process" id="honeybrown-process">
+  <section data-case-motion="honeybrown" class="process" id="honeybrown-process">
     <div class="process-inner">
       <p class="process-over">REDESIGN PROCESS</p>
       <h2 class="process-title">문제점 분석 &amp; 개선 방향</h2>
@@ -2267,7 +3015,7 @@
   </section>
 
   <!-- ===== To-Be Design (전체 페이지 설명) ===== -->
-  <section class="tobe">
+  <section data-case-motion="honeybrown" class="tobe">
     <div class="tobe-inner">
       <h2 class="tobe-title">To-Be Design</h2>
       <p class="tobe-sub">사용자 경험과 브랜드 아이덴티티를 고려해 정보 구조와 화면 구성을 개선했습니다.</p>
@@ -2320,7 +3068,7 @@
   </section>
 
   <!-- ===== Design System ===== -->
-  <section class="dsys">
+  <section data-case-motion="honeybrown" class="dsys">
     <div class="dsys-inner">
       <h2 class="dsys-title">Design System</h2>
       <div class="dsys-grid">
@@ -2392,7 +3140,7 @@
 
   <!-- ===== 프로젝트 상세 (MAC) ===== -->
   <div class="hb-wrap mac-wrap">
-  <section class="hb mac" id="proj-mac" data-background="images/optimized/d180e2e39b91f2ae.webp">
+  <section data-case-motion="mac" class="hb mac" id="proj-mac" data-nav-theme="mac" data-background="images/optimized/d180e2e39b91f2ae.webp">
     <div class="hb-fade"></div>
     <div class="hb-inner">
       <div class="hb-text">
@@ -2431,7 +3179,7 @@
   </div>
 
   <!-- ===== (MAC) Redesign Process ===== -->
-  <section class="process proc-mac">
+  <section data-case-motion="mac" class="process proc-mac">
     <div class="process-inner">
       <p class="process-over">REDESIGN PROCESS</p>
       <h2 class="process-title">문제점 분석 &amp; 개선 방향</h2>
@@ -2470,7 +3218,7 @@
   </section>
 
   <!-- ===== (MAC) To-Be Design ===== -->
-  <section class="tobe tobe-mac">
+  <section data-case-motion="mac" class="tobe tobe-mac">
     <div class="tobe-inner">
       <h2 class="tobe-title">To-Be Design</h2>
       <p class="tobe-sub">사용자 경험과 브랜드 아이덴티티를 고려해 정보 구조와 화면 구성을 개선했습니다.</p>
@@ -2487,7 +3235,7 @@
   </section>
 
   <!-- ===== (MAC) Design System ===== -->
-  <section class="dsys dsys-mac">
+  <section data-case-motion="mac" class="dsys dsys-mac">
     <div class="dsys-inner">
       <h2 class="dsys-title">Design System</h2>
       <div class="dsys-grid">
@@ -2526,7 +3274,10 @@
   </section>
 
   <!-- ===== Graphic Design ===== -->
-  <section class="graphic-gallery" id="graphic" aria-labelledby="graphicTitle">
+  <div class="graphic-chapter" id="graphicChapter" data-nav-theme="graphic">
+    <div class="graphic-chapter-pin">
+      <div class="graphic-chapter-overlay" aria-hidden="true"><div class="graphic-chapter-title">GRAPHIC DESIGN</div></div>
+  <section class="graphic-gallery" id="graphic" data-nav-theme="graphic" aria-labelledby="graphicTitle">
     <div class="graphic-gallery-inner">
       <header>
         <h2 id="graphicTitle">GRAPHIC DESIGN</h2>
@@ -2683,6 +3434,8 @@
       </footer>
     </div>
   </section>
+    </div>
+  </div>
   <dialog class="graphic-lightbox" aria-labelledby="graphicLightboxTitle">
     <div class="graphic-lightbox-header">
       <p class="graphic-lightbox-title" id="graphicLightboxTitle"></p>
@@ -2753,242 +3506,79 @@
     // 여러 섹션(hb-wrap 등)의 스크롤 진행도 계산에서 공용으로 쓰는 유틸
     const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 
-    // ===== 인트로: PORTFOLIO 글자 스크롤 조립 애니메이션 (GSAP) =====
+    // Scroll-controlled cover; release all input handlers after the transition.
     (function () {
-      if (typeof gsap === 'undefined') return;
-
-      const introWrap = document.querySelector('.intro-wrap');
-      const introPin  = document.querySelector('.intro-pin');
-      const letters = gsap.utils.toArray('.intro-letter');
-      // 각 글자 안의 내부 레이어: 도착 순간의 미세한 바운스는 이 레이어에만 적용해
-      // 조립 애니메이션이 담당하는 .intro-letter 의 위치/회전/스케일과 절대 겹치지 않게 한다.
-      const bounceEls = gsap.utils.toArray('.intro-letter-bounce');
-      const introSub = document.getElementById('introSub');
-      if (!introWrap || !introPin || !letters.length) return;
-
-      // 글자가 제자리에 도착한 "순간"에만 재생되는 아주 짧고 미세한 정착 바운스.
-      // (스크롤 위치가 아니라 실제 시간(초)으로 재생되는 별도의 독립 애니메이션)
-      // 도착 → 살짝 눌림(0.97) → 살짝 커짐(1.02) → 1로 안정 착지, 총 약 0.46~0.5초.
-      // 글자마다 0.04초씩 시간차를 둬서, 여러 글자가 한 프레임에 동시에 도착해도
-      // 한 번에 "통" 튀지 않고 순서대로 톡톡 튕기는 느낌을 준다.
-      function bounceLetter(i) {
-        const el = bounceEls[i];
-        if (!el) return;
-        gsap.killTweensOf(el);
-        gsap.timeline({ delay: i * 0.04 })
-          .set(el, { scale: 1 })
-          .to(el, { scale: 0.97, duration: 0.12, ease: 'sine.out' })
-          .to(el, { scale: 1.02, duration: 0.16, ease: 'sine.inOut' })
-          .to(el, { scale: 1, duration: 0.18, ease: 'sine.out' });
-      }
-
-      // ── 스크롤 잠금과 "첫 스크롤 제스처" 감지는 폰트 로딩(비동기)을 기다리지
-      // 않고 곧바로 시작한다. 그래야 폰트 로드가 끝나기 전에 사용자가 스크롤을
-      // 시도해도 그 제스처를 놓치지 않고 잡아뒀다가, 로드가 끝나자마자 이어서
-      // 재생할 수 있다(그렇지 않으면 로드가 늦게 끝났을 때 스크롤이 이미 다른
-      // 곳으로 지나간 뒤에 뒤늦게 잠겨버리는 문제가 생길 수 있다).
+      const intro = document.getElementById('introWrap');
+      const title = document.getElementById('pfScrollTitle');
+      const guide = document.getElementById('pfScrollGuide');
+      const about = document.getElementById('about');
       const root = document.documentElement;
-      // 새로고침으로 이전 위치에 복원하는 경우엔 인트로를 건너뛴다.
-      const skipIntro = pfResumeY > 0;
-      if (!skipIntro) root.classList.add('intro-locked');
-
-      let tl = null;        // init()에서 실제 타임라인이 만들어지기 전까지는 null
-      let started = false;  // 트리거가 이미 한 번 발생했는지
-      function trigger() {
-        if (started) return;
-        started = true;
-        removeTriggerListeners();
-        // init()이 아직 안 끝났다면(폰트 로딩 중) tl이 없으므로, init() 쪽에서
-        // 타임라인을 만든 직후 started 값을 보고 알아서 이어 재생한다.
-        if (tl) tl.play();
-      }
-      function onWheel(e) { if (Math.abs(e.deltaY) > 1) trigger(); }
-      let touchStartY = null;
-      function onTouchStart(e) { touchStartY = e.touches[0].clientY; }
-      function onTouchMove(e) {
-        if (touchStartY == null) return;
-        if (Math.abs(touchStartY - e.touches[0].clientY) > 8) trigger();
-      }
-      function onKeydown(e) {
-        if (['ArrowDown', 'PageDown', ' ', 'Spacebar'].includes(e.key)) trigger();
-      }
-      function removeTriggerListeners() {
-        window.removeEventListener('wheel', onWheel);
-        window.removeEventListener('touchstart', onTouchStart);
-        window.removeEventListener('touchmove', onTouchMove);
-        window.removeEventListener('keydown', onKeydown);
-      }
-      if (skipIntro) {
-        started = true;
-      } else {
-        window.addEventListener('wheel', onWheel, { passive: true });
-        window.addEventListener('touchstart', onTouchStart, { passive: true });
-        window.addEventListener('touchmove', onTouchMove, { passive: true });
-        window.addEventListener('keydown', onKeydown);
-      }
-
-      // 커스텀 폰트가 실제로 적용된 뒤 글자 위치를 측정해야 정확하므로
-      // 폰트 로드가 끝난 다음 애니메이션을 구성한다. 다만 로드가 예상보다
-      // 오래 걸려도 화면이 계속 잠겨있지만 않도록 인트로 제목 폰트만 최대 0.5초까지 기다린다.
-      const fontsReady = document.fonts ? document.fonts.load('400 96px "CloudsofaNamgim"') : Promise.resolve();
-      const ready = Promise.race([
-        fontsReady,
-        new Promise((resolve) => setTimeout(resolve, 500)),
-      ]);
-      ready.then(init).catch(init);
-
-      function init() {
-
-      // 인트로 건너뛰기: 글자를 완성된 상태로 두고 스크롤 연동 페이드만 연결
-      if (skipIntro) {
-        gsap.set(letters, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 });
-        if (introSub) gsap.set(introSub, { opacity: 0 });
-        bindExitFade();
+      if (!intro || !title || !about) return;
+      if (pfResumeY > 0 || (location.hash && location.hash !== '#introWrap')) {
+        intro.hidden = true;
         return;
       }
-
-      // 글자별 산개(散開) 목표 지점 - P/O/R/T/F/O/L/I/O 순서.
-      // fx/fy 는 인트로 화면(.intro-pin) 안에서의 비율 좌표(0~1)라서
-      // 화면 크기가 달라져도 항상 화면 안쪽에 머무른다.
-      // 회전(deg)·크기(scale)·투명도를 각기 다르게 지정해 겹치고
-      // 뒤섞이면서도 의도적으로 배치된 느낌을 만든다.
-      const scatter = [
-        { fx: 0.12, fy: 0.24, r: -22, s: 1.55, o: 0.85 }, // P
-        { fx: 0.80, fy: 0.16, r:  16, s: 0.72, o: 0.70 }, // O
-        { fx: 0.16, fy: 0.78, r:  26, s: 1.15, o: 0.90 }, // R
-        { fx: 0.86, fy: 0.62, r: -18, s: 0.85, o: 0.75 }, // T
-        { fx: 0.08, fy: 0.50, r:  10, s: 1.35, o: 0.80 }, // F
-        { fx: 0.68, fy: 0.26, r: -32, s: 0.65, o: 0.65 }, // O
-        { fx: 0.34, fy: 0.84, r:  20, s: 1.50, o: 0.90 }, // L
-        { fx: 0.90, fy: 0.40, r: -12, s: 0.60, o: 0.70 }, // I
-        { fx: 0.54, fy: 0.14, r:  18, s: 1.05, o: 0.85 }, // O
-      ];
-
-      // 글자의 "제자리(완성된 PORTFOLIO 상의 위치)" 기준으로, 화면 비율 좌표까지의
-      // 이동량(px)을 계산한다. 폰트가 실제로 적용된 뒤 측정해야 정확하므로
-      // document.fonts.ready 이후에 실행한다.
-      function computeOffsets() {
-        // 측정 전 모든 변형을 초기화해 "제자리" 좌표를 정확히 얻는다.
-        gsap.set(letters, { x: 0, y: 0, rotation: 0, scale: 1, opacity: 1 });
-        const cRect = introPin.getBoundingClientRect();
-        return letters.map((el, i) => {
-          const cfg = scatter[i % scatter.length];
-          const r = el.getBoundingClientRect();
-          const homeX = (r.left + r.width / 2) - cRect.left;
-          const homeY = (r.top + r.height / 2) - cRect.top;
-          const targetX = cfg.fx * cRect.width;
-          const targetY = cfg.fy * cRect.height;
-          return { dx: targetX - homeX, dy: targetY - homeY, r: cfg.r, s: cfg.s, o: cfg.o };
-        });
+      let target = 0, current = 0, lastTouchY = 0, finished = false;
+      const limit = value => Math.max(0, Math.min(1, value));
+      const smooth = value => { value = limit(value); return value * value * (3 - 2 * value); };
+      root.classList.add('pf-cover-active');
+      window.scrollTo(0, 0);
+      function wheel(event) {
+        if (finished) return;
+        event.preventDefault();
+        let delta = event.deltaY;
+        if (event.deltaMode === 1) delta *= 16;
+        if (event.deltaMode === 2) delta *= window.innerHeight;
+        target = limit(target + delta * 0.00064);
       }
-
-      let offsets = computeOffsets();
-      letters.forEach((el, i) => {
-        const o = offsets[i];
-        gsap.set(el, { x: o.dx, y: o.dy, rotation: o.r, scale: o.s, opacity: o.o });
-      });
-
-      // [1] 초기 산개 상태 → [2] 스크롤을 "한 번" 시작하는 순간 트리거되어,
-      //     이후에는 스크롤과 무관하게(계속 스크롤하지 않아도) 시간 기반으로
-      //     자동 재생되며 한 줄(PORTFOLIO)로 정렬 완성된다.
-      // - 스크롤 잠금은 이미 위에서 걸어뒀고, 여기서는 실제 재생될 타임라인만
-      //   구성한다(paused 상태로 만들어 두고, trigger()가 tl.play()를 호출한다).
-      // - 글자별로 살짝 시간차(stagger)를 둬 한 번에 몰려 붙지는 않으면서도,
-      //   전체적으로는 지나치게 늘어지지 않는 속도로 자리를 잡도록 함
-      tl = gsap.timeline({
-        paused: true,
-        onComplete: () => {
-          // 글자 조립이 끝나면 짧게 완성된 모습을 보여준 다음,
-          // 사용자가 직접 스크롤하지 않아도 자동으로 이력 페이지로 넘어간다.
-          setTimeout(() => {
-            root.classList.remove('intro-locked');
-            revealResume();
-          }, 700);
-        },
-      });
-
-      letters.forEach((el, i) => {
-        tl.to(el, {
-          x: 0, y: 0, rotation: 0, scale: 1, opacity: 1,
-          ease: 'power2.out',
-          duration: 0.85,
-          onComplete: () => bounceLetter(i),
-        }, i * 0.1);
-      });
-
-      // 완성된 상태를 잠시 유지한 뒤 스크롤 잠금 해제
-      tl.to({}, { duration: 0.3 });
-
-      // 자동 재생으로 바뀌어 SCROLL 안내는 필요 없으므로 숨김
-      if (introSub) gsap.set(introSub, { opacity: 0 });
-
-      // 폰트 로딩을 기다리는 동안 사용자가 이미 스크롤을 시작해뒀다면(trigger()가
-      // 먼저 호출되어 started=true 인 상태), 방금 만든 타임라인을 곧바로 재생한다.
-      if (started) tl.play();
-
-      // 사이트 진입 후 스크롤하지 않아도 약 1초 뒤 자동으로 조립 시작
-      // (그 전에 사용자가 먼저 스크롤하면 그 즉시 시작)
-      setTimeout(trigger, 1000);
-
-      // 리사이즈 시(모바일 회전 등) 아직 애니메이션을 시작하지 않은 상태라면
-      // 산개 좌표를 다시 계산해 반응형으로 대응한다.
-      let resizeTimer;
-      window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-          if (started) return;
-          offsets = computeOffsets();
-          letters.forEach((el, i) => {
-            const o = offsets[i];
-            gsap.set(el, { x: o.dx, y: o.dy, rotation: o.r, scale: o.s, opacity: o.o });
-          });
-        }, 200);
-      });
-
-      // [3] 조립 완성 후 잠깐 멈춰있다가, 사용자가 스크롤하지 않아도 완성된
-      //     PORTFOLIO가 위로 이동하며 서서히 사라지는 동시에 이력 페이지로
-      //     스르륵 미끄러지듯 자동으로 스크롤 이동한다.
-      // - 브라우저 기본 scrollIntoView(smooth)는 브라우저마다 속도/이징이
-      //   달라 뚝뚝 끊기거나 밋밋하게 느껴질 수 있어서, 직접 GSAP로 scrollY
-      //   값을 트윈해 부드러운 가감속 곡선(power2.inOut)을 확실하게 준다.
-      function revealResume() {
-        const duration = 1.1;
-        gsap.to('.intro-letters', { yPercent: -70, opacity: 0, duration, ease: 'power2.inOut' });
-
-        const about = document.getElementById('about');
-        if (about) {
-          const startY = window.scrollY;
-          const targetY = startY + about.getBoundingClientRect().top;
-          const scrollState = { y: startY };
-          gsap.to(scrollState, {
-            y: targetY,
-            duration,
-            ease: 'power2.inOut',
-            onUpdate: () => window.scrollTo(0, scrollState.y),
-          });
-        }
-
-        // 자동 전환(페이드 + 스크롤 글라이드)이 다 끝난 뒤에만 스크롤 연동
-        // 페이드를 이어서 켠다. 전환 도중에 같이 켜두면 두 애니메이션이 같은
-        // 스타일 값을 동시에 덮어써 깜빡이므로, 완전히 끝난 다음부터
-        // 이후의 수동 스크롤에 반응하도록 한다.
-        setTimeout(bindExitFade, duration * 1000 + 150);
+      function touchStart(event) { lastTouchY = event.touches[0].clientY; }
+      function touchMove(event) {
+        if (finished) return;
+        event.preventDefault();
+        const y = event.touches[0].clientY;
+        target = limit(target + (lastTouchY - y) * 0.002);
+        lastTouchY = y;
       }
-
-      function bindExitFade() {
-        const introLetters = document.querySelector('.intro-letters');
-        if (!introLetters) return;
-        function render() {
-          const rect = introWrap.getBoundingClientRect();
-          const p = clamp(-rect.top / window.innerHeight, 0, 1);
-          introLetters.style.transform = `translateY(${-p * 70}%)`;
-          introLetters.style.opacity = String(1 - p);
-        }
-        window.addEventListener('scroll', () => requestAnimationFrame(render), { passive: true });
-        window.addEventListener('resize', render);
-        render();
+      function key(event) {
+        let delta = 0;
+        if (['ArrowDown', 'PageDown', ' '].includes(event.key)) delta = event.key === 'ArrowDown' ? 100 : 400;
+        if (['ArrowUp', 'PageUp'].includes(event.key)) delta = event.key === 'ArrowUp' ? -100 : -400;
+        if (event.key === 'End') delta = 1600;
+        if (!delta) return;
+        event.preventDefault();
+        target = limit(target + delta * 0.00064);
       }
-      } // end init()
+      function finish() {
+        finished = true;
+        intro.hidden = true;
+        about.style.removeProperty('opacity');
+        about.style.removeProperty('transform');
+        root.classList.remove('pf-cover-active');
+        window.scrollTo({top:0,left:0,behavior:'instant'});
+        window.removeEventListener('wheel', wheel);
+        window.removeEventListener('touchstart', touchStart);
+        window.removeEventListener('touchmove', touchMove);
+        window.removeEventListener('keydown', key);
+        window.dispatchEvent(new Event('scroll'));
+      }
+      function animate() {
+        current += (target - current) * 0.045;
+        const slide = smooth(current / 0.44);
+        const zoom = limit((current - 0.52) / 0.48);
+        const fade = smooth((current - 0.72) / 0.28);
+        title.style.transform = `translateX(${180 * (1 - slide)}%) scale(${Math.exp(zoom * 4.5)})`;
+        guide.style.opacity = 1 - smooth(current / 0.10);
+        intro.style.opacity = 1 - fade;
+        about.style.opacity = fade;
+        about.style.transform = `scale(${1.035 - 0.035 * fade})`;
+        if (target >= 1 && current >= 0.999) { finish(); return; }
+        requestAnimationFrame(animate);
+      }
+      window.addEventListener('wheel', wheel, {passive:false});
+      window.addEventListener('touchstart', touchStart, {passive:true});
+      window.addEventListener('touchmove', touchMove, {passive:false});
+      window.addEventListener('keydown', key);
+      requestAnimationFrame(animate);
     })();
 
     // 그래픽 디자인: 카테고리 전환과 원본 이미지 확대
@@ -3478,15 +4068,51 @@
           if (!el) return;
           e.preventDefault();
           el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          if (a.closest('.top-nav-dropdown')) {
+            a.blur();
+            const dropdown = a.closest('.top-nav-dropdown');
+            dropdown.style.display = 'none';
+            setTimeout(() => dropdown.style.removeProperty('display'), 500);
+          }
         });
       });
 
+      const themeSections = Array.from(document.querySelectorAll('[data-nav-theme]'));
+      let lastNavY = window.scrollY;
+      let navDirection = 0;
+      let navTravel = 0;
+      let navHidden = false;
+      let navFramePending = false;
       function update() {
+        const navY = window.scrollY;
+        const delta = navY - lastNavY;
+        if (Math.abs(delta) > 0.5) {
+          const direction = Math.sign(delta);
+          navTravel = direction === navDirection ? navTravel + Math.abs(delta) : Math.abs(delta);
+          navDirection = direction;
+          if (navTravel > (direction > 0 ? 24 : 12)) navHidden = direction > 0;
+        }
+        lastNavY = navY;
+        if (navY < 20) navHidden = false;
+        nav.classList.remove('is-scroll-hidden');
         // 인트로 섹션이 화면 위로 지나가면(=표지를 내리면) 네비게이션 표시
         const show = introWrap
           ? introWrap.getBoundingClientRect().bottom <= window.innerHeight * 0.6
           : window.scrollY > window.innerHeight * 0.6;
         nav.classList.toggle('show', show);
+        let theme = 'neutral';
+        for (const section of themeSections) {
+          if (section.getBoundingClientRect().top <= window.innerHeight * 0.25) theme = section.dataset.navTheme;
+        }
+        if (nav.dataset.theme !== theme) nav.dataset.theme = theme;
+        nav.querySelectorAll('.work-project').forEach(link => {
+          const current = link.classList.contains('work-project-' + theme);
+          link.classList.toggle('is-current-project', current);
+          if (current) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        });
+
+
 
         // 뷰포트 40% 선을 기준으로 현재 섹션 판별
         // (섹션이 변형된 컨테이너 안에 있어 offsetTop이 부정확하므로 rect 사용)
@@ -3502,10 +4128,18 @@
         });
         links.forEach(a => a.classList.toggle('active', a === current));
       }
-      window.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+      window.addEventListener('scroll', () => {
+        if (navFramePending) return;
+        navFramePending = true;
+        requestAnimationFrame(() => { navFramePending = false; update(); });
+      }, { passive: true });
       window.addEventListener('resize', update);
       update();
     })();
   </script>
+<script src="scripts/tracksy-overview.js?v=20261126-6"></script>
+<script src="scripts/buja-motion.js?v=20261127-1"></script>
+<script src="scripts/project-motion.js?v=20261127-2"></script>
+<script src="scripts/graphic-chapter.js?v=20261127-2"></script>
 </body>
 </html>
