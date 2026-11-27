@@ -1773,11 +1773,11 @@
   @media(prefers-reduced-motion:reduce) {.tky-core-phones img {transition:none;}}
 
 
-  #proj-tracksy .tky-hero-contribution {margin:24px 0 30px;color:#fff;}
-  #proj-tracksy .tky-contribution-label {display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:10px;}
-  #proj-tracksy .tky-hero-contribution p {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0;font-size:clamp(14px,1.05vw,20px);line-height:1.6;font-weight:500;}
-  #proj-tracksy .tky-hero-contribution p span+span {border-left:1px solid rgba(255,255,255,.35);padding-left:18px;}
-  #proj-tracksy .tky-hero-contribution strong {font-weight:750;margin-left:4px;}
+  #proj-tracksy .tky-hero-contribution, #proj-buja .tky-hero-contribution {margin:24px 0 30px;color:#fff;}
+  #proj-tracksy .tky-contribution-label, #proj-buja .tky-contribution-label {display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.7;margin-bottom:10px;}
+  #proj-tracksy .tky-hero-contribution p, #proj-buja .tky-hero-contribution p {display:flex;align-items:center;flex-wrap:wrap;gap:10px 18px;margin:0;font-size:clamp(14px,1.05vw,20px);line-height:1.6;font-weight:500;}
+  #proj-tracksy .tky-hero-contribution p span+span, #proj-buja .tky-hero-contribution p span+span {border-left:1px solid rgba(255,255,255,.35);padding-left:18px;}
+  #proj-tracksy .tky-hero-contribution strong, #proj-buja .tky-hero-contribution strong {font-weight:750;margin-left:4px;}
 
 
   .top-nav {background:transparent;pointer-events:none;}
@@ -2152,6 +2152,15 @@
   @keyframes graphic-title-arrive {from {opacity:0;translate:0 22px;}to {opacity:1;translate:0 0;}}
   @media(prefers-reduced-motion:reduce) {.is-chapter-entered .graphic-chapter-overlay,.is-chapter-entered .graphic-chapter-title {animation:none;}}
 
+
+  .graphic-chapter .graphic-footer {pointer-events:auto!important;}
+  .graphic-top {position:relative;z-index:20;pointer-events:auto!important;}
+
+  .index .proj[data-index-target] {cursor:pointer;border-radius:14px;padding:16px;margin:-16px;transition:background .25s ease;}
+  .index .proj[data-index-target]:hover,.index .proj[data-index-target]:focus-visible {background:#f1eef8;outline:none;}
+  .index .proj[data-index-target] .proj-title {transition:color .25s ease;}
+  .index .proj[data-index-target]:hover .proj-title,.index .proj[data-index-target]:focus-visible .proj-title {color:#7549c5;}
+
 </style>
 </head>
 <body>
@@ -2173,7 +2182,6 @@
           </div>
         </div>
         <a href="#graphic" class="top-nav-link" data-target="graphic">GRAPHIC</a>
-        <a href="#contact" class="top-nav-link" data-target="contact">CONTACT</a>
       </div>
     </div>
   </nav>
@@ -2191,7 +2199,7 @@
         <aside class="left">
           <div class="resume-portrait">
 
-            <img class="photo" src="images/optimized/aa158fc0ca4ea880.webp" alt="박채원" loading="lazy" decoding="async" width="285" height="380">
+            <img class="photo" src="images/profile-chaewon-20261127.jpg" alt="박채원" loading="lazy" decoding="async" width="1106" height="1422">
           </div>
           <div class="intro">
             <div class="resume-role">UI/UX DESIGNER<span class="dash" aria-hidden="true"></span></div>
@@ -2265,35 +2273,35 @@
       </div>
 
       <div class="proj-grid">
-        <div class="proj">
+        <div class="proj" role="link" tabindex="0" data-index-target="proj-tracksy">
           <span class="num">01</span>
           <div>
             <div class="proj-title">TRACKSY App Design</div>
             <div class="proj-sub"><span class="desc">TRACKSY 앱디자인 팀프로젝트</span><span class="year">2026</span></div>
           </div>
         </div>
-        <div class="proj">
+        <div class="proj" role="link" tabindex="0" data-index-target="proj-buja">
           <span class="num">02</span>
           <div>
             <div class="proj-title">Buja tour Website Design</div>
             <div class="proj-sub"><span class="desc">부자관광 웹사이트 리디자인 팀프로젝트</span><span class="year">2026</span></div>
           </div>
         </div>
-        <div class="proj">
+        <div class="proj" role="link" tabindex="0" data-index-target="proj-honeybrown">
           <span class="num">03</span>
           <div>
             <div class="proj-title">Honeybrown Website Design</div>
             <div class="proj-sub"><span class="desc">Honeybrown 웹사이트 리디자인 프로젝트</span><span class="year">2026</span><span class="rate">100% 작업</span></div>
           </div>
         </div>
-        <div class="proj">
+        <div class="proj" role="link" tabindex="0" data-index-target="proj-mac">
           <span class="num">04</span>
           <div>
             <div class="proj-title">MAC Website Design</div>
             <div class="proj-sub"><span class="desc">MAC 웹사이트 리디자인 프로젝트</span><span class="year">2026</span><span class="rate">100% 작업</span></div>
           </div>
         </div>
-        <div class="proj">
+        <div class="proj" role="link" tabindex="0" data-index-target="graphicChapter">
           <span class="num">05</span>
           <div>
             <div class="proj-title">Graphic Design</div>
@@ -2322,17 +2330,7 @@
           <p><span>기획 <strong>40%</strong></span><span>커뮤니티 페이지 UI 디자인</span></p>
         </div>
         <a class="hb-link" href="https://app-portfolio-tracksy.vercel.app/home" target="_blank" rel="noopener">Go to Website &rarr;</a>
-        <div class="hb-meta">
-          <div class="hb-row">
-            <span class="hb-label">Tool</span>
-            <span class="hb-div"></span>
-            <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
-              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
-            </span>
-          </div>
-        </div>
+
       </div>
     </div>
   </section>
@@ -2547,18 +2545,12 @@
         <span class="hb-line"></span>
         <p class="hb-sub">웹사이트 리디자인 팀프로젝트</p>
         <p class="hb-desc">기존 웹사이트의 정보 구조와 디자인을 개선하여 사용자가 차량 정보를 쉽고 <br> 빠르게 확인하고 문의까지 자연스럽게 이어질 수 있도록 설계하였습니다. <br> 또한 기업의 신뢰감과 전문성을 효과적으로 전달하는 것을 목표로 <br> 웹사이트를 리디자인하였습니다.</p>
-        <a class="hb-link" href="https://chaewonmeoww-art.github.io/buja/" target="_blank" rel="noopener">Go to Website &rarr;</a>
-        <div class="hb-meta">
-          <div class="hb-row">
-            <span class="hb-label">Tool</span>
-            <span class="hb-div"></span>
-            <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
-              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
-            </span>
-          </div>
+        <div class="tky-hero-contribution" aria-label="프로젝트 기여도">
+          <span class="tky-contribution-label">Contribution</span>
+          <p><span>기획 <strong>40%</strong></span><span>메인페이지 UI 디자인</span></p>
         </div>
+        <a class="hb-link" href="https://chaewonmeoww-art.github.io/buja/" target="_blank" rel="noopener">Go to Website &rarr;</a>
+
       </div>
     </div>
   </section>
@@ -2725,15 +2717,7 @@
 웹사이트 리디자인 프로젝트입니다.</p>
         <a class="hb-link" href="https://chaewonmeoww-art.github.io/Darkeden/" target="_blank" rel="noopener">Go to Website &rarr;</a>
         <div class="hb-meta">
-          <div class="hb-row">
-            <span class="hb-label">Tool</span>
-            <span class="hb-div"></span>
-            <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
-              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
-            </span>
-          </div>
+
           <div class="hb-row">
             <span class="hb-label">Contribution</span>
             <span class="hb-div"></span>
@@ -2923,15 +2907,7 @@
         <p class="hb-desc">프리미엄 원목 가구 브랜드 ‘허니브라운’의 따뜻한 감성과 공간의 가치를 담은 웹사이트 리디자인 프로젝트입니다. 브랜드의 정체성을 살리고 정보 구조를 정리해, 제품을 쉽게 탐색하고 편안하게 쇼핑할 수 있도록 디자인했습니다.</p>
         <a class="hb-link" href="https://chaewonmeoww-art.github.io/Honeybrown/" target="_blank" rel="noopener">Go to Website &rarr;</a>
         <div class="hb-meta">
-          <div class="hb-row">
-            <span class="hb-label">Tool</span>
-            <span class="hb-div"></span>
-            <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
-              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
-            </span>
-          </div>
+
           <div class="hb-row">
             <span class="hb-label">Contribution</span>
             <span class="hb-div"></span>
@@ -3150,15 +3126,7 @@
         <p class="hb-desc">M·A·C만의 대담한 브랜드 아이덴티티를 현대적인 UI로 재해석한 웹사이트 <br> 리디자인 프로젝트입니다. 사용자의 제품 탐색과 컬렉션 경험을 개선하고, <br> 브랜드의 프리미엄 이미지를 더욱 효과적으로 전달할 수 있도록 사용자 중심의 <br> 인터페이스를 설계하였습니다.</p>
         <a class="hb-link" href="https://chaewonmeoww-art.github.io/MAC/" target="_blank" rel="noopener">Go to Website &rarr;</a>
         <div class="hb-meta">
-          <div class="hb-row">
-            <span class="hb-label">Tool</span>
-            <span class="hb-div"></span>
-            <span class="hb-tools">
-              <img class="tool-ic" src="images/figma_2.png" alt="Figma" loading="lazy" decoding="async" width="21" height="30">
-              <img class="tool-ic" src="images/claude.png" alt="Claude" loading="lazy" decoding="async" width="29" height="30">
-              <img class="tool-ic" src="images/gpt.png" alt="ChatGPT" loading="lazy" decoding="async" width="30" height="30">
-            </span>
-          </div>
+
           <div class="hb-row">
             <span class="hb-label">Contribution</span>
             <span class="hb-div"></span>
@@ -3366,22 +3334,22 @@
           <div class="graphic-poster-row">
             <div class="graphic-poster-group">
 <article class="graphic-card" style="--poster-ratio:0.66638189">
-              <button type="button" class="graphic-card-button" data-full="images/graphic_2-1.png?v=ecb61df979" data-title="딸기 케이크 포스터" aria-label="딸기 케이크 포스터 크게 보기">
-                <img src="images/graphic-thumbnails/graphic_2-1.webp?v=ecb61df979" alt="딸기 케이크 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-1.png?v=ecb61df979" data-title="BEYOND FORM 현대미술 전시 포스터" aria-label="BEYOND FORM 현대미술 전시 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-1.webp?v=ecb61df979" alt="BEYOND FORM 현대미술 전시 포스터" loading="lazy" decoding="async" width="1066" height="1600">
               </button>
-              <div class="graphic-caption"><h3>딸기 케이크 포스터</h3></div>
+              <div class="graphic-caption"><h3>BEYOND FORM 현대미술 전시 포스터</h3></div>
             </article>
 <article class="graphic-card" style="--poster-ratio:0.66638189">
-              <button type="button" class="graphic-card-button" data-full="images/graphic_2-2.png?v=14803ceb02" data-title="하동 야생차 문화축제 포스터" aria-label="하동 야생차 문화축제 포스터 크게 보기">
-                <img src="images/graphic-thumbnails/graphic_2-2.webp?v=14803ceb02" alt="하동 야생차 문화축제 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-2.png?v=14803ceb02" data-title="하늘 재즈 페스티벌 포스터" aria-label="하늘 재즈 페스티벌 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-2.webp?v=14803ceb02" alt="하늘 재즈 페스티벌 포스터" loading="lazy" decoding="async" width="1066" height="1600">
               </button>
-              <div class="graphic-caption"><h3>하동 야생차 문화축제 포스터</h3></div>
+              <div class="graphic-caption"><h3>하늘 재즈 페스티벌 포스터</h3></div>
             </article>
 <article class="graphic-card" style="--poster-ratio:0.66652524">
-              <button type="button" class="graphic-card-button" data-full="images/graphic_2-3.png?v=73fb68b088" data-title="무화과 케이크 포스터" aria-label="무화과 케이크 포스터 크게 보기">
-                <img src="images/graphic-thumbnails/graphic_2-3.webp?v=73fb68b088" alt="무화과 케이크 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-3.png?v=73fb68b088" data-title="MÉLUNE 가방 세일 포스터" aria-label="MÉLUNE 가방 세일 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-3.webp?v=73fb68b088" alt="MÉLUNE 가방 세일 포스터" loading="lazy" decoding="async" width="1066" height="1600">
               </button>
-              <div class="graphic-caption"><h3>무화과 케이크 포스터</h3></div>
+              <div class="graphic-caption"><h3>MÉLUNE 가방 세일 포스터</h3></div>
             </article>
 <article class="graphic-card" style="--poster-ratio:0.66638189">
               <button type="button" class="graphic-card-button" data-full="images/graphic_2-4.png?v=9c4c408b4e" data-title="SAME CITY 전시 포스터" aria-label="SAME CITY 전시 포스터 크게 보기">
@@ -3390,16 +3358,16 @@
               <div class="graphic-caption"><h3>SAME CITY 전시 포스터</h3></div>
             </article>
 <article class="graphic-card" style="--poster-ratio:0.66652524">
-              <button type="button" class="graphic-card-button" data-full="images/graphic_2-5.png?v=43d5ab41f6" data-title="레몬 아이스크림 포스터" aria-label="레몬 아이스크림 포스터 크게 보기">
-                <img src="images/graphic-thumbnails/graphic_2-5.webp?v=43d5ab41f6" alt="레몬 아이스크림 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-5.png?v=43d5ab41f6" data-title="MORE CAFE 소금빵 포스터" aria-label="MORE CAFE 소금빵 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-5.webp?v=43d5ab41f6" alt="MORE CAFE 소금빵 포스터" loading="lazy" decoding="async" width="1066" height="1600">
               </button>
-              <div class="graphic-caption"><h3>레몬 아이스크림 포스터</h3></div>
+              <div class="graphic-caption"><h3>MORE CAFE 소금빵 포스터</h3></div>
             </article>
 <article class="graphic-card" style="--poster-ratio:0.66652524">
-              <button type="button" class="graphic-card-button" data-full="images/graphic_2-6.png?v=57cdd574a6" data-title="오렌지 에이드 포스터" aria-label="오렌지 에이드 포스터 크게 보기">
-                <img src="images/graphic-thumbnails/graphic_2-6.webp?v=57cdd574a6" alt="오렌지 에이드 포스터" loading="lazy" decoding="async" width="1066" height="1600">
+              <button type="button" class="graphic-card-button" data-full="images/graphic_2-6.png?v=57cdd574a6" data-title="아웃도어 하이킹 컬렉션 포스터" aria-label="아웃도어 하이킹 컬렉션 포스터 크게 보기">
+                <img src="images/graphic-thumbnails/graphic_2-6.webp?v=57cdd574a6" alt="아웃도어 하이킹 컬렉션 포스터" loading="lazy" decoding="async" width="1066" height="1600">
               </button>
-              <div class="graphic-caption"><h3>오렌지 에이드 포스터</h3></div>
+              <div class="graphic-caption"><h3>아웃도어 하이킹 컬렉션 포스터</h3></div>
             </article>
             </div>
           </div>
@@ -3797,7 +3765,8 @@
         detailImage.hidden = true;
       });
       gallery.querySelector('.graphic-top').addEventListener('click', () => {
-        gallery.scrollIntoView({ behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block:'start' });
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        window.scrollTo({top:0,left:0,behavior:reduced ? 'instant' : 'smooth'});
       });
     })();
 
@@ -4116,9 +4085,7 @@
 
         // 뷰포트 40% 선을 기준으로 현재 섹션 판별
         // (섹션이 변형된 컨테이너 안에 있어 offsetTop이 부정확하므로 rect 사용)
-        // CONTACT 타겟은 ABOUT 섹션 내부에 있어 문서상 WORK/GRAPHIC보다 앞서 나오므로,
-        // 링크 배열 순서가 아니라 "선을 넘은 섹션 중 선에 가장 가까운(top이 가장 큰) 섹션"을
-        // 고르는 방식으로 판별해야 순서와 무관하게 정확한 현재 섹션이 나온다.
+        // 화면 기준선을 지난 가장 가까운 메뉴 섹션을 활성화한다.
         const line = window.innerHeight * 0.4;
         let current = null;
         let bestTop = -Infinity;
@@ -4141,5 +4108,19 @@
 <script src="scripts/buja-motion.js?v=20261127-1"></script>
 <script src="scripts/project-motion.js?v=20261127-2"></script>
 <script src="scripts/graphic-chapter.js?v=20261127-2"></script>
+<script>
+(() => {
+  document.querySelectorAll('[data-index-target]').forEach(item => {
+    function go() {
+      const target = document.getElementById(item.dataset.indexTarget);
+      if (!target) return;
+      const top = window.scrollY + target.getBoundingClientRect().top;
+      window.scrollTo({top,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+    item.addEventListener('click', go);
+    item.addEventListener('keydown', event => {if(event.key==='Enter'||event.key===' '){event.preventDefault();go();}});
+  });
+})();
+</script>
 </body>
 </html>
