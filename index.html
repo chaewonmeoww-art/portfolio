@@ -2200,6 +2200,15 @@
     display:block;font-family:inherit;font-size:clamp(11px,.85vw,15px);font-weight:500;line-height:1.5;letter-spacing:.12em;text-transform:uppercase;color:#fff;opacity:.7;margin:0 0 12px;
   }
 
+
+
+  /* Preserve the original device sizes; constrain only the accompanying copy. */
+  @media(min-width:1001px) {
+    .hb.project-intro:has(.hb-mock) .hb-text {width:34%;max-width:560px;min-width:0;}
+    .hb.project-intro:has(.hb-mock) .hb-desc {width:100%;max-width:100%;white-space:normal;word-break:keep-all;overflow-wrap:break-word;}
+    .hb.project-intro:has(.hb-mock) .hb-desc br {display:none;}
+  }
+
 </style>
 </head>
 <body>
@@ -3559,14 +3568,14 @@
         let delta = event.deltaY;
         if (event.deltaMode === 1) delta *= 16;
         if (event.deltaMode === 2) delta *= window.innerHeight;
-        target = limit(target + delta * 0.00064);
+        target = limit(target + delta * (target < 0.44 ? 0.00034 : 0.00075));
       }
       function touchStart(event) { lastTouchY = event.touches[0].clientY; }
       function touchMove(event) {
         if (finished) return;
         event.preventDefault();
         const y = event.touches[0].clientY;
-        target = limit(target + (lastTouchY - y) * 0.002);
+        target = limit(target + (lastTouchY - y) * (target < 0.44 ? 0.001 : 0.0021));
         lastTouchY = y;
       }
       function key(event) {
@@ -3576,7 +3585,7 @@
         if (event.key === 'End') delta = 1600;
         if (!delta) return;
         event.preventDefault();
-        target = limit(target + delta * 0.00064);
+        target = limit(target + delta * (target < 0.44 ? 0.00034 : 0.00075));
       }
       function finish() {
         finished = true;
@@ -3592,7 +3601,7 @@
         window.dispatchEvent(new Event('scroll'));
       }
       function animate() {
-        current += (target - current) * 0.045;
+        current += (target - current) * (current < 0.44 ? 0.022 : 0.03);
         const slide = smooth(current / 0.44);
         const zoom = limit((current - 0.52) / 0.48);
         const fade = smooth((current - 0.72) / 0.28);
